@@ -56,7 +56,7 @@ export default function App() {
               href="#home"
               className="font-display-wide text-xs tracking-[0.22em] whitespace-nowrap text-[#0F172A] uppercase shrink-0 sm:text-sm"
             >
-              Vance Contractor
+              Tubagus Farry
             </a>
           </div>
 
@@ -95,7 +95,7 @@ export default function App() {
             onClick={() => scrollToSection('contact')}
             className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-medium whitespace-nowrap text-amber-700 transition-colors hover:border-amber-600 hover:bg-amber-500/20 hover:text-amber-800 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
           >
-            Get Estimate
+            Contact Me
           </button>
         </div>
       </header>

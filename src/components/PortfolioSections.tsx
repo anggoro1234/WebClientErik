@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { ProfileAboutSection } from './ProfileAboutSection';
+import { PDFViewer } from './PDFViewer';
 import {
   CAPABILITIES,
   PORTFOLIO_PROJECTS,
@@ -10,10 +11,11 @@ import {
 
 const CATEGORIES: ProjectCategory[] = [
   'All',
-  'Residential',
-  'Commercial',
-  'Renovation',
-  'Remodeling',
+  'Media Production',
+  'Visual Arts',
+  'Digital Marketing',
+  'Communication',
+  'Safety & Health',
 ];
 
 export const PortfolioSections: React.FC = () => {
@@ -62,7 +64,7 @@ export const PortfolioSections: React.FC = () => {
       return;
     }
     if (trimmedMessage.length < 12) {
-      setFormError('Please include at least a brief project summary (12+ characters).');
+      setFormError('Please include at least a brief message (12+ characters).');
       return;
     }
 
@@ -92,14 +94,14 @@ export const PortfolioSections: React.FC = () => {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <p className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
-              Completed Projects
+              Certifications & Projects
             </p>
             <h2
               id="portfolio-heading"
               className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Quality Construction &amp; Remodeling
+              Professional Experience &amp; Certifications
             </h2>
           </div>
 
@@ -134,9 +136,51 @@ export const PortfolioSections: React.FC = () => {
           {visibleProjects.map((project) => (
             <article
               key={project.id}
-              className="group relative flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-7 transition-colors duration-200 hover:border-amber-500/60 sm:p-8 shadow-sm hover:shadow-md"
+              className="group relative flex flex-col justify-between rounded-xl border border-slate-200 bg-white transition-colors duration-200 hover:border-amber-500/60 shadow-sm hover:shadow-md overflow-hidden"
             >
-              <div>
+              {/* Certificate Image, PDF, or Placeholder */}
+              {project.image ? (
+                project.isPdf ? (
+                  <PDFViewer 
+                    pdfUrl={project.image} 
+                    title={project.title}
+                    accentFrom={project.accentFrom}
+                    accentTo={project.accentTo}
+                  />
+                ) : (
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={project.image}
+                      alt={`Certificate for ${project.title}`}
+                      className="h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    {/* Gradient overlay on hover */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </div>
+                )
+              ) : (
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100">
+                  <div className="flex h-full w-full items-center justify-center p-8">
+                    <div className="text-center">
+                      <div 
+                        className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"
+                        style={{
+                          background: `linear-gradient(135deg, ${project.accentFrom}, ${project.accentTo})`
+                        }}
+                      >
+                        <svg className="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                      </div>
+                      <p className="text-sm font-medium text-slate-600">Certificate Document</p>
+                      <p className="mt-1 text-xs text-slate-400">{project.category}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="p-7 sm:p-8">
                 {/* Minimal geometric accent hairline unique to each project */}
                 <div
                   className="mb-6 h-[2px] w-16 rounded-full"
@@ -162,7 +206,7 @@ export const PortfolioSections: React.FC = () => {
                 </p>
               </div>
 
-              <div className="mt-8 flex items-center justify-between gap-4 border-t border-slate-200 pt-5">
+              <div className="mt-auto px-7 pb-7 sm:px-8 sm:pb-8 flex items-center justify-between gap-4 border-t border-slate-200 pt-5">
                 <p className="text-xs text-slate-500">{project.outcome}</p>
                 <button
                   type="button"
@@ -187,14 +231,14 @@ export const PortfolioSections: React.FC = () => {
       >
         <div className="max-w-xl">
           <p className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
-            Our Services
+            Core Competencies
           </p>
           <h2
             id="capabilities-heading"
             className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
             style={{ textWrap: 'balance' }}
           >
-            Complete Construction Solutions
+            Professional Skills &amp; Expertise
           </h2>
         </div>
 
@@ -223,19 +267,18 @@ export const PortfolioSections: React.FC = () => {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-xs font-medium tracking-[0.22em] text-amber-600 uppercase">
-              Request an Estimate
+              Get in Touch
             </p>
             <h2
               id="contact-heading"
               className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Get Your Free Estimate
+              Let's Connect
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-700">
-              Ready to start your next construction project? Contact us today
-              for a free, no-obligation estimate on your residential or
-              commercial build.
+              Interested in collaboration or have questions about my services?
+              Reach out and I'll get back to you as soon as possible.
             </p>
           </div>
 
@@ -255,8 +298,8 @@ export const PortfolioSections: React.FC = () => {
                       Inquiry Received
                     </h3>
                     <p className="mt-2 text-sm text-slate-700">
-                      Thank you for reaching out. Your project brief has been
-                      logged and I will respond within two business days.
+                      Thank you for reaching out. I will respond to your message
+                      within two business days.
                     </p>
                     <button
                       type="button"
@@ -316,14 +359,14 @@ export const PortfolioSections: React.FC = () => {
                     htmlFor="contact-message"
                     className="block text-xs font-medium text-slate-600"
                   >
-                    Project Brief
+                    Message
                   </label>
                   <textarea
                     id="contact-message"
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Describe your project needs, timeline, and budget..."
+                    placeholder="Tell me about your inquiry or collaboration idea..."
                     required
                     className="mt-2 w-full rounded-lg border border-slate-300/80 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
                   />
@@ -339,7 +382,7 @@ export const PortfolioSections: React.FC = () => {
                   type="submit"
                   className="inline-flex items-center justify-center rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#020617] transition-colors hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                 >
-                  Request Estimate
+                  Send Message
                 </button>
               </form>
             )}
@@ -350,7 +393,7 @@ export const PortfolioSections: React.FC = () => {
       {/* Quiet Editorial Footer */}
       <footer className="mx-auto max-w-6xl border-t border-slate-200/60 px-6 py-10 sm:px-10">
         <div className="flex flex-col items-start justify-between gap-4 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>© 2026 Vance Contractor. Licensed &amp; Insured. All rights reserved.</p>
+          <p>© 2026 Tubagus Farry Nur Ramadhana. All rights reserved.</p>
           <a
             href="#home"
             className="text-slate-500 transition-colors hover:text-amber-600"
@@ -373,52 +416,110 @@ export const PortfolioSections: React.FC = () => {
             }
           }}
         >
-          <div className="relative w-full max-w-lg rounded-xl border border-slate-200 bg-white p-7 shadow-xl sm:p-8">
+          <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl">
             <button
               type="button"
               onClick={() => setActiveProject(null)}
               aria-label="Close project details"
-              className="absolute top-5 right-5 rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-amber-500"
+              className="sticky top-5 right-5 z-10 ml-auto mr-5 mt-5 rounded-lg p-2 bg-white border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-amber-500 shadow-sm"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <div
-              className="mb-5 h-[2px] w-20 rounded-full"
-              style={{
-                backgroundImage: `linear-gradient(90deg, ${activeProject.accentFrom}, ${activeProject.accentTo})`,
-              }}
-            />
-
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span>{activeProject.category}</span>
-              <span aria-hidden="true">·</span>
-              <span>{activeProject.client}</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono-tech">{activeProject.year}</span>
-            </div>
-
-            <h3
-              id="project-modal-title"
-              className="mt-3 text-2xl font-semibold tracking-tight text-slate-900"
-            >
-              {activeProject.title}
-            </h3>
-
-            <p className="mt-4 text-sm leading-relaxed text-slate-700">
-              {activeProject.summary}
-            </p>
-
-            <div className="mt-6 space-y-4 border-t border-slate-200 pt-5 text-sm">
-              <div>
-                <p className="text-xs font-medium text-amber-600">Outcome</p>
-                <p className="mt-1 text-slate-700">{activeProject.outcome}</p>
+            {/* Certificate Image, PDF, or Placeholder */}
+            {activeProject.image ? (
+              activeProject.isPdf ? (
+                <div className="relative w-full bg-white border-b border-slate-200">
+                  <div className="p-4">
+                    <embed
+                      src={`${activeProject.image}#view=FitH&toolbar=1`}
+                      type="application/pdf"
+                      className="w-full h-[70vh] rounded-lg border border-slate-200"
+                      title={activeProject.title}
+                    />
+                  </div>
+                  <div className="px-6 py-4 bg-slate-50 border-t border-slate-200">
+                    <a
+                      href={activeProject.image}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-amber-600 hover:text-amber-700"
+                    >
+                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                      <span>Open PDF in new tab</span>
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <div className="relative w-full bg-slate-50 border-b border-slate-200">
+                  <img
+                    src={activeProject.image}
+                    alt={`Certificate for ${activeProject.title}`}
+                    className="w-full h-auto object-contain max-h-[60vh] p-6"
+                  />
+                </div>
+              )
+            ) : (
+              <div className="relative w-full bg-gradient-to-br from-slate-50 to-slate-100 border-b border-slate-200">
+                <div className="flex items-center justify-center py-16 px-8">
+                  <div className="text-center">
+                    <div 
+                      className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full"
+                      style={{
+                        background: `linear-gradient(135deg, ${activeProject.accentFrom}, ${activeProject.accentTo})`
+                      }}
+                    >
+                      <svg className="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                    </div>
+                    <p className="text-base font-medium text-slate-700">Certificate Document</p>
+                    <p className="mt-2 text-sm text-slate-500">{activeProject.category} · {activeProject.year}</p>
+                  </div>
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-medium text-amber-600">Architecture</p>
-                <p className="mt-1 text-slate-700">
-                  {activeProject.architecture}
-                </p>
+            )}
+
+            <div className="p-7 sm:p-8">
+              <div
+                className="mb-5 h-[2px] w-20 rounded-full"
+                style={{
+                  backgroundImage: `linear-gradient(90deg, ${activeProject.accentFrom}, ${activeProject.accentTo})`,
+                }}
+              />
+
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <span>{activeProject.category}</span>
+                <span aria-hidden="true">·</span>
+                <span>{activeProject.client}</span>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono-tech">{activeProject.year}</span>
+              </div>
+
+              <h3
+                id="project-modal-title"
+                className="mt-3 text-2xl font-semibold tracking-tight text-slate-900"
+              >
+                {activeProject.title}
+              </h3>
+
+              <p className="mt-4 text-sm leading-relaxed text-slate-700">
+                {activeProject.summary}
+              </p>
+
+              <div className="mt-6 space-y-4 border-t border-slate-200 pt-5 text-sm">
+                <div>
+                  <p className="text-xs font-medium text-amber-600">Outcome</p>
+                  <p className="mt-1 text-slate-700">{activeProject.outcome}</p>
+                </div>
+                <div>
+                  <p className="text-xs font-medium text-amber-600">Skills & Competencies</p>
+                  <p className="mt-1 text-slate-700">
+                    {activeProject.architecture}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

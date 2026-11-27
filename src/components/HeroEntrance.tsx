@@ -118,7 +118,7 @@ interface ShockRing {
 const LINES: LineDefinition[] = [
   {
     id: 'welcome',
-    text: 'WELCOME',
+    text: 'PROFESSIONAL',
     colorClass: 'text-[#0F172A]',
     wireframeClass: 'arch-wireframe-navy',
     sizeClass: 'text-[clamp(2.2rem,7.2vw,6.1rem)] tracking-[0.02em]',
@@ -126,7 +126,7 @@ const LINES: LineDefinition[] = [
   },
   {
     id: 'tomy',
-    text: 'TO MY',
+    text: 'CERTIFIED',
     colorClass: 'text-[#0F172A]',
     wireframeClass: 'arch-wireframe-navy',
     sizeClass: 'text-[clamp(1.9rem,6.3vw,5.1rem)] tracking-[0.02em]',
