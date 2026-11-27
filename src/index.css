@@ -208,3 +208,36 @@
     transition: none !important;
   }
 }
+
+
+/* 3D Folder Effects */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.rotate-y-12 {
+  transform: rotateY(12deg);
+}
+
+@keyframes float-preview {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float-preview 3s ease-in-out infinite;
+}
+
+/* Smooth hover transitions for folder cards */
+.group:hover .folder-preview {
+  transform: translateY(-12px) scale(1.05);
+  opacity: 1;
+}

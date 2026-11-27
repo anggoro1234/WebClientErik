@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { ProfileAboutSection } from './ProfileAboutSection';
 import { PDFViewer } from './PDFViewer';
+import { CategoryFolders } from './CategoryFolders';
 import {
   CAPABILITIES,
   PORTFOLIO_PROJECTS,
@@ -167,8 +168,12 @@ export const PortfolioSections: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
-          {visibleProjects.map((project) => (
+        {/* Show Folder View for "All" category, Grid View for specific categories */}
+        {selectedCategory === 'All' ? (
+          <CategoryFolders onCategorySelect={(category) => setSelectedCategory(category)} />
+        ) : (
+          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+            {visibleProjects.map((project) => (
             <article
               key={project.id}
               className="group relative flex flex-col justify-between rounded-xl border border-slate-200 bg-white transition-colors duration-200 hover:border-amber-500/60 shadow-sm hover:shadow-md overflow-hidden"
@@ -255,7 +260,8 @@ export const PortfolioSections: React.FC = () => {
               </div>
             </article>
           ))}
-        </div>
+          </div>
+        )}
       </section>
 
       {/* Services Section */}
