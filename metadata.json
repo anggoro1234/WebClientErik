@@ -1,0 +1,6 @@
+{
+  "name": "WebsiteEric",
+  "description": "Futuristic interactive sci-fi portfolio hero with HTML5 Canvas 3D particle morphing, drag-to-rotate physics, and pulse shockwaves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

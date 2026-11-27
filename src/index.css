@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Oswald', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    background-color: #fafafa;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.font-display-wide {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Contractor amber display lines */
+.hero-line-white {
+  color: #ffffff;
+  text-shadow:
+    0 0 18px rgba(245, 158, 11, 0.34),
+    0 0 42px rgba(251, 191, 36, 0.18);
+  -webkit-text-stroke: 0.018em rgba(255, 255, 255, 0.85);
+}
+
+.hero-line-portfolio {
+  background-image: linear-gradient(
+    90deg,
+    #f59e0b 0%,
+    #fb923c 35%,
+    #fbbf24 70%,
+    #fde047 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.36));
+  -webkit-text-stroke: 0.018em transparent;
+}
+
+.hero-depth-white {
+  color: rgba(245, 158, 11, 0.24);
+  -webkit-text-stroke: 1px rgba(245, 158, 11, 0.36);
+}
+
+.hero-depth-portfolio {
+  color: rgba(251, 191, 36, 0.22);
+  -webkit-text-stroke: 1px rgba(245, 158, 11, 0.32);
+}
+
+.hero-eyebrow-glow {
+  color: #fbbf24;
+  text-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+}
+
+/* Contractor utility accents */
+.text-contractor-amber {
+  color: #f59e0b;
+}
+
+.border-contractor-amber {
+  border-color: #f59e0b;
+}
+
+.bg-contractor-amber {
+  background-color: #f59e0b;
+}
+
+.hover\:bg-contractor-amber\/10:hover {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+/* Architectural hero typography & wireframe helpers */
+.arch-hero-bg {
+  background-color: #fffdf7;
+  background-image: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 253, 247, 0) 0%,
+    rgba(234, 88, 12, 0.045) 78%,
+    rgba(15, 23, 42, 0.035) 100%
+  );
+}
+
+.arch-letter-stage {
+  display: inline-block;
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 720px;
+}
+
+.arch-letter-glyph {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform-origin: 50% 85%;
+  backface-visibility: hidden;
+}
+
+.arch-letter-wireframe {
+  position: absolute;
+  inset: 0;
+  display: inline-block;
+  pointer-events: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  will-change: opacity, transform;
+}
+
+.arch-wireframe-navy {
+  -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.65);
+}
+
+.arch-wireframe-orange {
+  -webkit-text-stroke: 1.5px rgba(234, 88, 12, 0.85);
+}
+
+/* Interactive Profile / About staggered entrance choreography */
+.profile-name-reveal {
+  opacity: 0;
+  letter-spacing: 0.085em;
+  transform: translate3d(-22px, 0, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    letter-spacing 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-name-reveal.is-revealed {
+  opacity: 1;
+  letter-spacing: 0.02em;
+  transform: translate3d(0, 0, 0);
+}
+
+.profile-underline-reveal {
+  transform: scaleX(0);
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+}
+
+.profile-underline-reveal.is-revealed {
+  transform: scaleX(1);
+}
+
+.profile-stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition-property: opacity, transform, color;
+  transition-duration: 580ms, 620ms, 240ms;
+  transition-timing-function:
+    cubic-bezier(0.22, 1, 0.36, 1),
+    cubic-bezier(0.22, 1, 0.36, 1),
+    ease;
+  transition-delay: var(--stagger-delay, 0ms), var(--stagger-delay, 0ms), 0ms;
+}
+
+.profile-stagger-item.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .arch-letter-glyph {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .arch-blueprint-layer,
+  .arch-letter-wireframe,
+  .arch-letter-box {
+    opacity: 0 !important;
+  }
+
+  .arch-cta-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .profile-name-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    letter-spacing: 0.02em !important;
+    transition: none !important;
+  }
+
+  .profile-underline-reveal,
+  .profile-stagger-item,
+  .profile-bg-parallax,
+  .profile-glass-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
