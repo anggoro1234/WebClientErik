@@ -65,10 +65,10 @@ export const PortfolioSections: React.FC = () => {
 
   // Reset to page 1 when category changes
   useEffect(() => {
-    // Scroll to portfolio section when category changes
-    const portfolioSection = document.getElementById('portfolio');
-    if (portfolioSection && selectedCategory !== 'All') {
-      portfolioSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Scroll to certificates section when category changes
+    const certificatesSection = document.getElementById('certificates');
+    if (certificatesSection && selectedCategory !== 'All') {
+      certificatesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, [selectedCategory]);
 
@@ -120,23 +120,23 @@ export const PortfolioSections: React.FC = () => {
       {/* Interactive Profile / About Section */}
       <ProfileAboutSection />
 
-      {/* Portfolio Section */}
+      {/* Certificates Section */}
       <section
-        id="portfolio"
-        aria-labelledby="portfolio-heading"
+        id="certificates"
+        aria-labelledby="certificates-heading"
         className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32"
       >
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <p className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
-              Certifications & Projects
+              Professional Certifications
             </p>
             <h2
-              id="portfolio-heading"
+              id="certificates-heading"
               className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Professional Experience &amp; Certifications
+              My Certificates
             </h2>
           </div>
 

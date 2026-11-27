@@ -77,10 +77,10 @@ export default function App() {
               About
             </a>
             <a
-              href="#portfolio"
+              href="#certificates"
               className="whitespace-nowrap transition-colors hover:text-amber-600 shrink-0"
             >
-              Portfolio
+              Certificates
             </a>
             <a
               href="#contact"
