@@ -18,7 +18,7 @@ const CATEGORIES: ProjectCategory[] = [
   'Safety & Health',
 ];
 
-const ITEMS_PER_PAGE = 12; // Show 12 certificates per page
+const MAX_ITEMS_PER_CATEGORY = 5; // Show max 5 certificates per category
 
 export const PortfolioSections: React.FC = () => {
   const [selectedCategory, setSelectedCategory] =
@@ -34,17 +34,34 @@ export const PortfolioSections: React.FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  // Filter projects by category
-  const filteredProjects =
-    selectedCategory === 'All'
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === selectedCategory);
-
-  // For "All" category, limit to first 12 items to prevent lag
-  // For specific categories, show all items in that category
-  const visibleProjects = selectedCategory === 'All' 
-    ? filteredProjects.slice(0, ITEMS_PER_PAGE)
-    : filteredProjects;
+  // Filter and limit projects by category
+  const visibleProjects = React.useMemo(() => {
+    if (selectedCategory === 'All') {
+      // For "All", show max 5 from each category
+      const categories: Exclude<ProjectCategory, 'All'>[] = [
+        'Media Production',
+        'Visual Arts',
+        'Digital Marketing',
+        'Communication',
+        'Safety & Health'
+      ];
+      
+      const result: PortfolioProject[] = [];
+      categories.forEach(cat => {
+        const categoryProjects = PORTFOLIO_PROJECTS
+          .filter(p => p.category === cat)
+          .slice(0, MAX_ITEMS_PER_CATEGORY);
+        result.push(...categoryProjects);
+      });
+      
+      return result;
+    } else {
+      // For specific category, show max 5
+      return PORTFOLIO_PROJECTS
+        .filter(p => p.category === selectedCategory)
+        .slice(0, MAX_ITEMS_PER_CATEGORY);
+    }
+  }, [selectedCategory]);
 
   // Reset to page 1 when category changes
   useEffect(() => {
@@ -239,17 +256,6 @@ export const PortfolioSections: React.FC = () => {
             </article>
           ))}
         </div>
-
-        {/* Show hint for "All" category */}
-        {selectedCategory === 'All' && PORTFOLIO_PROJECTS.length > ITEMS_PER_PAGE && (
-          <div className="mt-8 text-center">
-            <p className="text-sm text-slate-600 mb-4">
-              Showing {ITEMS_PER_PAGE} of {PORTFOLIO_PROJECTS.length} certificates. 
-              <br />
-              Select a specific category above to view all certificates in that area.
-            </p>
-          </div>
-        )}
       </section>
 
       {/* Services Section */}
