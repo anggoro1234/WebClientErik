@@ -18,6 +18,8 @@ const CATEGORIES: ProjectCategory[] = [
   'Safety & Health',
 ];
 
+const ITEMS_PER_PAGE = 12; // Show 12 certificates per page
+
 export const PortfolioSections: React.FC = () => {
   const [selectedCategory, setSelectedCategory] =
     useState<ProjectCategory>('All');
@@ -32,10 +34,26 @@ export const PortfolioSections: React.FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const visibleProjects =
+  // Filter projects by category
+  const filteredProjects =
     selectedCategory === 'All'
       ? PORTFOLIO_PROJECTS
       : PORTFOLIO_PROJECTS.filter((p) => p.category === selectedCategory);
+
+  // For "All" category, limit to first 12 items to prevent lag
+  // For specific categories, show all items in that category
+  const visibleProjects = selectedCategory === 'All' 
+    ? filteredProjects.slice(0, ITEMS_PER_PAGE)
+    : filteredProjects;
+
+  // Reset to page 1 when category changes
+  useEffect(() => {
+    // Scroll to portfolio section when category changes
+    const portfolioSection = document.getElementById('portfolio');
+    if (portfolioSection && selectedCategory !== 'All') {
+      portfolioSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [selectedCategory]);
 
   // Close project detail modal on Escape
   useEffect(() => {
@@ -221,6 +239,17 @@ export const PortfolioSections: React.FC = () => {
             </article>
           ))}
         </div>
+
+        {/* Show hint for "All" category */}
+        {selectedCategory === 'All' && PORTFOLIO_PROJECTS.length > ITEMS_PER_PAGE && (
+          <div className="mt-8 text-center">
+            <p className="text-sm text-slate-600 mb-4">
+              Showing {ITEMS_PER_PAGE} of {PORTFOLIO_PROJECTS.length} certificates. 
+              <br />
+              Select a specific category above to view all certificates in that area.
+            </p>
+          </div>
+        )}
       </section>
 
       {/* Services Section */}
