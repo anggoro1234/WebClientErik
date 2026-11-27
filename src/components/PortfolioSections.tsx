@@ -10,15 +10,6 @@ import {
   ProjectCategory,
 } from '../data/portfolioData';
 
-const CATEGORIES: ProjectCategory[] = [
-  'All',
-  'Media Production',
-  'Visual Arts',
-  'Digital Marketing',
-  'Communication',
-  'Safety & Health',
-];
-
 const MAX_ITEMS_PER_CATEGORY = 5; // Show max 5 certificates per category
 
 export const PortfolioSections: React.FC = () => {
@@ -127,52 +118,37 @@ export const PortfolioSections: React.FC = () => {
         aria-labelledby="certificates-heading"
         className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32"
       >
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-xl">
-            <p className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
-              Professional Certifications
-            </p>
-            <h2
-              id="certificates-heading"
-              className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
-              style={{ textWrap: 'balance' }}
-            >
-              My Certificates
-            </h2>
-          </div>
-
-          {/* Interactive category filter controls */}
-          <div
-            role="group"
-            aria-label="Filter projects by discipline"
-            className="inline-flex flex-wrap items-center gap-1 self-start rounded-lg border border-slate-200 bg-white p-1 md:self-auto shadow-sm"
+        <div className="max-w-xl">
+          <p className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
+            Professional Certifications
+          </p>
+          <h2
+            id="certificates-heading"
+            className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
+            style={{ textWrap: 'balance' }}
           >
-            {CATEGORIES.map((category) => {
-              const active = selectedCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setSelectedCategory(category)}
-                  aria-pressed={active}
-                  className={`rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 ${
-                    active
-                      ? 'bg-amber-500 text-white'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+            My Certificates
+          </h2>
         </div>
 
         {/* Show Folder View for "All" category, Grid View for specific categories */}
         {selectedCategory === 'All' ? (
           <CategoryFolders onCategorySelect={(category) => setSelectedCategory(category)} />
         ) : (
-          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <>
+            {/* Back to All button */}
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('All')}
+              className="mt-8 inline-flex items-center gap-2 text-sm text-slate-600 hover:text-amber-600 transition-colors"
+            >
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              Back to Categories
+            </button>
+            
+            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
             {visibleProjects.map((project) => (
             <article
               key={project.id}
@@ -260,7 +236,8 @@ export const PortfolioSections: React.FC = () => {
               </div>
             </article>
           ))}
-          </div>
+            </div>
+          </>
         )}
       </section>
 
