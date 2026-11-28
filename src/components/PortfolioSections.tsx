@@ -17,7 +17,7 @@ import { ProfileAboutSection } from './ProfileAboutSection';
 import {
   AboutTitleStage,
   CertificatesZoomStage,
-  ContactScatterStage,
+  ExperienceZoomStage,
 } from './motion/PageStages';
 import { PDFViewer } from './PDFViewer';
 import { CategoryFolders } from './CategoryFolders';
@@ -135,16 +135,19 @@ export const PortfolioSections: React.FC = () => {
       <AboutTitleStage />
 
       {/* Interactive Profile / About Section — membuka dari kartu menjadi layar penuh saat di-scroll */}
-      <div className="bg-[#0F172A]">
-        <SectionUnfold inset={8} radius={56}>
+      <div className="bg-[#0F172A] -mt-24">
+        <SectionUnfold inset={0} radius={0}>
           <ProfileAboutSection />
         </SectionUnfold>
       </div>
+      {/* TRANSISI 2 — → EXPERIENCE: tulisan membesar dengan background putih */}
+      <div id="experience">
+        <ExperienceZoomStage />
+      </div>
 
-      {/* Services Section - Professional Skills & Expertise */}
+      {/* Experience Section - Professional Skills & Expertise (akan diisi dengan Work History) */}
       <section
-        id="capabilities"
-        aria-labelledby="capabilities-heading"
+        aria-labelledby="experience-heading"
         className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-28"
       >
         <div className="max-w-xl">
@@ -152,7 +155,7 @@ export const PortfolioSections: React.FC = () => {
             Core Competencies
           </Eyebrow>
           <AnimatedHeading
-            id="capabilities-heading"
+            id="experience-heading"
             text="Professional Skills & Expertise"
             className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
             style={{ textWrap: 'balance' }}
@@ -194,12 +197,11 @@ export const PortfolioSections: React.FC = () => {
         </Stagger>
       </section>
 
-      {/* TRANSISI 2 — → CERTIFICATES: tulisan membesar sampai membanjiri layar */}
+      {/* TRANSISI 3 — → CERTIFICATES: tulisan membesar sampai membanjiri layar */}
       <CertificatesZoomStage />
 
       {/* Certificates Section */}
       <section
-        id="certificates"
         aria-labelledby="certificates-heading"
         className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32"
       >
@@ -346,9 +348,6 @@ export const PortfolioSections: React.FC = () => {
         )}
         </AnimatePresence>
       </section>
-
-      {/* TRANSISI 3 — → CONTACT: foto terbang berhamburan, lalu judul muncul */}
-      <ContactScatterStage />
 
       {/* Contact Section - Modern Redesign */}
       <section

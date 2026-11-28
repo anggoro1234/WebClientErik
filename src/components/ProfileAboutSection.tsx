@@ -400,21 +400,15 @@ export const ProfileAboutSection: React.FC = () => {
     <section
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className={`profile-about-section relative w-full overflow-hidden border-t transition-colors duration-500 ${
-        isFullBio
-          ? 'border-slate-800 bg-[#0F172A] text-slate-100'
-          : 'arch-hero-bg border-slate-200/80 text-[#0F172A]'
-      }`}
+      className={`profile-about-section relative w-full overflow-hidden border-t transition-colors duration-500 border-slate-800 bg-[#0F172A] text-slate-100`}
     >
       {/* Subtle architectural drafting grid background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
-          opacity: isFullBio ? 0.12 : 0.45,
-          backgroundImage: isFullBio
-            ? 'linear-gradient(to right, rgba(245, 158, 11, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(245, 158, 11, 0.14) 1px, transparent 1px)'
-            : 'linear-gradient(to right, rgba(234, 88, 12, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(234, 88, 12, 0.055) 1px, transparent 1px)',
+          opacity: 0.12,
+          backgroundImage: 'linear-gradient(to right, rgba(245, 158, 11, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(245, 158, 11, 0.14) 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }}
       />
@@ -422,9 +416,7 @@ export const ProfileAboutSection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
         {/* Top Utility Strip: Eyebrow + Reading Focus Mode Toggle */}
         <div
-          className={`mb-10 flex flex-wrap items-center justify-between gap-4 border-b pb-4 transition-colors duration-300 ${
-            isFullBio ? 'border-white/12' : 'border-[#0F172A]/10'
-          }`}
+          className={`mb-10 flex flex-wrap items-center justify-between gap-4 border-b pb-4 transition-colors duration-300 border-white/12`}
         >
           <div className="flex items-center gap-2.5">
             <span
@@ -484,18 +476,14 @@ export const ProfileAboutSection: React.FC = () => {
           >
             <h2
               id="about-heading"
-              className={`profile-name-reveal font-display-wide text-[clamp(1.9rem,3vw,2.85rem)] leading-[1.06] font-bold uppercase ${
-                isFullBio ? 'text-white' : 'text-[#0F172A]'
-              } ${isVisible ? 'is-revealed' : ''}`}
+              className={`profile-name-reveal font-display-wide text-[clamp(1.9rem,3vw,2.85rem)] leading-[1.06] font-bold uppercase text-white ${isVisible ? 'is-revealed' : ''}`}
             >
               TUBAGUS FARRY NUR RAMADHANA
             </h2>
 
             {/* Safety-accent animated underline */}
             <div
-              className={`mt-4 h-[3px] w-full max-w-[200px] overflow-hidden rounded-full ${
-                isFullBio ? 'bg-white/12' : 'bg-[#0F172A]/10'
-              }`}
+              className={`mt-4 h-[3px] w-full max-w-[200px] overflow-hidden rounded-full bg-white/12`}
             >
               <div
                 className={`profile-underline-reveal h-full w-full origin-left bg-gradient-to-r from-[#EA580C] via-[#F59E0B] to-amber-300 ${
@@ -506,11 +494,7 @@ export const ProfileAboutSection: React.FC = () => {
 
             {/* Role Badge Summary */}
             <p
-              className={`profile-stagger-item mt-4 inline-flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-xl border px-3.5 py-2.5 text-xs font-medium leading-relaxed transition-colors duration-300 ${
-                isFullBio
-                  ? 'border-amber-500/30 bg-amber-500/12 text-amber-200'
-                  : 'border-[#EA580C]/25 bg-[#EA580C]/[0.07] text-[#0F172A]'
-              } ${isVisible ? 'is-revealed' : ''}`}
+              className={`profile-stagger-item mt-4 inline-flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-xl border px-3.5 py-2.5 text-xs font-medium leading-relaxed transition-colors duration-300 border-amber-500/30 bg-amber-500/12 text-amber-200 ${isVisible ? 'is-revealed' : ''}`}
               style={{ '--stagger-delay': '120ms' } as React.CSSProperties}
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />

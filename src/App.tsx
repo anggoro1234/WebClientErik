@@ -8,6 +8,7 @@ import { EASE, ScrollProgress } from './components/motion/primitives';
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'certificates', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -38,7 +39,7 @@ export default function App() {
           if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+      { rootMargin: '-20% 0px -70% 0px', threshold: 0 },
     );
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -55,7 +56,29 @@ export default function App() {
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
-    if (el) {
+    if (!el) return;
+    
+    // For animated stages with scroll-driven animations, jump to the meaningful state
+    if (id === 'about') {
+      // Get the parent container (AboutTitleStage) which has the actual scroll height
+      const aboutStage = el.closest('[aria-hidden="true"]') || el;
+      const stageTop = aboutStage.getBoundingClientRect().top + window.scrollY;
+      // AboutTitleStage is 130vh, jump to ~35% (45vh) where text is assembled and centered
+      const targetScroll = stageTop + window.innerHeight * 0.35;
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+    } else if (id === 'experience') {
+      const expTop = el.getBoundingClientRect().top + window.scrollY;
+      // ExperienceZoomStage is 140vh, jump to ~25% (35vh) where text is visible and assembled
+      const targetScroll = expTop + window.innerHeight * 0.25;
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+    } else if (id === 'certificates') {
+      // Get the parent container (CertificatesZoomStage)
+      const certStage = el.closest('[aria-hidden="true"]') || el;
+      const stageTop = certStage.getBoundingClientRect().top + window.scrollY;
+      // CertificatesZoomStage is 180vh, jump to ~20% (36vh) where text is visible and assembled
+      const targetScroll = stageTop + window.innerHeight * 0.2;
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+    } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
@@ -112,9 +135,12 @@ export default function App() {
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
-                <a
+                <button
                   key={item.id}
-                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(item.id);
+                  }}
                   aria-current={isActive ? 'true' : undefined}
                   className={`relative whitespace-nowrap py-1 transition-colors duration-300 hover:text-amber-600 shrink-0 ${
                     isActive ? 'text-amber-600' : ''
@@ -129,7 +155,7 @@ export default function App() {
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
-                </a>
+                </button>
               );
             })}
           </nav>

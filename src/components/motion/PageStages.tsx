@@ -65,8 +65,8 @@ export const AboutTitleStage: React.FC = () => {
   if (reduce) return null;
 
   return (
-    <div id="about" ref={ref} aria-hidden="true" className="relative h-[130vh] bg-[#0F172A]">
-      <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden bg-[#0F172A]">
+    <div ref={ref} aria-hidden="true" className="relative h-[130vh] bg-[#0F172A]">
+      <div id="about" className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden bg-[#0F172A]">
         {/* grid arsitektur + cahaya amber, senada dengan mode Full Bio */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.12]"
@@ -135,8 +135,8 @@ export const CertificatesZoomStage: React.FC = () => {
     const eased = t * t * (3 - 2 * t);
     return Math.pow(90, eased);
   });
-  const textOpacity = useTransform(progress, [0, 0.14], [0, 1]);
-  const tracking = useTransform(progress, [0, 0.2], ['0.3em', '0.03em']);
+  const textOpacity = useTransform(progress, [0, 0.08], [0, 1]);
+  const tracking = useTransform(progress, [0, 0.05], ['0.02em', '0.02em']);
   const subOpacity = useTransform(progress, [0.08, 0.2, 0.4, 0.55], [0, 1, 1, 0]);
   const flood = useTransform(progress, [0.62, 0.9], [0, 1]);
 
@@ -146,9 +146,9 @@ export const CertificatesZoomStage: React.FC = () => {
     <div
       ref={ref}
       aria-hidden="true"
-      className="relative h-[270vh] overflow-clip rounded-t-[3rem] bg-[#0F172A]"
+      className="relative h-[180vh] overflow-clip rounded-t-[3rem] bg-[#0F172A]"
     >
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#0F172A]">
+      <div id="certificates" className="sticky top-0 h-[100svh] overflow-hidden bg-[#0F172A]">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.1]"
           style={{
@@ -303,6 +303,87 @@ export const ContactScatterStage: React.FC = () => {
             className="mt-6 h-[3px] w-44 origin-center rounded-full bg-gradient-to-r from-[#EA580C] via-[#F59E0B] to-amber-300"
           />
         </motion.div>
+      </div>
+    </div>
+  );
+};
+
+/* -------------------------------------------------------------------------- */
+/*  4. → EXPERIENCE : tulisan membesar dengan background putih/cream          */
+/* -------------------------------------------------------------------------- */
+export const ExperienceZoomStage: React.FC = () => {
+  const reduce = useReducedMotion();
+  const { ref, progress } = useStageProgress();
+
+  // Zoom eksponensial, 1x → 70x (sedikit lebih kecil dari Certificates)
+  const scale = useTransform(progress, (v) => {
+    const t = clamp01((v - 0.18) / 0.68);
+    const eased = t * t * (3 - 2 * t);
+    return Math.pow(70, eased);
+  });
+  const textOpacity = useTransform(progress, [0, 0.14], [0, 1]);
+  const tracking = useTransform(progress, [0, 0.05], ['0.02em', '0.02em']);
+  const subOpacity = useTransform(progress, [0.08, 0.2, 0.4, 0.55], [0, 1, 1, 0]);
+  const flood = useTransform(progress, [0.62, 0.9], [0, 1]);
+
+  if (reduce) return null;
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="relative h-[140vh] overflow-clip bg-white"
+    >
+      <div className="sticky top-0 h-[100svh] overflow-hidden bg-white">
+        {/* Grid pattern dengan amber - lebih subtle */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.08]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(245,158,11,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,158,11,0.4) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+        />
+        {/* Radial glow amber */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(245,158,11,0.12), transparent 70%)',
+          }}
+        />
+
+        {/* SVG supaya huruf tetap tajam walau diperbesar puluhan kali */}
+        <svg
+          viewBox="0 0 1600 600"
+          preserveAspectRatio="xMidYMid meet"
+          className="absolute inset-0 h-full w-full"
+        >
+          <motion.g style={{ scale, originX: 0.5, originY: 0.58 }}>
+            <motion.text
+              x="800"
+              y="360"
+              textAnchor="middle"
+              fill="#0F172A"
+              fontFamily="Oswald, sans-serif"
+              fontWeight={700}
+              fontSize={180}
+              style={{ opacity: textOpacity, letterSpacing: tracking }}
+            >
+              EXPERIENCE
+            </motion.text>
+          </motion.g>
+        </svg>
+
+        <motion.p
+          style={{ opacity: subOpacity }}
+          className="font-mono-tech absolute inset-x-0 bottom-[22%] text-center text-xs tracking-[0.32em] text-amber-600 uppercase"
+        >
+          Professional Journey
+        </motion.p>
+
+        {/* Banjir putih → menyatu dengan halaman experience di bawahnya */}
+        <motion.div style={{ opacity: flood }} className="absolute inset-0 bg-[#fafafa]" />
       </div>
     </div>
   );
