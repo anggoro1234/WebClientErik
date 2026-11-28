@@ -1,6 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
+import {
+  AnimatedHeading,
+  AssembleText,
+  EASE,
+  flyIn,
+  Eyebrow,
+  Reveal,
+  SectionUnfold,
+  Stagger,
+  StaggerItem,
+  staggerItem,
+} from './motion/primitives';
 import { ProfileAboutSection } from './ProfileAboutSection';
+import {
+  AboutTitleStage,
+  CertificatesZoomStage,
+  ContactScatterStage,
+} from './motion/PageStages';
 import { PDFViewer } from './PDFViewer';
 import { CategoryFolders } from './CategoryFolders';
 import profilePortrait from '../assets/profile-portrait.webp';
@@ -26,6 +44,14 @@ export const PortfolioSections: React.FC = () => {
   const [message, setMessage] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+
+  // Parallax halus untuk foto di bagian kontak
+  const contactRef = React.useRef<HTMLElement | null>(null);
+  const { scrollYProgress: contactProgress } = useScroll({
+    target: contactRef,
+    offset: ['start end', 'end start'],
+  });
+  const portraitY = useTransform(contactProgress, [0, 1], ['-7%', '7%']);
 
   // Filter and limit projects by category
   const visibleProjects = React.useMemo(() => {
@@ -105,13 +131,15 @@ export const PortfolioSections: React.FC = () => {
 
   return (
     <div className="relative bg-white text-slate-900">
-      {/* Subtle hairline divider separating the 100vh entrance from the portfolio archive */}
-      <div className="mx-auto max-w-6xl px-6 sm:px-10">
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-amber-500/25 to-transparent" />
-      </div>
+      {/* TRANSISI 1 — Home → About: judul raksasa "About Me" tertahan lalu mengecil naik */}
+      <AboutTitleStage />
 
-      {/* Interactive Profile / About Section */}
-      <ProfileAboutSection />
+      {/* Interactive Profile / About Section — membuka dari kartu menjadi layar penuh saat di-scroll */}
+      <div className="bg-[#0F172A]">
+        <SectionUnfold inset={8} radius={56}>
+          <ProfileAboutSection />
+        </SectionUnfold>
+      </div>
 
       {/* Services Section - Professional Skills & Expertise */}
       <section
@@ -120,22 +148,40 @@ export const PortfolioSections: React.FC = () => {
         className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-28"
       >
         <div className="max-w-xl">
-          <p className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
+          <Eyebrow className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
             Core Competencies
-          </p>
-          <h2
+          </Eyebrow>
+          <AnimatedHeading
             id="capabilities-heading"
+            text="Professional Skills & Expertise"
             className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
             style={{ textWrap: 'balance' }}
-          >
-            Professional Skills &amp; Expertise
-          </h2>
+          />
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3">
+        <Stagger className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3" stagger={0.16} delayChildren={0.15}>
           {CAPABILITIES.map((item) => (
-            <div key={item.index} className="space-y-3">
-              <p className="font-mono-tech text-sm font-medium text-amber-300">
+            <motion.div
+              key={item.index}
+              variants={{
+                ...staggerItem,
+                hover: { y: -6, transition: { type: 'spring', stiffness: 300, damping: 22 } },
+              }}
+              whileHover="hover"
+              className="group relative space-y-3 pt-6"
+            >
+              {/* garis amber yang "digambar" saat kartu muncul & memanjang saat hover */}
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-slate-200">
+                <motion.div
+                  className="h-full origin-left bg-gradient-to-r from-[#EA580C] to-amber-400"
+                  variants={{
+                    hidden: { scaleX: 0 },
+                    show: { scaleX: 0.3, transition: { duration: 1.1, ease: EASE, delay: 0.3 } },
+                    hover: { scaleX: 1, transition: { duration: 0.6, ease: EASE } },
+                  }}
+                />
+              </div>
+              <p className="font-mono-tech text-sm font-medium text-amber-300 transition-transform duration-500 group-hover:translate-x-1">
                 {item.index}
               </p>
               <h3 className="text-lg font-semibold text-slate-900">{item.title}</h3>
@@ -143,51 +189,74 @@ export const PortfolioSections: React.FC = () => {
                 {item.description}
               </p>
               <p className="pt-2 text-xs text-slate-500">{item.focus}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </Stagger>
       </section>
+
+      {/* TRANSISI 2 — → CERTIFICATES: tulisan membesar sampai membanjiri layar */}
+      <CertificatesZoomStage />
 
       {/* Certificates Section */}
       <section
         id="certificates"
         aria-labelledby="certificates-heading"
-        className="mx-auto max-w-6xl border-t border-slate-200/60 px-6 py-24 sm:px-10 sm:py-32"
+        className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32"
       >
         <div className="max-w-xl">
-          <p className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
+          <Eyebrow className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
             Professional Certifications
-          </p>
-          <h2
+          </Eyebrow>
+          <AnimatedHeading
             id="certificates-heading"
+            text="My Certificates"
             className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
             style={{ textWrap: 'balance' }}
-          >
-            My Certificates
-          </h2>
+          />
         </div>
 
-        {/* Show Folder View for "All" category, Grid View for specific categories */}
+        {/* Show Folder View for "All" category, Grid View for specific categories.
+            Perpindahan antar tampilan memakai crossfade + slide supaya terasa seperti "buka folder". */}
+        <AnimatePresence mode="wait" initial={false}>
         {selectedCategory === 'All' ? (
-          <CategoryFolders onCategorySelect={(category) => setSelectedCategory(category)} />
+          <motion.div
+            key="folders"
+            exit={{ opacity: 0, y: -24, scale: 0.97, filter: 'blur(6px)' }}
+            transition={{ duration: 0.35, ease: EASE }}
+          >
+            <CategoryFolders onCategorySelect={(category) => setSelectedCategory(category)} />
+          </motion.div>
         ) : (
-          <>
+          <motion.div
+            key={`grid-${selectedCategory}`}
+            initial={{ opacity: 0, y: 30, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.98 }}
+            transition={{ duration: 0.5, ease: EASE }}
+          >
             {/* Back to All button */}
-            <button
+            <motion.button
               type="button"
               onClick={() => setSelectedCategory('All')}
+              whileHover={{ x: -4 }}
+              whileTap={{ scale: 0.96 }}
               className="mt-8 inline-flex items-center gap-2 text-sm text-slate-600 hover:text-amber-600 transition-colors"
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
               Back to Categories
-            </button>
+            </motion.button>
             
-            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+            <Stagger className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2" stagger={0.1} delayChildren={0.1} inView={false}>
             {visibleProjects.map((project) => (
-            <article
+            <motion.article
               key={project.id}
+              variants={{
+                hidden: { opacity: 0, y: 50, scale: 0.96 },
+                show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: EASE } },
+              }}
+              whileHover={{ y: -6 }}
               className="group relative flex flex-col justify-between rounded-xl border border-slate-200 bg-white transition-colors duration-200 hover:border-amber-500/60 shadow-sm hover:shadow-md overflow-hidden"
             >
               {/* Certificate Image, PDF, or Placeholder */}
@@ -270,49 +339,63 @@ export const PortfolioSections: React.FC = () => {
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
-            </article>
+            </motion.article>
           ))}
-            </div>
-          </>
+            </Stagger>
+          </motion.div>
         )}
+        </AnimatePresence>
       </section>
+
+      {/* TRANSISI 3 — → CONTACT: foto terbang berhamburan, lalu judul muncul */}
+      <ContactScatterStage />
 
       {/* Contact Section - Modern Redesign */}
       <section
         id="contact"
+        ref={contactRef}
         aria-labelledby="contact-heading"
         className="relative mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32 overflow-hidden"
       >
         {/* Background decoration */}
         <div className="absolute inset-0 -z-10 opacity-40">
-          <div className="absolute top-20 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 left-10 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl"></div>
+          <motion.div
+            animate={{ x: [0, 28, 0], y: [0, -22, 0] }}
+            transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute top-20 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"
+          />
+          <motion.div
+            animate={{ x: [0, -24, 0], y: [0, 26, 0] }}
+            transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute bottom-20 left-10 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl"
+          />
         </div>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Column - Contact Info Card */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
+              <Eyebrow className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
                 Get In Touch
-              </p>
-              <h2
+              </Eyebrow>
+              <AnimatedHeading
                 id="contact-heading"
+                text="Let's Connect"
                 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
                 style={{ textWrap: 'balance' }}
-              >
-                Let's Connect
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Interested in collaboration or have questions about my services? 
-                Reach out and I'll get back to you as soon as possible.
-              </p>
+              />
+              <Reveal delay={0.25} distance={24} blur>
+                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                  Interested in collaboration or have questions about my services? 
+                  Reach out and I'll get back to you as soon as possible.
+                </p>
+              </Reveal>
             </div>
 
             {/* Contact Methods Card */}
-            <div className="space-y-4 pt-4">
+            <Stagger className="space-y-4 pt-4" stagger={0.14} delayChildren={0.2}>
               {/* Email */}
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-500/50 hover:shadow-sm transition-all group">
+              <motion.div variants={staggerItem} whileHover={{ x: 6 }} transition={{ type: "spring", stiffness: 320, damping: 24 }} className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-500/50 hover:shadow-sm transition-[border-color,box-shadow] group">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500/10 to-orange-500/10 group-hover:from-amber-500/20 group-hover:to-orange-500/20 transition-colors">
                   <svg className="h-5 w-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -324,10 +407,10 @@ export const PortfolioSections: React.FC = () => {
                     tubagusfarry@example.com
                   </a>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Phone */}
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-500/50 hover:shadow-sm transition-all group">
+              <motion.div variants={staggerItem} whileHover={{ x: 6 }} transition={{ type: "spring", stiffness: 320, damping: 24 }} className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-500/50 hover:shadow-sm transition-[border-color,box-shadow] group">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500/10 to-cyan-500/10 group-hover:from-blue-500/20 group-hover:to-cyan-500/20 transition-colors">
                   <svg className="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -339,10 +422,10 @@ export const PortfolioSections: React.FC = () => {
                     +62 812-3456-7890
                   </a>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Location */}
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-purple-500/50 hover:shadow-sm transition-all group">
+              <motion.div variants={staggerItem} whileHover={{ x: 6 }} transition={{ type: "spring", stiffness: 320, damping: 24 }} className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-purple-500/50 hover:shadow-sm transition-[border-color,box-shadow] group">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500/10 to-pink-500/10 group-hover:from-purple-500/20 group-hover:to-pink-500/20 transition-colors">
                   <svg className="h-5 w-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -355,74 +438,107 @@ export const PortfolioSections: React.FC = () => {
                     Bandung, Indonesia
                   </p>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </Stagger>
           </div>
 
           {/* Right Column - Client Professional Photo */}
-          <div className="lg:col-span-7">
+          <motion.div
+            className="lg:col-span-7"
+            initial={{ clipPath: 'inset(100% 0% 0% 0% round 16px)', opacity: 0 }}
+            whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 1.3, ease: EASE }}
+          >
             <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg h-full">
-              <div className="relative h-full min-h-[600px] bg-gradient-to-br from-slate-50 to-slate-100">
-                <img 
-                  src={profilePortrait} 
+              <div className="relative h-full min-h-[600px] overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100">
+                <motion.img
+                  src={profilePortrait}
                   alt="Tubagus Farry Nur Ramadhana - Safety Professional"
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-center will-change-transform"
+                  style={{ y: portraitY, scale: 1.16 }}
+                  initial={{ filter: 'blur(12px)' }}
+                  whileInView={{ filter: 'blur(0px)' }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
                 />
                 {/* Gradient overlay */}
                 <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
                 {/* Name overlay */}
-                <div className="absolute inset-x-0 bottom-0 p-8">
-                  <p className="text-2xl font-bold text-white drop-shadow-lg">
-                    Tubagus Farry Nur Ramadhana
-                  </p>
-                  <p className="mt-2 text-sm text-white/95 drop-shadow">
-                    Safety & Media Production Professional
-                  </p>
+                <Stagger className="absolute inset-x-0 bottom-0 p-8" stagger={0.12} delayChildren={0.9} amount={0.3}>
+                  <StaggerItem>
+                    <p className="text-2xl font-bold text-white drop-shadow-lg">
+                      Tubagus Farry Nur Ramadhana
+                    </p>
+                  </StaggerItem>
+                  <StaggerItem>
+                    <p className="mt-2 text-sm text-white/95 drop-shadow">
+                      Safety & Media Production Professional
+                    </p>
+                  </StaggerItem>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center rounded-full bg-white/20 backdrop-blur-sm px-3 py-1 text-xs font-medium text-white border border-white/30">
-                      K3 Certified
-                    </span>
-                    <span className="inline-flex items-center rounded-full bg-white/20 backdrop-blur-sm px-3 py-1 text-xs font-medium text-white border border-white/30">
-                      Media Production
-                    </span>
-                    <span className="inline-flex items-center rounded-full bg-white/20 backdrop-blur-sm px-3 py-1 text-xs font-medium text-white border border-white/30">
-                      Visual Arts
-                    </span>
+                    {['K3 Certified', 'Media Production', 'Visual Arts'].map((tag) => (
+                      <StaggerItem key={tag}>
+                        <span className="inline-flex items-center rounded-full bg-white/20 backdrop-blur-sm px-3 py-1 text-xs font-medium text-white border border-white/30">
+                          {tag}
+                        </span>
+                      </StaggerItem>
+                    ))}
                   </div>
-                </div>
+                </Stagger>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Quiet Editorial Footer */}
       <footer className="mx-auto max-w-6xl border-t border-slate-200/60 px-6 py-10 sm:px-10">
-        <div className="flex flex-col items-start justify-between gap-4 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>© 2026 Tubagus Farry Nur Ramadhana. All rights reserved.</p>
-          <a
-            href="#home"
-            className="text-slate-500 transition-colors hover:text-amber-600"
-          >
-            Back to Top
-          </a>
-        </div>
+        <Reveal distance={20} duration={0.9} amount={0.6}>
+          <div className="flex flex-col items-start justify-between gap-4 text-xs text-slate-500 sm:flex-row sm:items-center">
+            <p>© 2026 Tubagus Farry Nur Ramadhana. All rights reserved.</p>
+            <a
+              href="#home"
+              className="group inline-flex items-center gap-1.5 text-slate-500 transition-colors hover:text-amber-600"
+            >
+              <span>Back to Top</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-300 group-hover:-translate-y-1"
+              >
+                ↑
+              </span>
+            </a>
+          </div>
+        </Reveal>
       </footer>
 
       {/* Accessible Project Detail Modal */}
+      <AnimatePresence>
       {activeProject && (
-        <div
+        <motion.div
+          key="project-modal"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
           onClick={(e) => {
             if (e.target === e.currentTarget) {
               setActiveProject(null);
             }
           }}
         >
-          <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl">
+          <motion.div
+            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl"
+            initial={{ opacity: 0, y: 60, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 40, scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+          >
             <button
               type="button"
               onClick={() => setActiveProject(null)}
@@ -528,9 +644,10 @@ export const PortfolioSections: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 };

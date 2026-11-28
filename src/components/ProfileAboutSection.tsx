@@ -398,7 +398,6 @@ export const ProfileAboutSection: React.FC = () => {
 
   return (
     <section
-      id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
       className={`profile-about-section relative w-full overflow-hidden border-t transition-colors duration-500 ${

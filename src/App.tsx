@@ -1,11 +1,48 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Hammer } from 'lucide-react';
+import { MotionConfig, motion, useScroll, useTransform } from 'motion/react';
 import { HeroEntrance } from './components/HeroEntrance';
 import { PortfolioSections } from './components/PortfolioSections';
+import { EASE, ScrollProgress } from './components/motion/primitives';
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'certificates', label: 'Certificates' },
+  { id: 'contact', label: 'Contact' },
+];
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [replaySignal, setReplaySignal] = useState(0);
+  const [activeSection, setActiveSection] = useState('home');
+  const heroWrapRef = useRef<HTMLDivElement | null>(null);
+
+  // Hero "keluar" dengan halus saat di-scroll: sedikit turun (parallax) + memudar.
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroWrapRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroOpacity = useTransform(heroProgress, [0.35, 1], [1, 0.15]);
+  const heroY = useTransform(heroProgress, [0, 1], ['0%', '14%']);
+
+  // Tandai menu navigasi sesuai bagian yang sedang dibaca.
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const targets = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -35,9 +72,17 @@ export default function App() {
     : 'bg-transparent';
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#fafafa] text-slate-900">
+      <ScrollProgress />
+
       {/* Contractor Top Bar: Wordmark — Nav Links — Primary CTA */}
-      <header className={`fixed inset-x-0 top-0 z-30 transition-colors duration-200 ${headerClass}`}>
+      <motion.header
+        initial={{ y: -90, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
+        className={`fixed inset-x-0 top-0 z-30 transition-colors duration-200 ${headerClass}`}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 sm:px-10">
           <div className="flex items-center gap-2.5 shrink-0">
             <button
@@ -64,49 +109,54 @@ export default function App() {
             aria-label="Primary navigation"
             className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex"
           >
-            <a
-              href="#home"
-              className="whitespace-nowrap transition-colors hover:text-amber-600 shrink-0"
-            >
-              Home
-            </a>
-            <a
-              href="#about"
-              className="whitespace-nowrap transition-colors hover:text-amber-600 shrink-0"
-            >
-              About
-            </a>
-            <a
-              href="#certificates"
-              className="whitespace-nowrap transition-colors hover:text-amber-600 shrink-0"
-            >
-              Certificates
-            </a>
-            <a
-              href="#contact"
-              className="whitespace-nowrap transition-colors hover:text-amber-600 shrink-0"
-            >
-              Contact
-            </a>
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`relative whitespace-nowrap py-1 transition-colors duration-300 hover:text-amber-600 shrink-0 ${
+                    isActive ? 'text-amber-600' : ''
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#EA580C] to-amber-400"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
-          <button
+          <motion.button
             type="button"
             onClick={() => scrollToSection('contact')}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 22 }}
             className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-medium whitespace-nowrap text-amber-700 transition-colors hover:border-amber-600 hover:bg-amber-500/20 hover:text-amber-800 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
           >
             Contact Me
-          </button>
+          </motion.button>
         </div>
-      </header>
+      </motion.header>
 
       <main>
-        <HeroEntrance
-          replaySignal={replaySignal}
-          onEnterPortfolio={() => scrollToSection('portfolio')}
-        />
+        <motion.div ref={heroWrapRef} style={{ opacity: heroOpacity, y: heroY }}>
+          <HeroEntrance
+            replaySignal={replaySignal}
+            onEnterPortfolio={() => scrollToSection('about')}
+          />
+        </motion.div>
         <PortfolioSections />
       </main>
     </div>
+    </MotionConfig>
   );
 }

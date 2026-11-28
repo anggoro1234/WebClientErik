@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { EASE } from './motion/primitives';
 import { PORTFOLIO_PROJECTS, ProjectCategory } from '../data/portfolioData';
 
 interface CategoryFoldersProps {
@@ -55,7 +57,13 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
   };
 
   return (
-    <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14">
+    <motion.div
+      className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14"
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.12 }}
+      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.13, delayChildren: 0.1 } } }}
+    >
       {categories.map((category) => {
         const count = getCertificateCount(category.name);
         const previews = getCategoryPreview(category.name);
@@ -63,8 +71,21 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
         const gid = `folder-${category.id}`;
 
         return (
-          <button
+          <motion.div
             key={category.id}
+            style={{ transformPerspective: 1000, transformOrigin: '50% 100%' }}
+            variants={{
+              hidden: { opacity: 0, y: 90, rotateX: -22, scale: 0.9 },
+              show: {
+                opacity: 1,
+                y: 0,
+                rotateX: 0,
+                scale: 1,
+                transition: { duration: 1.05, ease: EASE },
+              },
+            }}
+          >
+          <button
             type="button"
             onClick={() => onCategorySelect(category.name as Exclude<ProjectCategory, 'All'>)}
             onMouseEnter={() => setHoveredFolder(category.id)}
@@ -261,8 +282,9 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
               }}
             />
           </button>
+          </motion.div>
         );
       })}
-    </div>
+    </motion.div>
   );
 };
