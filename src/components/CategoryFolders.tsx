@@ -7,35 +7,38 @@ interface CategoryFoldersProps {
 
 const MAX_ITEMS_PER_CATEGORY = 5; // Max certificates shown per category
 
+/*
+ * Bentuk folder digambar dengan SVG (viewBox 1045 x 840) supaya proporsi
+ * dan lengkungannya sama persis dengan desain referensi:
+ *  - panel BELAKANG : tab besar di KANAN atas, bahu melengkung, sisi kiri lebih rendah
+ *  - panel DEPAN    : tab di KIRI atas, lalu turun melengkung ke kanan
+ * Semua ukuran isi memakai persen / cqw, jadi ikut mengecil di layar kecil.
+ */
+// Warna panel belakang (seragam navy) dan bayangan netral
+const BACK_TONE = ['#3A465C', '#141C2E'];
+const SHADOW = 'rgba(15, 23, 42, 0.30)';
+
+const VB_W = 1045;
+const VB_H = 840;
+
+const BACK_PATH =
+  'M0,141 A36,36 0 0 1 36,105 L470,105 C520,105 535,0 610,0 L995,0 A50,50 0 0 1 1045,50 L1045,780 A40,40 0 0 1 1005,820 L40,820 A40,40 0 0 1 0,780 Z';
+
+const FRONT_PATH =
+  'M0,268 A40,40 0 0 1 40,228 L385,228 C440,228 455,330 515,330 L1013,330 A32,32 0 0 1 1045,362 L1045,800 A40,40 0 0 1 1005,840 L40,840 A40,40 0 0 1 0,800 Z';
+
 export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySelect }) => {
   const [hoveredFolder, setHoveredFolder] = useState<string | null>(null);
 
+  // Palet elegan & tenang: emas (amber), terakota, navy, mocha, dan sage.
+  // Semua warna diredam supaya satu keluarga. Panel belakang seragam navy agar rapi.
+  // front = gradasi panel depan (terang di atas -> gelap di bawah supaya teks putih tetap terbaca)
   const categories = [
-    { 
-      id: 'media-production', 
-      name: 'Media Production', 
-      bgGradient: 'from-orange-900 via-orange-800 to-orange-900',
-    },
-    { 
-      id: 'visual-arts', 
-      name: 'Visual Arts', 
-      bgGradient: 'from-purple-900 via-purple-800 to-purple-900',
-    },
-    { 
-      id: 'digital-marketing', 
-      name: 'Digital Marketing', 
-      bgGradient: 'from-slate-900 via-slate-800 to-slate-900',
-    },
-    { 
-      id: 'communication', 
-      name: 'Communication', 
-      bgGradient: 'from-blue-900 via-blue-800 to-blue-900',
-    },
-    { 
-      id: 'safety-health', 
-      name: 'Safety & Health', 
-      bgGradient: 'from-teal-900 via-teal-800 to-teal-900',
-    },
+    { id: 'media-production', name: 'Media Production', front: ['#E4B357', '#96651A'] },
+    { id: 'visual-arts', name: 'Visual Arts', front: ['#D98E6C', '#8E4A2E'] },
+    { id: 'digital-marketing', name: 'Digital Marketing', front: ['#55688C', '#1D2B49'] },
+    { id: 'communication', name: 'Communication', front: ['#B59B80', '#6B5139'] },
+    { id: 'safety-health', name: 'Safety & Health', front: ['#7FA896', '#2F5D50'] },
   ];
 
   const getCertificateCount = (categoryName: string) => {
@@ -52,11 +55,12 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
   };
 
   return (
-    <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+    <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14">
       {categories.map((category) => {
         const count = getCertificateCount(category.name);
         const previews = getCategoryPreview(category.name);
         const isHovered = hoveredFolder === category.id;
+        const gid = `folder-${category.id}`;
 
         return (
           <button
@@ -65,130 +69,195 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
             onClick={() => onCategorySelect(category.name as Exclude<ProjectCategory, 'All'>)}
             onMouseEnter={() => setHoveredFolder(category.id)}
             onMouseLeave={() => setHoveredFolder(null)}
-            className="group relative h-80 transition-all duration-300 hover:scale-[1.02]"
+            onFocus={() => setHoveredFolder(category.id)}
+            onBlur={() => setHoveredFolder(null)}
+            aria-label={`${category.name}, ${count} certificates`}
+            className="group relative mx-auto block w-full max-w-[360px] text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-amber-500"
+            style={{ aspectRatio: `${VB_W} / ${VB_H}`, containerType: 'inline-size' }}
           >
-            {/* Nested Folder Design */}
-            <div className="relative h-full w-full">
-              
-              {/* BACK FOLDER (Larger, lighter, behind) */}
-              <div className="absolute top-0 left-4 right-0 h-[75%] z-10">
-                {/* Back folder tab */}
-                <div 
-                  className="absolute top-0 left-12 w-32 h-10 bg-slate-700 z-10"
+            {/* LAYER 1 - PANEL BELAKANG (tab besar di kanan) */}
+            <svg
+              viewBox={`0 0 ${VB_W} ${VB_H}`}
+              className="absolute inset-0 z-[1] h-full w-full overflow-visible"
+              style={{ filter: `drop-shadow(0 10px 24px ${SHADOW})` }}
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id={`${gid}-back`} x1="0" y1="0" x2="0.35" y2="1">
+                  <stop offset="0%" stopColor={BACK_TONE[0]} />
+                  <stop offset="100%" stopColor={BACK_TONE[1]} />
+                </linearGradient>
+                <linearGradient id={`${gid}-back-glass`} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#fff" stopOpacity="0.08" />
+                  <stop offset="60%" stopColor="#fff" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path d={BACK_PATH} fill={`url(#${gid}-back)`} />
+              <path d={BACK_PATH} fill={`url(#${gid}-back-glass)`} />
+              <path
+                d={BACK_PATH}
+                fill="none"
+                stroke="rgba(255,255,255,0.18)"
+                strokeWidth="1.5"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+
+            {/* LAYER 2 - SERTIFIKAT (di antara panel belakang & depan) */}
+            <div className="pointer-events-none absolute inset-0 z-[2]">
+              {previews.map((preview, idx) => {
+                const total = previews.length;
+                const offset = idx - (total - 1) / 2; // ... -1, 0, 1 ...
+                const spread = total > 3 ? 30 : 38;   // % lebar kartu
+
+                const restTransform = `translateX(-50%) translateY(0%) rotate(${offset * 2}deg) scale(0.97)`;
+                const openTransform = `translateX(calc(-50% + ${offset * spread}%)) translateY(${-(82 - Math.abs(offset) * 9)}%) rotate(${offset * 9}deg) scale(1)`;
+
+                return (
+                  <div
+                    key={`${preview.id}-${idx}`}
+                    className="absolute overflow-hidden bg-white motion-reduce:!transition-none"
+                    style={{
+                      width: '50%',
+                      aspectRatio: '165 / 115',
+                      left: '50%',
+                      top: '33%',
+                      borderRadius: '3cqw',
+                      border: '1.5cqw solid white',
+                      zIndex: 2 + idx,
+                      transform: isHovered ? openTransform : restTransform,
+                      transition:
+                        'transform 650ms cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 400ms ease',
+                      transitionDelay: isHovered
+                        ? `${idx * 70}ms`
+                        : `${(total - 1 - idx) * 45}ms`,
+                      boxShadow: isHovered
+                        ? '0 18px 36px -8px rgba(0, 0, 0, 0.55)'
+                        : '0 6px 14px -4px rgba(0, 0, 0, 0.35)',
+                      willChange: 'transform',
+                    }}
+                  >
+                    {preview.image && !preview.isPdf ? (
+                      <img
+                        src={preview.image}
+                        alt={preview.title}
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-slate-50">
+                        <svg className="h-9 w-9 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM14 2v6h6" />
+                        </svg>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* LAYER 3 - PANEL DEPAN (tab di kiri, miring saat hover) */}
+            <div className="absolute inset-0 z-[3]" style={{ perspective: '900px' }}>
+              <div
+                className="relative h-full w-full motion-reduce:!transition-none"
+                style={{
+                  transformOrigin: 'bottom center',
+                  transform: isHovered ? 'rotateX(24deg)' : 'rotateX(0deg)',
+                  transition: 'transform 550ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              >
+                <svg
+                  viewBox={`0 0 ${VB_W} ${VB_H}`}
+                  className="absolute inset-0 h-full w-full overflow-visible"
+                  style={{ filter: `drop-shadow(0 22px 34px ${SHADOW})` }}
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id={`${gid}-front`} x1="0" y1="0" x2="0.3" y2="1">
+                      <stop offset="0%" stopColor={category.front[0]} />
+                      <stop offset="100%" stopColor={category.front[1]} />
+                    </linearGradient>
+                    <linearGradient id={`${gid}-glass`} x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#fff" stopOpacity="0.12" />
+                      <stop offset="45%" stopColor="#fff" stopOpacity="0" />
+                      <stop offset="100%" stopColor="#000" stopOpacity="0.12" />
+                    </linearGradient>
+                  </defs>
+                  <path d={FRONT_PATH} fill={`url(#${gid}-front)`} />
+                  <path d={FRONT_PATH} fill={`url(#${gid}-glass)`} />
+                  <path
+                    d={FRONT_PATH}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.35)"
+                    strokeWidth="1.5"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+
+                {/* Bantalan dalam (area lebih gelap di panel depan) */}
+                <div
+                  className="pointer-events-none absolute border border-white/10 bg-black/[0.07]"
                   style={{
-                    borderRadius: '12px 12px 0 0',
+                    left: '10%',
+                    right: '9.5%',
+                    top: '50%',
+                    bottom: '4.5%',
+                    borderRadius: '4cqw',
                   }}
                 />
-                
-                {/* Back folder body */}
-                <div 
-                  className="absolute top-8 left-0 right-0 bottom-0 bg-gradient-to-br from-slate-700 via-slate-600 to-slate-700"
-                  style={{
-                    borderRadius: '24px',
-                    boxShadow: '0 10px 40px rgba(0,0,0,0.5)',
-                  }}
+
+                {/* Angka + label (kiri bawah) */}
+                <div
+                  className="absolute text-left text-white"
+                  style={{ left: '8%', bottom: '8.5%', textShadow: '0 1px 3px rgba(0,0,0,0.28)' }}
                 >
-                  {/* Subtle highlight */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent rounded-3xl pointer-events-none" />
+                  <div className="font-bold leading-none" style={{ fontSize: '10.5cqw' }}>
+                    {count}
+                  </div>
+                  <div className="mt-[1.2cqw] font-bold leading-none" style={{ fontSize: '4cqw' }}>
+                    {category.name}
+                  </div>
                 </div>
-              </div>
 
-              {/* FRONT FOLDER (Smaller, darker, in front) */}
-              <div className="absolute top-20 left-0 right-4 bottom-0 z-20">
-                <div 
-                  className={`relative h-full bg-gradient-to-br ${category.bgGradient} overflow-visible`}
+                {/* Tombol "ooo" (kanan bawah) */}
+                <div
+                  className="absolute flex items-center justify-center border border-white/25 bg-white/15"
                   style={{
-                    borderRadius: '20px',
-                    boxShadow: '0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05)',
+                    right: '6.7%',
+                    bottom: '8.3%',
+                    width: '16.7%',
+                    aspectRatio: '1 / 1',
+                    borderRadius: '4.5cqw',
                   }}
+                  aria-hidden="true"
                 >
-                  {/* Glass effect overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-black/20 pointer-events-none" 
-                       style={{ borderRadius: '20px' }} 
-                  />
-                  
-                  {/* Border highlight */}
-                  <div className="absolute inset-0 rounded-[20px] border border-white/5 pointer-events-none" />
-
-                  {/* Content Container */}
-                  <div className="relative h-full p-6 flex flex-col">
-                    
-                    {/* Three dots - top right */}
-                    <div className="absolute top-6 right-6 flex gap-1.5 opacity-25">
-                      <div className="w-2 h-2 rounded-full bg-white"></div>
-                      <div className="w-2 h-2 rounded-full bg-white"></div>
-                      <div className="w-2 h-2 rounded-full bg-white"></div>
-                    </div>
-
-                    {/* Certificate Stack Area */}
-                    <div className="flex-1 relative pt-2">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        {previews.map((preview, idx) => {
-                          return (
-                            <div
-                              key={preview.id}
-                              className="absolute bg-white overflow-hidden transition-all duration-700 ease-out"
-                              style={{
-                                width: '165px',
-                                height: '115px',
-                                borderRadius: '10px',
-                                bottom: isHovered 
-                                  ? `${20 + (idx * 48)}px`
-                                  : '25px',
-                                left: '50%',
-                                transform: `translateX(-50%) rotate(${isHovered ? (idx - 1.5) * 5 : 0}deg) scale(${isHovered ? 1 : 0.9})`,
-                                zIndex: previews.length - idx,
-                                opacity: isHovered ? 1 : (idx === 0 ? 0.8 : 0.15),
-                                transitionDelay: isHovered ? `${idx * 85}ms` : `${(previews.length - idx) * 65}ms`,
-                                border: '5px solid white',
-                                boxShadow: isHovered 
-                                  ? '0 20px 40px -8px rgba(0, 0, 0, 0.5)'
-                                  : '0 8px 16px -4px rgba(0, 0, 0, 0.3)',
-                              }}
-                            >
-                              {preview.image && !preview.isPdf ? (
-                                <img
-                                  src={preview.image}
-                                  alt={preview.title}
-                                  className="w-full h-full object-cover"
-                                  loading="lazy"
-                                />
-                              ) : (
-                                <div className="w-full h-full bg-slate-50 flex items-center justify-center">
-                                  <svg className="w-9 h-9 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM14 2v6h6"/>
-                                  </svg>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Bottom: Number and Label */}
-                    <div className="mt-auto">
-                      <div className="text-white text-4xl font-bold leading-none mb-1.5">
-                        {count}
-                      </div>
-                      <div className="text-white/40 text-sm font-medium">
-                        {category.name}
-                      </div>
-                    </div>
+                  <div className="flex items-center" style={{ gap: '0.5cqw' }}>
+                    {[0, 1, 2].map((i) => (
+                      <span
+                        key={i}
+                        className="rounded-full border-white"
+                        style={{
+                          width: '2.6cqw',
+                          height: '2.6cqw',
+                          borderWidth: '0.55cqw',
+                          borderStyle: 'solid',
+                        }}
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Drop shadow */}
-            <div 
-              className="absolute -z-10 blur-3xl opacity-40 group-hover:opacity-55 transition-opacity duration-300" 
-              style={{ 
-                top: '60px',
+            <div
+              className="absolute -z-10 opacity-50 blur-3xl transition-opacity duration-300 group-hover:opacity-75"
+              style={{
+                top: '25%',
                 left: '5%',
-                right: '10%',
-                bottom: '5%',
-                background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, transparent 70%)',
+                right: '5%',
+                bottom: '0%',
+                background: `radial-gradient(ellipse at center, ${SHADOW} 0%, transparent 70%)`,
               }}
             />
           </button>
