@@ -544,8 +544,8 @@ export const ProfileAboutSection: React.FC = () => {
                       aria-pressed={isLocked}
                       className={`group flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)] ${
                         isActive
-                          ? 'border-[var(--color-orange-primary)] bg-[var(--color-orange-primary)]/22 text-[var(--color-navy-primary)] shadow-[0_0_22px_-6px_rgba(244,90,10,0.55)]'
-                          : 'border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-primary)] hover:border-[var(--color-gold)]/45 hover:bg-[var(--color-bg-card)] hover:text-[var(--color-navy-primary)]'
+                          ? 'border-[var(--color-orange-primary)] bg-[var(--color-orange-primary)]/12 text-[var(--color-navy-primary)] shadow-[0_0_22px_-6px_rgba(244,90,10,0.55)]'
+                          : 'border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-primary)] hover:border-[var(--color-gold)]/45 hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-navy-primary)]'
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
@@ -559,12 +559,14 @@ export const ProfileAboutSection: React.FC = () => {
                           {renderPillarIcon(pillar.icon)}
                         </span>
                         <span className="flex flex-col">
-                          <span className="text-xs font-semibold leading-snug">
+                          <span className={`text-xs font-semibold leading-snug ${
+                            isActive ? 'text-[var(--color-navy-primary)]' : 'text-[var(--color-text-primary)]'
+                          }`}>
                             {pillar.label}
                           </span>
-                          <span
-                            className="text-[11px] text-slate-300/75"
-                          >
+                          <span className={`text-[11px] ${
+                            isActive ? 'text-[var(--color-orange-primary)]' : 'text-[var(--color-text-muted)]'
+                          }`}>
                             {pillar.shortTag}
                           </span>
                         </span>
