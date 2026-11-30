@@ -642,7 +642,7 @@ export const ProfileAboutSection: React.FC = () => {
                       <span className="font-display-wide text-4xl font-bold tracking-wider text-[#F59E0B]">
                         TFNR
                       </span>
-                      <span className="mt-2 text-xs tracking-[0.2em] text-slate-300 uppercase">
+                      <span className="mt-2 text-xs tracking-[0.2em] text-white/90 uppercase">
                         Tubagus Farry Nur Ramadhana
                       </span>
                     </div>
@@ -694,8 +694,8 @@ export const ProfileAboutSection: React.FC = () => {
             ref={rightColRef}
             className={`relative rounded-2xl border p-6 transition-[background-color,border-color,box-shadow] duration-500 will-change-transform sm:p-7 ${
               isFullBio
-                ? 'border-[#EA580C]/35 bg-slate-900/90 shadow-[0_24px_60px_-20px_rgba(2,6,23,0.75)] backdrop-blur-xl'
-                : 'border-[#0F172A]/10 bg-white/85 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.16)] backdrop-blur-md'
+                ? 'border-[var(--color-orange-primary)]/35 bg-[var(--color-navy-primary)]/95 shadow-[0_24px_60px_-20px_rgba(2,6,23,0.75)] backdrop-blur-xl'
+                : 'border-[var(--color-border)] bg-[var(--color-bg-card)]/85 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.16)] backdrop-blur-md'
             }`}
           >
             {/* Accent bar on top edge of description card */}
@@ -711,11 +711,11 @@ export const ProfileAboutSection: React.FC = () => {
                   className={`profile-stagger-item text-sm leading-[1.78] sm:text-[15px] ${
                     isFullBio
                       ? activePillar
-                        ? 'text-slate-300/70'
-                        : 'text-slate-100/95'
+                        ? 'text-white/70'
+                        : 'text-white/95'
                       : activePillar
-                        ? 'text-slate-500/80'
-                        : 'text-slate-700'
+                        ? 'text-[var(--color-text-muted)]'
+                        : 'text-[var(--color-text-primary)]'
                   } ${isVisible ? 'is-revealed' : ''}`}
                   style={{ '--stagger-delay': `${200 + pIdx * 125}ms` } as React.CSSProperties}
                 >
@@ -738,11 +738,11 @@ export const ProfileAboutSection: React.FC = () => {
                               : 'bg-[#EA580C]/16 text-[#0F172A] shadow-[inset_0_-2px_0_#EA580C]'
                             : activePillar
                               ? isFullBio
-                                ? 'text-slate-300/65 hover:text-amber-200'
-                                : 'text-slate-500/75 hover:text-[#0F172A]'
+                                ? 'text-white/65 hover:text-[var(--color-gold)]'
+                                : 'text-[var(--color-text-muted)] hover:text-[var(--color-navy-primary)]'
                               : isFullBio
-                                ? 'border-b border-dashed border-amber-400/35 text-white hover:border-[#F59E0B] hover:bg-[#EA580C]/18'
-                                : 'border-b border-dashed border-[#EA580C]/40 text-[#0F172A] hover:border-[#EA580C] hover:bg-[#EA580C]/10'
+                                ? 'border-b border-dashed border-[var(--color-gold)]/35 text-white hover:border-[var(--color-gold)] hover:bg-[var(--color-orange-primary)]/18'
+                                : 'border-b border-dashed border-[var(--color-orange-primary)]/40 text-[var(--color-navy-primary)] hover:border-[var(--color-orange-primary)] hover:bg-[var(--color-orange-primary)]/10'
                         }`}
                       >
                         {segment.text}

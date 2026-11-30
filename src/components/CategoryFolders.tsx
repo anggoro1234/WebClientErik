@@ -198,8 +198,8 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
                         loading="lazy"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-slate-50">
-                        <svg className="h-9 w-9 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
+                      <div className="flex h-full w-full items-center justify-center bg-[var(--color-bg-primary)]">
+                        <svg className="h-9 w-9 text-[var(--color-text-muted)]" fill="currentColor" viewBox="0 0 24 24">
                           <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM14 2v6h6" />
                         </svg>
                       </div>

@@ -651,23 +651,23 @@ export const PortfolioSections: React.FC = () => {
 
               <h3
                 id="project-modal-title"
-                className="mt-3 text-2xl font-semibold tracking-tight text-slate-900"
+                className="mt-3 text-2xl font-semibold tracking-tight text-[var(--color-navy-primary)]"
               >
                 {activeProject.title}
               </h3>
 
-              <p className="mt-4 text-sm leading-relaxed text-slate-700">
+              <p className="mt-4 text-sm leading-relaxed text-[var(--color-text-primary)]">
                 {activeProject.summary}
               </p>
 
-              <div className="mt-6 space-y-4 border-t border-slate-200 pt-5 text-sm">
+              <div className="mt-6 space-y-4 border-t border-[var(--color-border)] pt-5 text-sm">
                 <div>
-                  <p className="text-xs font-medium text-amber-600">Outcome</p>
-                  <p className="mt-1 text-slate-700">{activeProject.outcome}</p>
+                  <p className="text-xs font-medium text-[var(--color-orange-primary)]">Outcome</p>
+                  <p className="mt-1 text-[var(--color-text-primary)]">{activeProject.outcome}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-amber-600">Skills & Competencies</p>
-                  <p className="mt-1 text-slate-700">
+                  <p className="text-xs font-medium text-[var(--color-orange-primary)]">Skills & Competencies</p>
+                  <p className="mt-1 text-[var(--color-text-primary)]">
                     {activeProject.architecture}
                   </p>
                 </div>
