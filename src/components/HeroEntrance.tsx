@@ -119,7 +119,7 @@ const LINES: LineDefinition[] = [
   {
     id: 'welcome',
     text: 'PROFESSIONAL',
-    colorClass: 'text-[#0F172A]',
+    colorClass: 'text-[var(--color-navy-primary)]',
     wireframeClass: 'arch-wireframe-navy',
     sizeClass: 'text-[clamp(2.2rem,7.2vw,6.1rem)] tracking-[0.02em]',
     elevationLabel: 'LVL 03 · +240',
@@ -127,7 +127,7 @@ const LINES: LineDefinition[] = [
   {
     id: 'tomy',
     text: 'CERTIFIED',
-    colorClass: 'text-[#0F172A]',
+    colorClass: 'text-[var(--color-navy-primary)]',
     wireframeClass: 'arch-wireframe-navy',
     sizeClass: 'text-[clamp(1.9rem,6.3vw,5.1rem)] tracking-[0.02em]',
     elevationLabel: 'LVL 02 · +120',
@@ -135,7 +135,7 @@ const LINES: LineDefinition[] = [
   {
     id: 'portfolio',
     text: 'PORTFOLIO',
-    colorClass: 'text-[#EA580C]',
+    colorClass: 'text-[var(--color-orange-primary)]',
     wireframeClass: 'arch-wireframe-orange',
     sizeClass: 'text-[clamp(2.25rem,7.7vw,6.55rem)] tracking-[0.015em]',
     elevationLabel: 'LVL 01 · BASE',
@@ -1834,14 +1834,14 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
                           }}
                           className={`arch-letter-box pointer-events-none absolute -inset-x-[0.06em] inset-y-[0.04em] rounded-[2px] border border-dashed opacity-0 ${
                             line.isFoundation
-                              ? 'border-[#0F172A]/55'
-                              : 'border-[#EA580C]/70'
+                              ? 'border-[var(--color-navy-primary)]/55'
+                              : 'border-[var(--color-orange-primary)]/70'
                           }`}
                         >
-                          <span className="absolute -top-[2px] -left-[2px] h-[5px] w-[5px] border-t-[1.5px] border-l-[1.5px] border-[#EA580C]" />
-                          <span className="absolute -top-[2px] -right-[2px] h-[5px] w-[5px] border-t-[1.5px] border-r-[1.5px] border-[#EA580C]" />
-                          <span className="absolute -bottom-[2px] -left-[2px] h-[5px] w-[5px] border-b-[1.5px] border-l-[1.5px] border-[#EA580C]" />
-                          <span className="absolute -right-[2px] -bottom-[2px] h-[5px] w-[5px] border-r-[1.5px] border-b-[1.5px] border-[#EA580C]" />
+                          <span className="absolute -top-[2px] -left-[2px] h-[5px] w-[5px] border-t-[1.5px] border-l-[1.5px] border-[var(--color-orange-primary)]" />
+                          <span className="absolute -top-[2px] -right-[2px] h-[5px] w-[5px] border-t-[1.5px] border-r-[1.5px] border-[var(--color-orange-primary)]" />
+                          <span className="absolute -bottom-[2px] -left-[2px] h-[5px] w-[5px] border-b-[1.5px] border-l-[1.5px] border-[var(--color-orange-primary)]" />
+                          <span className="absolute -right-[2px] -bottom-[2px] h-[5px] w-[5px] border-r-[1.5px] border-b-[1.5px] border-[var(--color-orange-primary)]" />
                         </span>
 
                         {/* Wireframe outline overlay for Stage 1 blueprint ghost & Stage 3 renovation flash */}
@@ -1885,7 +1885,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
               onPointerLeave={() => {
                 pointerRef.current.overCta = false;
               }}
-              className="group inline-flex items-center gap-2 rounded-lg border border-[#EA580C] bg-[#EA580C] px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C2410C] hover:bg-[#C2410C] hover:shadow-[0_10px_24px_-6px_rgba(234,88,12,0.5)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C]"
+              className="group inline-flex items-center gap-2 rounded-lg border border-[var(--color-orange-primary)] bg-[var(--color-orange-primary)] px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C2410C] hover:bg-[#C2410C] hover:shadow-[0_10px_24px_-6px_rgba(244,90,10,0.5)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)]"
             >
               <span>View Projects</span>
               <ChevronDown
