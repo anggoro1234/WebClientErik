@@ -5,7 +5,8 @@ import profilePortrait from '../assets/profile-portrait.webp';
 interface DraggableIDCardProps {
   name: string;
   role: string;
-  skills: string[];
+  skills?: string[];
+  university?: string;
 }
 
 /**
@@ -16,7 +17,8 @@ interface DraggableIDCardProps {
 export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
   name,
   role,
-  skills,
+  skills = ['K3', 'Media', 'Operations'],
+  university,
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [mounted, setMounted] = useState(false);

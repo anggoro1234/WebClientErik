@@ -1778,6 +1778,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
       <DraggableIDCard
         name="Tubagus Farry Nur Ramadhana"
         role="K3 • Media Production • Operations"
+        skills={['K3', 'Media', 'Ops']}
         university="Universitas Pasundan"
       />
       
