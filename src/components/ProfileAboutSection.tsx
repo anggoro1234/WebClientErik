@@ -9,7 +9,6 @@ import {
   Truck,
 } from 'lucide-react';
 import profilePortrait from '../assets/profile-portrait.webp';
-import { DraggableNametag } from './DraggableNametag';
 
 type PillarId = 'retail' | 'rosalia' | 'k3';
 type ReadingMode = 'spotlight' | 'fullbio';
@@ -164,13 +163,11 @@ export const ProfileAboutSection: React.FC = () => {
   const [readingMode, setReadingMode] = useState<ReadingMode>('spotlight');
   const [isVisible, setIsVisible] = useState<boolean>(getPrefersReducedMotion);
   const [imageFailed, setImageFailed] = useState<boolean>(false);
-  const [photoContainerSize, setPhotoContainerSize] = useState({ width: 0, height: 0 });
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const leftColRef = useRef<HTMLDivElement | null>(null);
   const photoCardRef = useRef<HTMLDivElement | null>(null);
   const photoImgWrapRef = useRef<HTMLDivElement | null>(null);
-  const photoContainerRef = useRef<HTMLDivElement | null>(null);
   const rightColRef = useRef<HTMLDivElement | null>(null);
   const sheenRef = useRef<HTMLDivElement | null>(null);
 
@@ -265,34 +262,6 @@ export const ProfileAboutSection: React.FC = () => {
       observer.disconnect();
     };
   }, []);
-
-  // Measure photo container size for draggable nametag
-  useEffect(() => {
-    const updateSize = () => {
-      if (photoContainerRef.current) {
-        const rect = photoContainerRef.current.getBoundingClientRect();
-        setPhotoContainerSize({
-          width: rect.width,
-          height: rect.height,
-        });
-      }
-    };
-
-    // Initial measurement
-    updateSize();
-
-    // Update on window resize
-    window.addEventListener('resize', updateSize);
-    
-    // Update after fonts load
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(updateSize);
-    }
-
-    return () => {
-      window.removeEventListener('resize', updateSize);
-    };
-  }, [isVisible]);
 
   // Bounded cursor-driven 3D tilt (max ±3deg) and layered depth parallax across the 3 columns
   useEffect(() => {
@@ -654,10 +623,7 @@ export const ProfileAboutSection: React.FC = () => {
               />
 
               {/* Portrait Canvas — aspect-[11/10] crops only empty side margins so all 3 faces & torsos fit heroically */}
-              <div 
-                ref={photoContainerRef}
-                className="relative aspect-[11/10] w-full overflow-hidden bg-white sm:aspect-[11/10] lg:aspect-[10/10.6]"
-              >
+              <div className="relative aspect-[11/10] w-full overflow-hidden bg-white sm:aspect-[11/10] lg:aspect-[10/10.6]">
                 <div
                   ref={photoImgWrapRef}
                   className="profile-bg-parallax h-full w-full will-change-transform"
@@ -682,16 +648,6 @@ export const ProfileAboutSection: React.FC = () => {
                     </div>
                   )}
                 </div>
-
-                {/* Draggable Interactive Nametag */}
-                {!imageFailed && photoContainerSize.width > 0 && (
-                  <DraggableNametag
-                    name="Tubagus Farry"
-                    role="K3 • Media • Operations"
-                    containerWidth={photoContainerSize.width}
-                    containerHeight={photoContainerSize.height}
-                  />
-                )}
 
                 {/* Directional Subject Spotlight Overlay when hovering/selecting a pillar */}
                 <div
