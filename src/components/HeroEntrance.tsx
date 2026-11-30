@@ -6,6 +6,7 @@ import React, {
   useRef,
 } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { DraggableIDCard } from './DraggableIDCard';
 
 interface HeroEntranceProps {
   onEnterPortfolio: () => void;
@@ -1773,6 +1774,13 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
 
   return (
     <div id="home">
+      {/* Draggable ID Card - Floats above hero */}
+      <DraggableIDCard
+        name="Tubagus Farry Nur Ramadhana"
+        role="K3 • Media Production • Operations"
+        university="Universitas Pasundan"
+      />
+      
       <section
         id="hero"
         ref={sectionRef}
