@@ -66,13 +66,13 @@ export default function App() {
   };
 
   const headerClass = scrolled
-    ? 'border-b border-slate-200/60 bg-white/85 backdrop-blur-md'
+    ? 'border-b border-[var(--color-border-soft)] bg-[var(--color-bg-card)]/90 backdrop-blur-md'
     : 'bg-transparent';
 
   return (
     <SmoothScroll>
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen bg-[#fafafa] text-slate-900">
+    <div className="min-h-screen bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
       {/* ScrollProgress bar hidden per user request */}
       {/* <ScrollProgress /> */}
 
@@ -90,7 +90,7 @@ export default function App() {
               onClick={handleReplayHero}
               title="Replay construction animation"
               aria-label="Replay hero construction animation"
-              className="group inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#0F172A]/12 bg-[#FFFDF7]/80 text-[#0F172A] transition-all duration-200 hover:border-[#EA580C]/50 hover:bg-[#EA580C]/10 hover:text-[#EA580C] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C]"
+              className="group inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--color-navy-primary)]/12 bg-[var(--color-bg-card)]/80 text-[var(--color-navy-primary)] transition-all duration-200 hover:border-[var(--color-orange-primary)]/50 hover:bg-[var(--color-orange-soft)] hover:text-[var(--color-orange-primary)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)]"
             >
               <Hammer
                 className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12 group-active:rotate-12"
@@ -99,7 +99,7 @@ export default function App() {
             </button>
             <a
               href="#home"
-              className="font-display-wide text-xs tracking-[0.22em] whitespace-nowrap text-[#0F172A] uppercase shrink-0 sm:text-sm"
+              className="font-display-wide text-xs tracking-[0.22em] whitespace-nowrap text-[var(--color-navy-primary)] uppercase shrink-0 sm:text-sm"
             >
               Tubagus Farry
             </a>
@@ -107,7 +107,7 @@ export default function App() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex"
+            className="hidden items-center gap-8 text-sm font-medium text-[var(--color-navy-secondary)] md:flex"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -119,8 +119,8 @@ export default function App() {
                     scrollToSection(item.id);
                   }}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`relative whitespace-nowrap py-1 transition-colors duration-300 hover:text-amber-600 shrink-0 ${
-                    isActive ? 'text-amber-600' : ''
+                  className={`relative whitespace-nowrap py-1 transition-colors duration-300 hover:text-[var(--color-orange-primary)] shrink-0 ${
+                    isActive ? 'text-[var(--color-orange-primary)]' : ''
                   }`}
                 >
                   {item.label}
@@ -128,7 +128,7 @@ export default function App() {
                     <motion.span
                       layoutId="nav-active-underline"
                       aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#EA580C] to-amber-400"
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[var(--color-orange-primary)] to-[var(--color-gold)]"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
@@ -143,7 +143,7 @@ export default function App() {
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-            className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-medium whitespace-nowrap text-amber-700 transition-colors hover:border-amber-600 hover:bg-amber-500/20 hover:text-amber-800 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+            className="rounded-lg border border-[var(--color-orange-border)] bg-[var(--color-orange-soft)] px-4 py-2 text-xs font-medium whitespace-nowrap text-[var(--color-orange-primary)] transition-colors hover:border-[var(--color-orange-primary)] hover:bg-[var(--color-orange-primary)]/20 hover:text-[var(--color-orange-secondary)] shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)]"
           >
             Contact Me
           </motion.button>

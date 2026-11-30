@@ -2,15 +2,66 @@
 
 @layer base {
   :root {
+    /* ========================================
+       TYPOGRAPHY FONTS
+       ======================================== */
     --font-display: 'Oswald', sans-serif;
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* ========================================
+       PREMIUM WARM GRAY COLOR SYSTEM
+       GLOBAL DESIGN TOKENS
+       ======================================== */
+    
+    /* PRIMARY BACKGROUNDS */
+    --color-bg-primary: #F0EFEB;        /* Main page background - Warm Gray */
+    --color-bg-secondary: #EAE8E2;      /* Alternate sections - Warmer Gray */
+    --color-bg-card: #FAF9F6;           /* Card background - Soft Off-White */
+    --color-bg-white: #FFFFFF;          /* Pure White for high contrast */
+    
+    /* NAVY COLORS */
+    --color-navy-primary: #10182B;      /* Deep Navy - Primary headings */
+    --color-navy-secondary: #253047;    /* Secondary Navy - Subheadings */
+    --color-navy-footer: #10182B;       /* Footer background */
+    
+    /* TEXT COLORS */
+    --color-text-primary: #182033;      /* Primary body text */
+    --color-text-secondary: #515B6D;    /* Secondary text */
+    --color-text-muted: #737B88;        /* Muted text, labels */
+    --color-text-white: #FFFFFF;        /* White text for dark backgrounds */
+    --color-text-footer: #C5CAD3;       /* Footer secondary text */
+    
+    /* ORANGE ACCENT */
+    --color-orange-primary: #F45A0A;    /* Burnt Orange - Primary accent */
+    --color-orange-secondary: #E94E08;  /* Darker orange - Hover states */
+    --color-orange-soft: rgba(244, 90, 10, 0.1);   /* Soft orange background */
+    --color-orange-border: rgba(244, 90, 10, 0.3); /* Orange border */
+    
+    /* GOLD ACCENT */
+    --color-gold: #FFC52E;              /* Warm Gold - Decorative accent */
+    --color-gold-soft: rgba(255, 197, 46, 0.2);    /* Soft gold */
+    
+    /* BORDERS */
+    --color-border: #DCD9D1;            /* Primary border */
+    --color-border-soft: #E6E3DC;       /* Soft border */
+    --color-border-light: rgba(220, 217, 209, 0.3); /* Very light border */
+    
+    /* SHADOWS */
+    --shadow-sm: 0 1px 2px 0 rgba(24, 32, 51, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(24, 32, 51, 0.08), 0 2px 4px -1px rgba(24, 32, 51, 0.04);
+    --shadow-lg: 0 10px 15px -3px rgba(24, 32, 51, 0.08), 0 4px 6px -2px rgba(24, 32, 51, 0.04);
+    --shadow-xl: 0 20px 25px -5px rgba(24, 32, 51, 0.08), 0 10px 10px -5px rgba(24, 32, 51, 0.03);
+    
+    /* GRID PATTERNS */
+    --grid-orange: rgba(244, 90, 10, 0.08);
+    --grid-gray: rgba(115, 123, 136, 0.04);
   }
 
   html,
   body {
-    background-color: #fafafa;
-    color: #0f172a;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
     font-family: var(--font-sans);
   }
 
@@ -41,70 +92,70 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Contractor amber display lines */
+/* Contractor amber display lines - UPDATED TO WARM GRAY SYSTEM */
 .hero-line-white {
-  color: #ffffff;
+  color: var(--color-navy-primary);
   text-shadow:
-    0 0 18px rgba(245, 158, 11, 0.34),
-    0 0 42px rgba(251, 191, 36, 0.18);
-  -webkit-text-stroke: 0.018em rgba(255, 255, 255, 0.85);
+    0 0 18px rgba(244, 90, 10, 0.24),
+    0 0 42px rgba(244, 90, 10, 0.12);
+  -webkit-text-stroke: 0.018em rgba(16, 24, 43, 0.85);
 }
 
 .hero-line-portfolio {
   background-image: linear-gradient(
     90deg,
-    #f59e0b 0%,
-    #fb923c 35%,
-    #fbbf24 70%,
-    #fde047 100%
+    var(--color-orange-primary) 0%,
+    #F97316 35%,
+    var(--color-gold) 70%,
+    #FFDB4D 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.36));
+  filter: drop-shadow(0 0 16px rgba(244, 90, 10, 0.32));
   -webkit-text-stroke: 0.018em transparent;
 }
 
 .hero-depth-white {
-  color: rgba(245, 158, 11, 0.24);
-  -webkit-text-stroke: 1px rgba(245, 158, 11, 0.36);
+  color: rgba(244, 90, 10, 0.18);
+  -webkit-text-stroke: 1px rgba(244, 90, 10, 0.28);
 }
 
 .hero-depth-portfolio {
-  color: rgba(251, 191, 36, 0.22);
-  -webkit-text-stroke: 1px rgba(245, 158, 11, 0.32);
+  color: rgba(255, 197, 46, 0.18);
+  -webkit-text-stroke: 1px rgba(244, 90, 10, 0.24);
 }
 
 .hero-eyebrow-glow {
-  color: #fbbf24;
-  text-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+  color: var(--color-orange-primary);
+  text-shadow: 0 0 14px rgba(244, 90, 10, 0.38);
 }
 
-/* Contractor utility accents */
+/* Contractor utility accents - UPDATED */
 .text-contractor-amber {
-  color: #f59e0b;
+  color: var(--color-orange-primary);
 }
 
 .border-contractor-amber {
-  border-color: #f59e0b;
+  border-color: var(--color-orange-primary);
 }
 
 .bg-contractor-amber {
-  background-color: #f59e0b;
+  background-color: var(--color-orange-primary);
 }
 
 .hover\:bg-contractor-amber\/10:hover {
-  background-color: rgba(245, 158, 11, 0.1);
+  background-color: var(--color-orange-soft);
 }
 
-/* Architectural hero typography & wireframe helpers */
+/* Architectural hero typography & wireframe helpers - UPDATED */
 .arch-hero-bg {
-  background-color: #fffdf7;
+  background-color: var(--color-bg-primary);
   background-image: radial-gradient(
     circle at 50% 42%,
-    rgba(255, 253, 247, 0) 0%,
-    rgba(234, 88, 12, 0.045) 78%,
-    rgba(15, 23, 42, 0.035) 100%
+    var(--color-bg-primary) 0%,
+    rgba(244, 90, 10, 0.035) 78%,
+    rgba(16, 24, 43, 0.025) 100%
   );
 }
 
@@ -133,11 +184,11 @@
 }
 
 .arch-wireframe-navy {
-  -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.65);
+  -webkit-text-stroke: 1.5px rgba(16, 24, 43, 0.65);
 }
 
 .arch-wireframe-orange {
-  -webkit-text-stroke: 1.5px rgba(234, 88, 12, 0.85);
+  -webkit-text-stroke: 1.5px rgba(244, 90, 10, 0.85);
 }
 
 /* Interactive Profile / About staggered entrance choreography */
