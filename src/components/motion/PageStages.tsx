@@ -81,13 +81,34 @@ const TitleStage: React.FC<TitleStageProps> = ({
       const flood = floodRef.current;
 
       gsap.set(words, { 
-        yPercent: (i) => -200 + (i * 80), // Setiap kata dari ketinggian berbeda
-        xPercent: (i) => (i % 2 === 0 ? -250 : 250), // Jauh kiri-kanan
-        opacity: 0,
-        rotationX: (i) => (i % 2 === 0 ? 90 : -90), // Flip 3D horizontal
-        rotationY: (i) => (i % 2 === 0 ? -120 : 120), // Twist 3D vertikal yang ekstrem
-        rotationZ: (i) => (i % 2 === 0 ? -45 : 45), // Rotasi miring
-        scale: 0.3, // Mulai sangat kecil
+        // Variasi animasi berdasarkan section untuk menghindari monoton
+        ...(navId === 'about' ? {
+          // ABOUT: Rotasi 3D Dramatis
+          yPercent: (i) => -200 + (i * 80),
+          xPercent: (i) => (i % 2 === 0 ? -250 : 250),
+          opacity: 0,
+          rotationX: (i) => (i % 2 === 0 ? 90 : -90),
+          rotationY: (i) => (i % 2 === 0 ? -120 : 120),
+          rotationZ: (i) => (i % 2 === 0 ? -45 : 45),
+          scale: 0.3,
+        } : navId === 'experience' ? {
+          // EXPERIENCE: Zoom In dengan Blur
+          scale: 3,
+          opacity: 0,
+          filter: 'blur(20px)',
+          rotationZ: (i) => (i % 2 === 0 ? -15 : 15),
+        } : navId === 'certificates' ? {
+          // CERTIFICATES: Shatter dari berbagai arah
+          yPercent: (i) => (i % 3 === 0 ? -300 : i % 3 === 1 ? 300 : -150),
+          xPercent: (i) => (i % 3 === 0 ? -300 : i % 3 === 1 ? 300 : 0),
+          opacity: 0,
+          rotationZ: (i) => (i - 5) * 45,
+          scale: 0.2,
+        } : {
+          // DEFAULT: Original animation
+          yPercent: 118,
+          opacity: 0,
+        }),
         transformOrigin: '50% 50%'
       });
       gsap.set(line, { scaleX: 0 });
@@ -100,28 +121,82 @@ const TitleStage: React.FC<TitleStageProps> = ({
         scrollTrigger: {
           trigger: root,
           start: 'top 82%',
-          end: 'top 8%',
-          scrub: 0.35,
+          end: 'top -5%', // Lebih panjang untuk animasi lebih lambat
+          scrub: navId === 'about' ? 0.8 : navId === 'experience' ? 0.6 : 0.7, // Variasi kecepatan
         },
       });
-      tlIn
-        .to(words, { 
-          yPercent: 0, 
-          xPercent: 0,
-          opacity: 1, 
-          rotationX: 0,
-          rotationY: 0,
-          rotationZ: 0,
-          scale: 1,
-          ease: 'expo.out', // Easing yang sangat smooth dan dramatis
-          duration: 2, // Lebih lama agar terlihat
-          stagger: {
-            each: 0.25, // Delay antar kata
-            ease: 'power2.inOut'
-          }
-        }, 0)
-        .to(line, { scaleX: 1, ease: 'elastic.out(1, 0.6)', duration: 1.2 }, 1.8) // Elastic bounce
-        .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1 }, 2);
+      
+      // Animasi berbeda untuk setiap section
+      if (navId === 'about') {
+        // ABOUT: 3D Rotation Dramatis
+        tlIn
+          .to(words, { 
+            yPercent: 0, 
+            xPercent: 0,
+            opacity: 1, 
+            rotationX: 0,
+            rotationY: 0,
+            rotationZ: 0,
+            scale: 1,
+            ease: 'expo.out',
+            duration: 3,
+            stagger: {
+              each: 0.4,
+              ease: 'power2.inOut'
+            }
+          }, 0)
+          .to(line, { scaleX: 1, ease: 'elastic.out(1, 0.6)', duration: 1.5 }, 2.2)
+          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1.2 }, 2.5);
+      } else if (navId === 'experience') {
+        // EXPERIENCE: Zoom In dengan Blur Fade
+        tlIn
+          .to(words, { 
+            scale: 1,
+            opacity: 1,
+            filter: 'blur(0px)',
+            rotationZ: 0,
+            ease: 'power3.out',
+            duration: 2.5,
+            stagger: {
+              each: 0.3,
+              from: 'center', // Mulai dari tengah
+              ease: 'power1.inOut'
+            }
+          }, 0)
+          .to(line, { scaleX: 1, ease: 'back.out(2)', duration: 1.3 }, 1.8)
+          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1 }, 2.2);
+      } else if (navId === 'certificates') {
+        // CERTIFICATES: Shatter & Assemble
+        tlIn
+          .to(words, { 
+            yPercent: 0,
+            xPercent: 0,
+            opacity: 1,
+            rotationZ: 0,
+            scale: 1,
+            ease: 'back.out(1.5)',
+            duration: 2.8,
+            stagger: {
+              each: 0.35,
+              from: 'random', // Random order untuk efek shatter
+              ease: 'power2.out'
+            }
+          }, 0)
+          .to(line, { scaleX: 1, ease: 'power4.out', duration: 1.4 }, 2)
+          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1.1 }, 2.3);
+      } else {
+        // DEFAULT: Original simple animation
+        tlIn
+          .to(words, { 
+            yPercent: 0, 
+            opacity: 1, 
+            ease: 'power3.out', 
+            duration: 1.2, 
+            stagger: 0.45 
+          }, 0)
+          .to(line, { scaleX: 1, ease: 'power2.out', duration: 1 }, 1.5)
+          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1 }, 1.8);
+      }
 
       /* 2) TAHAN + KELUAR: halaman menempel sebentar lalu judul pergi */
       const tlOut = gsap.timeline({

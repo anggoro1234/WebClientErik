@@ -73,7 +73,8 @@ export default function App() {
     <SmoothScroll>
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#fafafa] text-slate-900">
-      <ScrollProgress />
+      {/* ScrollProgress bar hidden per user request */}
+      {/* <ScrollProgress /> */}
 
       {/* Contractor Top Bar: Wordmark — Nav Links — Primary CTA */}
       <motion.header

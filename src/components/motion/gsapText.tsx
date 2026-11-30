@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion } from '../../lib/smoothScroll';
 
-/** Pecah teks jadi kata-kata yang masing-masing punya "topeng" (mask) supaya naik rapi dari bawah. */
+/** Pecah teks jadi kata-kata untuk animasi 3D yang dramatis */
 export const WordSpans: React.FC<{ text: string }> = ({ text }) => {
   const words = text.split(' ');
   return (
@@ -10,9 +10,10 @@ export const WordSpans: React.FC<{ text: string }> = ({ text }) => {
         <React.Fragment key={`${word}-${i}`}>
           <span
             aria-hidden="true"
-            className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]"
+            className="inline-block align-bottom"
+            style={{ perspective: '1000px' }}
           >
-            <span data-word className="inline-block will-change-transform">
+            <span data-word className="inline-block will-change-transform" style={{ transformStyle: 'preserve-3d' }}>
               {word}
             </span>
           </span>

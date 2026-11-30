@@ -509,22 +509,14 @@ export const ProfileAboutSection: React.FC = () => {
               style={{ '--stagger-delay': '210ms' } as React.CSSProperties}
             >
               <div className="mb-2.5 flex items-center justify-between gap-2">
-                <span
-                  className={`font-mono-tech text-[10px] font-medium tracking-[0.18em] uppercase ${
-                    isFullBio ? 'text-slate-300/80' : 'text-slate-500'
-                  }`}
-                >
+                <span className="font-mono-tech text-[10px] font-medium tracking-[0.18em] uppercase text-slate-300/80">
                   Sorot Bidang &amp; Kompetensi
                 </span>
                 {selectedPillar && (
                   <button
                     type="button"
                     onClick={handleResetFocus}
-                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] ${
-                      isFullBio
-                        ? 'border-white/15 bg-white/5 text-amber-300 hover:border-[#EA580C]/60 hover:bg-[#EA580C]/20 hover:text-white'
-                        : 'border-[#EA580C]/30 bg-[#EA580C]/10 text-[#EA580C] hover:bg-[#EA580C] hover:text-white'
-                    }`}
+                    className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] border-white/15 bg-white/5 text-amber-300 hover:border-[#EA580C]/60 hover:bg-[#EA580C]/20 hover:text-white"
                   >
                     <RotateCcw className="h-3 w-3" aria-hidden="true" />
                     <span>Reset Focus</span>
@@ -552,12 +544,8 @@ export const ProfileAboutSection: React.FC = () => {
                       aria-pressed={isLocked}
                       className={`group flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] ${
                         isActive
-                          ? isFullBio
-                            ? 'border-[#EA580C] bg-[#EA580C]/22 text-white shadow-[0_0_22px_-6px_rgba(234,88,12,0.55)]'
-                            : 'border-[#EA580C] bg-[#EA580C]/12 text-[#0F172A] shadow-[0_10px_24px_-12px_rgba(234,88,12,0.45)]'
-                          : isFullBio
-                            ? 'border-white/12 bg-white/[0.04] text-slate-200 hover:border-amber-400/45 hover:bg-white/[0.08] hover:text-white'
-                            : 'border-[#0F172A]/10 bg-white/85 text-slate-700 hover:border-[#EA580C]/45 hover:bg-white hover:text-[#0F172A]'
+                          ? 'border-[#EA580C] bg-[#EA580C]/22 text-white shadow-[0_0_22px_-6px_rgba(234,88,12,0.55)]'
+                          : 'border-white/12 bg-white/[0.04] text-slate-200 hover:border-amber-400/45 hover:bg-white/[0.08] hover:text-white'
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
@@ -565,9 +553,7 @@ export const ProfileAboutSection: React.FC = () => {
                           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                             isActive
                               ? 'border-[#EA580C] bg-[#EA580C] text-white'
-                              : isFullBio
-                                ? 'border-white/10 bg-slate-900/75 text-[#F59E0B]'
-                                : 'border-[#EA580C]/20 bg-[#EA580C]/10 text-[#EA580C]'
+                              : 'border-white/10 bg-slate-900/75 text-[#F59E0B]'
                           }`}
                         >
                           {renderPillarIcon(pillar.icon)}
@@ -577,9 +563,7 @@ export const ProfileAboutSection: React.FC = () => {
                             {pillar.label}
                           </span>
                           <span
-                            className={`text-[11px] ${
-                              isFullBio ? 'text-slate-300/75' : 'text-slate-500'
-                            }`}
+                            className="text-[11px] text-slate-300/75"
                           >
                             {pillar.shortTag}
                           </span>
@@ -593,9 +577,7 @@ export const ProfileAboutSection: React.FC = () => {
                             ? 'scale-110 bg-[#EA580C] shadow-[0_0_10px_rgba(234,88,12,0.85)]'
                             : isActive
                               ? 'bg-[#EA580C]'
-                              : isFullBio
-                                ? 'bg-white/20 group-hover:bg-amber-400/60'
-                                : 'bg-slate-300 group-hover:bg-[#EA580C]/60'
+                              : 'bg-white/20 group-hover:bg-amber-400/60'
                         }`}
                       />
                     </button>
