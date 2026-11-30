@@ -2,17 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import {
-  AnimatedHeading,
-  AssembleText,
   EASE,
-  flyIn,
   Eyebrow,
   Reveal,
-  SectionUnfold,
+  SOFT_SPRING,
   Stagger,
   StaggerItem,
   staggerItem,
 } from './motion/primitives';
+import { WordHeading } from './motion/gsapText';
+import { getLenis, scrollToElement } from '../lib/smoothScroll';
 import { ProfileAboutSection } from './ProfileAboutSection';
 import {
   AboutTitleStage,
@@ -82,25 +81,30 @@ export const PortfolioSections: React.FC = () => {
     }
   }, [selectedCategory]);
 
-  // Reset to page 1 when category changes
+  // Saat kategori berganti, geser halus ke awal daftar sertifikat (bukan ke halaman judulnya).
+  const firstCategoryRender = React.useRef(true);
   useEffect(() => {
-    // Scroll to certificates section when category changes
-    const certificatesSection = document.getElementById('certificates');
-    if (certificatesSection && selectedCategory !== 'All') {
-      certificatesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (firstCategoryRender.current) {
+      firstCategoryRender.current = false;
+      return;
     }
+    scrollToElement(document.getElementById('certificates-content'), -88);
   }, [selectedCategory]);
 
-  // Close project detail modal on Escape
+  // Modal terbuka: kunci scroll halaman (Lenis) dan tutup dengan Escape
   useEffect(() => {
     if (!activeProject) return;
+    getLenis()?.stop();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setActiveProject(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      getLenis()?.start();
+    };
   }, [activeProject]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -131,30 +135,26 @@ export const PortfolioSections: React.FC = () => {
 
   return (
     <div className="relative bg-white text-slate-900">
-      {/* TRANSISI 1 — Home → About: judul raksasa "About Me" tertahan lalu mengecil naik */}
-      <AboutTitleStage />
+      {/* ABOUT: judul muncul per kata, lalu profil langsung menyambung di bawahnya */}
+      <div id="about" className="bg-[#0F172A]">
+        <AboutTitleStage />
+        <ProfileAboutSection />
+      </div>
 
-      {/* Interactive Profile / About Section — membuka dari kartu menjadi layar penuh saat di-scroll */}
-      <div className="bg-[#0F172A] -mt-24">
-        <SectionUnfold inset={0} radius={0}>
-          <ProfileAboutSection />
-        </SectionUnfold>
-      </div>
-      {/* TRANSISI 2 — → EXPERIENCE: tulisan membesar dengan background putih */}
+      {/* EXPERIENCE */}
       <div id="experience">
-        <ExperienceZoomStage />
-      </div>
+      <ExperienceZoomStage />
 
       {/* Experience Section - Professional Skills & Expertise (akan diisi dengan Work History) */}
       <section
         aria-labelledby="experience-heading"
-        className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-28"
+        className="mx-auto max-w-6xl px-6 pt-8 pb-20 sm:px-10 sm:pt-12 sm:pb-24"
       >
         <div className="max-w-xl">
           <Eyebrow className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
             Core Competencies
           </Eyebrow>
-          <AnimatedHeading
+          <WordHeading
             id="experience-heading"
             text="Professional Skills & Expertise"
             className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
@@ -197,19 +197,22 @@ export const PortfolioSections: React.FC = () => {
         </Stagger>
       </section>
 
-      {/* TRANSISI 3 — → CERTIFICATES: tulisan membesar sampai membanjiri layar */}
+      </div>
+
+      {/* CERTIFICATES: tulisan membesar sampai membanjiri layar, lalu daftar folder */}
+      <div id="certificates">
       <CertificatesZoomStage />
 
-      {/* Certificates Section */}
       <section
+        id="certificates-content"
         aria-labelledby="certificates-heading"
-        className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32"
+        className="mx-auto max-w-6xl px-6 pt-12 pb-24 sm:px-10 sm:pt-16 sm:pb-28"
       >
         <div className="max-w-xl">
           <Eyebrow className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
             Professional Certifications
           </Eyebrow>
-          <AnimatedHeading
+          <WordHeading
             id="certificates-heading"
             text="My Certificates"
             className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
@@ -255,11 +258,23 @@ export const PortfolioSections: React.FC = () => {
             <motion.article
               key={project.id}
               variants={{
-                hidden: { opacity: 0, y: 50, scale: 0.96 },
-                show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: EASE } },
+                hidden: { opacity: 0, y: 44, scale: 0.97 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  boxShadow: '0 1px 2px rgba(15, 23, 42, 0.06)',
+                  transition: { duration: 0.8, ease: EASE },
+                },
+                hover: {
+                  y: -8,
+                  scale: 1,
+                  boxShadow: '0 24px 44px -18px rgba(15, 23, 42, 0.28)',
+                  transition: SOFT_SPRING,
+                },
               }}
-              whileHover={{ y: -6 }}
-              className="group relative flex flex-col justify-between rounded-xl border border-slate-200 bg-white transition-colors duration-200 hover:border-amber-500/60 shadow-sm hover:shadow-md overflow-hidden"
+              whileHover="hover"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-300 hover:border-amber-500/60"
             >
               {/* Certificate Image, PDF, or Placeholder */}
               {project.image ? (
@@ -272,14 +287,16 @@ export const PortfolioSections: React.FC = () => {
                   />
                 ) : (
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                    <img
+                    <motion.img
                       src={project.image}
                       alt={`Certificate for ${project.title}`}
-                      className="h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full object-contain p-4 will-change-transform"
                       loading="lazy"
+                      decoding="async"
+                      variants={{ hover: { scale: 1.05, transition: { duration: 0.7, ease: EASE } } }}
                     />
                     {/* Gradient overlay on hover */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>
                 )
               ) : (
@@ -349,12 +366,16 @@ export const PortfolioSections: React.FC = () => {
         </AnimatePresence>
       </section>
 
-      {/* Contact Section - Modern Redesign */}
+      </div>
+
+      {/* CONTACT: form kontak dengan foto client */}
+      <div id="contact">
+
       <section
-        id="contact"
+        id="contact-content"
         ref={contactRef}
         aria-labelledby="contact-heading"
-        className="relative mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32 overflow-hidden"
+        className="relative mx-auto max-w-6xl overflow-hidden px-6 pt-12 pb-24 sm:px-10 sm:pt-16 sm:pb-28"
       >
         {/* Background decoration */}
         <div className="absolute inset-0 -z-10 opacity-40">
@@ -377,13 +398,13 @@ export const PortfolioSections: React.FC = () => {
               <Eyebrow className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
                 Get In Touch
               </Eyebrow>
-              <AnimatedHeading
+              <WordHeading
                 id="contact-heading"
                 text="Let's Connect"
                 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
                 style={{ textWrap: 'balance' }}
               />
-              <Reveal delay={0.25} distance={24} blur>
+              <Reveal delay={0.2} distance={22}>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
                   Interested in collaboration or have questions about my services? 
                   Reach out and I'll get back to you as soon as possible.
@@ -491,6 +512,8 @@ export const PortfolioSections: React.FC = () => {
         </div>
       </section>
 
+      </div>
+
       {/* Quiet Editorial Footer */}
       <footer className="mx-auto max-w-6xl border-t border-slate-200/60 px-6 py-10 sm:px-10">
         <Reveal distance={20} duration={0.9} amount={0.6}>
@@ -498,6 +521,12 @@ export const PortfolioSections: React.FC = () => {
             <p>© 2026 Tubagus Farry Nur Ramadhana. All rights reserved.</p>
             <a
               href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                const lenis = getLenis();
+                if (lenis) lenis.scrollTo(0, { duration: 2 });
+                else window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               className="group inline-flex items-center gap-1.5 text-slate-500 transition-colors hover:text-amber-600"
             >
               <span>Back to Top</span>
@@ -532,7 +561,8 @@ export const PortfolioSections: React.FC = () => {
           }}
         >
           <motion.div
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl"
+            data-lenis-prevent
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white shadow-xl"
             initial={{ opacity: 0, y: 60, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.96 }}

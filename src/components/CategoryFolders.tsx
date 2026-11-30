@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React from 'react';
+import { motion, type Variants } from 'motion/react';
 import { EASE } from './motion/primitives';
 import { PORTFOLIO_PROJECTS, ProjectCategory } from '../data/portfolioData';
 
@@ -29,9 +29,59 @@ const BACK_PATH =
 const FRONT_PATH =
   'M0,268 A40,40 0 0 1 40,228 L385,228 C440,228 455,330 515,330 L1013,330 A32,32 0 0 1 1045,362 L1045,800 A40,40 0 0 1 1005,840 L40,840 A40,40 0 0 1 0,800 Z';
 
-export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySelect }) => {
-  const [hoveredFolder, setHoveredFolder] = useState<string | null>(null);
 
+/* -------------------------------------------------------------------------- */
+/*  Variants Motion — satu label "rest" / "open" dipakai semua lapisan folder  */
+/*  supaya hover, fokus keyboard, dan tap bergerak serempak dan memakai pegas. */
+/* -------------------------------------------------------------------------- */
+const FOLDER_ENTRANCE: Variants = {
+  hidden: { opacity: 0, y: 70, scale: 0.94 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.95, ease: EASE } },
+};
+
+const FOLDER_BUTTON: Variants = {
+  rest: { y: 0, scale: 1, transition: { type: 'spring', stiffness: 300, damping: 26 } },
+  open: { y: -6, scale: 1.02, transition: { type: 'spring', stiffness: 300, damping: 22 } },
+  press: { y: -2, scale: 0.985, transition: { type: 'spring', stiffness: 500, damping: 28 } },
+};
+
+const FOLDER_FRONT: Variants = {
+  rest: { rotateX: 0, transition: { type: 'spring', stiffness: 220, damping: 26 } },
+  open: { rotateX: 24, transition: { type: 'spring', stiffness: 190, damping: 20 } },
+};
+
+const FOLDER_GLOW: Variants = {
+  rest: { opacity: 0.5 },
+  open: { opacity: 0.8 },
+};
+
+interface CertCustom {
+  offset: number;
+  spread: number;
+  idx: number;
+  total: number;
+}
+
+const FOLDER_CERT: Variants = {
+  rest: ({ offset, idx, total }: CertCustom) => ({
+    x: '0%',
+    y: '0%',
+    rotate: offset * 2,
+    scale: 0.97,
+    boxShadow: '0 6px 14px -4px rgba(0, 0, 0, 0.35)',
+    transition: { type: 'spring', stiffness: 240, damping: 26, delay: (total - 1 - idx) * 0.035 },
+  }),
+  open: ({ offset, spread, idx }: CertCustom) => ({
+    x: `${offset * spread}%`,
+    y: `${-(82 - Math.abs(offset) * 9)}%`,
+    rotate: offset * 9,
+    scale: 1,
+    boxShadow: '0 18px 36px -8px rgba(0, 0, 0, 0.55)',
+    transition: { type: 'spring', stiffness: 170, damping: 15, mass: 0.9, delay: idx * 0.06 },
+  }),
+};
+
+export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySelect }) => {
   // Palet elegan & tenang: emas (amber), terakota, navy, mocha, dan sage.
   // Semua warna diredam supaya satu keluarga. Panel belakang seragam navy agar rapi.
   // front = gradasi panel depan (terang di atas -> gelap di bawah supaya teks putih tetap terbaca)
@@ -67,34 +117,26 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
       {categories.map((category) => {
         const count = getCertificateCount(category.name);
         const previews = getCategoryPreview(category.name);
-        const isHovered = hoveredFolder === category.id;
         const gid = `folder-${category.id}`;
 
         return (
           <motion.div
             key={category.id}
             style={{ transformPerspective: 1000, transformOrigin: '50% 100%' }}
-            variants={{
-              hidden: { opacity: 0, y: 90, rotateX: -22, scale: 0.9 },
-              show: {
-                opacity: 1,
-                y: 0,
-                rotateX: 0,
-                scale: 1,
-                transition: { duration: 1.05, ease: EASE },
-              },
-            }}
+            variants={FOLDER_ENTRANCE}
           >
-          <button
+          <motion.button
             type="button"
             onClick={() => onCategorySelect(category.name as Exclude<ProjectCategory, 'All'>)}
-            onMouseEnter={() => setHoveredFolder(category.id)}
-            onMouseLeave={() => setHoveredFolder(null)}
-            onFocus={() => setHoveredFolder(category.id)}
-            onBlur={() => setHoveredFolder(null)}
             aria-label={`${category.name}, ${count} certificates`}
-            className="group relative mx-auto block w-full max-w-[360px] text-left transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-amber-500"
+            className="group relative mx-auto block w-full max-w-[360px] text-left focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-amber-500"
             style={{ aspectRatio: `${VB_W} / ${VB_H}`, containerType: 'inline-size' }}
+            variants={FOLDER_BUTTON}
+            initial="rest"
+            animate="rest"
+            whileHover="open"
+            whileFocus="open"
+            whileTap="press"
           >
             {/* LAYER 1 - PANEL BELAKANG (tab besar di kanan) */}
             <svg
@@ -131,33 +173,23 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
                 const offset = idx - (total - 1) / 2; // ... -1, 0, 1 ...
                 const spread = total > 3 ? 30 : 38;   // % lebar kartu
 
-                const restTransform = `translateX(-50%) translateY(0%) rotate(${offset * 2}deg) scale(0.97)`;
-                const openTransform = `translateX(calc(-50% + ${offset * spread}%)) translateY(${-(82 - Math.abs(offset) * 9)}%) rotate(${offset * 9}deg) scale(1)`;
 
                 return (
                   <div
                     key={`${preview.id}-${idx}`}
-                    className="absolute overflow-hidden bg-white motion-reduce:!transition-none"
-                    style={{
-                      width: '50%',
-                      aspectRatio: '165 / 115',
-                      left: '50%',
-                      top: '33%',
-                      borderRadius: '3cqw',
-                      border: '1.5cqw solid white',
-                      zIndex: 2 + idx,
-                      transform: isHovered ? openTransform : restTransform,
-                      transition:
-                        'transform 650ms cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 400ms ease',
-                      transitionDelay: isHovered
-                        ? `${idx * 70}ms`
-                        : `${(total - 1 - idx) * 45}ms`,
-                      boxShadow: isHovered
-                        ? '0 18px 36px -8px rgba(0, 0, 0, 0.55)'
-                        : '0 6px 14px -4px rgba(0, 0, 0, 0.35)',
-                      willChange: 'transform',
-                    }}
+                    className="absolute"
+                    style={{ width: '50%', left: '50%', top: '33%', transform: 'translateX(-50%)', zIndex: 2 + idx }}
                   >
+                    <motion.div
+                      className="overflow-hidden bg-white will-change-transform"
+                      custom={{ offset, spread, idx, total }}
+                      variants={FOLDER_CERT}
+                      style={{
+                        aspectRatio: '165 / 115',
+                        borderRadius: '3cqw',
+                        border: '1.5cqw solid white',
+                      }}
+                    >
                     {preview.image && !preview.isPdf ? (
                       <img
                         src={preview.image}
@@ -172,6 +204,7 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
                         </svg>
                       </div>
                     )}
+                    </motion.div>
                   </div>
                 );
               })}
@@ -179,13 +212,10 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
 
             {/* LAYER 3 - PANEL DEPAN (tab di kiri, miring saat hover) */}
             <div className="absolute inset-0 z-[3]" style={{ perspective: '900px' }}>
-              <div
-                className="relative h-full w-full motion-reduce:!transition-none"
-                style={{
-                  transformOrigin: 'bottom center',
-                  transform: isHovered ? 'rotateX(24deg)' : 'rotateX(0deg)',
-                  transition: 'transform 550ms cubic-bezier(0.22, 1, 0.36, 1)',
-                }}
+              <motion.div
+                className="relative h-full w-full will-change-transform"
+                style={{ transformOrigin: 'bottom center' }}
+                variants={FOLDER_FRONT}
               >
                 <svg
                   viewBox={`0 0 ${VB_W} ${VB_H}`}
@@ -267,12 +297,13 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
                     ))}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Drop shadow */}
-            <div
-              className="absolute -z-10 opacity-50 blur-3xl transition-opacity duration-300 group-hover:opacity-75"
+            <motion.div
+              className="absolute -z-10 blur-3xl"
+              variants={FOLDER_GLOW}
               style={{
                 top: '25%',
                 left: '5%',
@@ -281,7 +312,7 @@ export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySele
                 background: `radial-gradient(ellipse at center, ${SHADOW} 0%, transparent 70%)`,
               }}
             />
-          </button>
+          </motion.button>
           </motion.div>
         );
       })}

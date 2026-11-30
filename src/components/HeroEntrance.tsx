@@ -716,6 +716,19 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
     if (!ctx) return;
 
     let cancelled = false;
+
+    // Hentikan kerja canvas saat hero sudah di luar layar, supaya scroll di bawahnya tetap ringan.
+    let heroVisible = true;
+    let heroObserver: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      heroObserver = new IntersectionObserver(
+        ([entry]) => {
+          heroVisible = entry.isIntersecting;
+        },
+        { rootMargin: '80px 0px 80px 0px' },
+      );
+      heroObserver.observe(section);
+    }
     let resizeObserver: ResizeObserver | null = null;
 
     const syncCanvasSize = () => {
@@ -906,6 +919,12 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
 
     const animate = (now: number) => {
       if (cancelled) return;
+
+      if (!heroVisible) {
+        lastFrameTime = now;
+        animRef.current = requestAnimationFrame(animate);
+        return;
+      }
 
       // Clamp dt to prevent spring explosion on background tab resume
       const dt = Math.min(Math.max((now - lastFrameTime) / 1000, 0.001), 0.05);
@@ -1730,6 +1749,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
 
     return () => {
       cancelled = true;
+      heroObserver?.disconnect();
       window.removeEventListener('resize', syncCanvasSize);
       section.removeEventListener('pointermove', handlePointerMove);
       section.removeEventListener('pointerdown', handlePointerDown);

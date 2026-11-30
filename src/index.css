@@ -12,7 +12,11 @@
     background-color: #fafafa;
     color: #0f172a;
     font-family: var(--font-sans);
-    overflow-x: hidden;
+  }
+
+  /* clip (bukan hidden) supaya tidak membuat kontainer scroll baru yang mengganggu Lenis & pin */
+  body {
+    overflow-x: clip;
   }
 }
 
@@ -240,4 +244,49 @@
 .group:hover .folder-preview {
   transform: translateY(-12px) scale(1.05);
   opacity: 1;
+}
+
+
+/* ---------- Lenis (smooth scroll) ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Garis petunjuk scroll di halaman judul */
+@keyframes stage-hint {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.stage-hint-line {
+  transform-origin: top;
+  animation: stage-hint 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-hint-line {
+    animation: none;
+  }
 }

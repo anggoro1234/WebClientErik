@@ -4,6 +4,7 @@ import { MotionConfig, motion, useScroll, useTransform } from 'motion/react';
 import { HeroEntrance } from './components/HeroEntrance';
 import { PortfolioSections } from './components/PortfolioSections';
 import { EASE, ScrollProgress } from './components/motion/primitives';
+import { ScrollTrigger, SmoothScroll, scrollToElement, scrollToNav } from './lib/smoothScroll';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -27,22 +28,22 @@ export default function App() {
   const heroOpacity = useTransform(heroProgress, [0.35, 1], [1, 0.15]);
   const heroY = useTransform(heroProgress, [0, 1], ['0%', '14%']);
 
-  // Tandai menu navigasi sesuai bagian yang sedang dibaca.
+  // Menu aktif mengikuti halaman animasi yang sedang tampil (GSAP ScrollTrigger).
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const targets = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: '-20% 0px -70% 0px', threshold: 0 },
-    );
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const triggers = NAV_ITEMS.map((item) => {
+      const el = document.getElementById(item.id);
+      if (!el) return null;
+      return ScrollTrigger.create({
+        trigger: el,
+        start: 'top 70%',
+        end: 'bottom 70%',
+        onToggle: (self) => {
+          if (self.isActive) setActiveSection(item.id);
+        },
+      });
+    });
+    ScrollTrigger.refresh();
+    return () => triggers.forEach((t) => t?.kill());
   }, []);
 
   useEffect(() => {
@@ -54,47 +55,22 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    
-    // For animated stages with scroll-driven animations, jump to the meaningful state
-    if (id === 'about') {
-      // Get the parent container (AboutTitleStage) which has the actual scroll height
-      const aboutStage = el.closest('[aria-hidden="true"]') || el;
-      const stageTop = aboutStage.getBoundingClientRect().top + window.scrollY;
-      // AboutTitleStage is 130vh, jump to ~35% (45vh) where text is assembled and centered
-      const targetScroll = stageTop + window.innerHeight * 0.35;
-      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-    } else if (id === 'experience') {
-      const expTop = el.getBoundingClientRect().top + window.scrollY;
-      // ExperienceZoomStage is 140vh, jump to ~25% (35vh) where text is visible and assembled
-      const targetScroll = expTop + window.innerHeight * 0.25;
-      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-    } else if (id === 'certificates') {
-      // Get the parent container (CertificatesZoomStage)
-      const certStage = el.closest('[aria-hidden="true"]') || el;
-      const stageTop = certStage.getBoundingClientRect().top + window.scrollY;
-      // CertificatesZoomStage is 180vh, jump to ~20% (36vh) where text is visible and assembled
-      const targetScroll = stageTop + window.innerHeight * 0.2;
-      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-    } else {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  // Klik menu: meluncur ke halaman yang animasinya sedang tampil (judul sudah tersusun).
+  const scrollToSection = (id: string) => scrollToNav(id);
 
   const handleReplayHero = () => {
     if (window.scrollY > 24) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToNav('home');
     }
     setReplaySignal((prev) => prev + 1);
   };
 
   const headerClass = scrolled
-    ? 'border-b border-slate-200/60 bg-white/90 backdrop-blur-md'
+    ? 'border-b border-slate-200/60 bg-white/85 backdrop-blur-md'
     : 'bg-transparent';
 
   return (
+    <SmoothScroll>
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#fafafa] text-slate-900">
       <ScrollProgress />
@@ -104,7 +80,7 @@ export default function App() {
         initial={{ y: -90, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
-        className={`fixed inset-x-0 top-0 z-30 transition-colors duration-200 ${headerClass}`}
+        className={`fixed inset-x-0 top-0 z-30 transition-[background-color,border-color] duration-300 ${headerClass}`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 sm:px-10">
           <div className="flex items-center gap-2.5 shrink-0">
@@ -162,7 +138,7 @@ export default function App() {
 
           <motion.button
             type="button"
-            onClick={() => scrollToSection('contact')}
+            onClick={() => scrollToElement(document.getElementById('contact-content'), -72)}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 400, damping: 22 }}
@@ -184,5 +160,6 @@ export default function App() {
       </main>
     </div>
     </MotionConfig>
+    </SmoothScroll>
   );
 }
