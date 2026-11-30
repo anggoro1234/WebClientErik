@@ -4,9 +4,12 @@ import React, {
   useLayoutEffect,
   useMemo,
   useRef,
+  lazy,
+  Suspense,
 } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { Lanyard3D } from './Lanyard3D';
+// Dimuat terpisah supaya three.js dan rapier tidak memperberat bundle awal
+const Lanyard3D = lazy(() => import('./Lanyard3D'));
 
 interface HeroEntranceProps {
   onEnterPortfolio: () => void;
@@ -1774,12 +1777,15 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
 
   return (
     <div id="home">
-      {/* 3D Lanyard - Floats above hero */}
-      <Lanyard3D
+      {/* Draggable ID Card - Floats above hero */}
+      <Suspense fallback={null}>
+        <Lanyard3D
         name="Tubagus Farry Nur Ramadhana"
         role="K3 • Media Production • Operations"
         skills={['K3', 'Media', 'Ops']}
+        idCode="TFN-2026"
       />
+      </Suspense>
       
       <section
         id="hero"
