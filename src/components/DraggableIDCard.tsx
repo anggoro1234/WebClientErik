@@ -112,41 +112,43 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
         </div>
       </motion.div>
 
-      {/* Ball Chain Lanyard */}
-      <motion.div
-        className="absolute pointer-events-none z-25"
-        style={{
-          left: `${anchorX}px`,
-          top: `${anchorY}px`,
-          transformOrigin: 'top center',
-        }}
-      >
-        <motion.div
-          style={{
-            rotate: lanyardAngle,
-            transformOrigin: 'top center',
-          }}
-        >
-          <motion.div
-            className="relative flex flex-col items-center"
-            style={{
-              height: lanyardDistance,
-            }}
-          >
-            {Array.from({ length: 20 }).map((_, i) => (
-              <motion.div
-                key={i}
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.2, delay: 1.2 + i * 0.03 }}
-                className="relative mb-[3px]"
-              >
-                <div className="w-[5px] h-[5px] rounded-full bg-gradient-to-br from-gray-400 via-gray-500 to-gray-600 shadow-sm" />
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
-      </motion.div>
+      {/* Ball Chain Lanyard - renders between clip and badge */}
+      <svg className="absolute inset-0 w-full h-full pointer-events-none z-25" style={{ overflow: 'visible' }}>
+        <defs>
+          <pattern id="chainPattern" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="2.5" fill="#6B7280" opacity="0.9" />
+          </pattern>
+        </defs>
+        
+        {/* Chain line with repeating ball pattern */}
+        <motion.line
+          x1={anchorX}
+          y1={anchorY + 10}
+          x2={springBadgeX}
+          y2={springBadgeY}
+          stroke="url(#chainPattern)"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.5, delay: 1.2 }}
+        />
+        
+        {/* Solid center line for depth */}
+        <motion.line
+          x1={anchorX}
+          y1={anchorY + 10}
+          x2={springBadgeX}
+          y2={springBadgeY}
+          stroke="#9CA3AF"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          opacity="0.6"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.5, delay: 1.25 }}
+        />
+      </svg>
 
       {/* Draggable Badge with Flip */}
       <motion.div
@@ -193,7 +195,7 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
             transform: 'translateX(-50%)',
           }}
           whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}
-          className={`relative w-[180px] select-none transition-shadow duration-300 ${
+          className={`relative w-[160px] select-none transition-shadow duration-300 ${
             isDragging 
               ? 'shadow-[0_28px_56px_-12px_rgba(16,24,43,0.6)]' 
               : 'shadow-[0_16px_40px_-8px_rgba(16,24,43,0.35)]'
@@ -215,9 +217,9 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
                 <span className="font-mono-tech text-[10px] text-white font-bold tracking-widest uppercase">Employee ID</span>
               </div>
 
-              <div className="relative px-5 pt-6 pb-3 flex justify-center">
+              <div className="relative px-4 pt-5 pb-2 flex justify-center">
                 <div className="relative">
-                  <div className="w-28 h-36 rounded-xl overflow-hidden border-[3px] border-[var(--color-orange-primary)]/40 bg-gradient-to-br from-[var(--color-bg-primary)] to-[var(--color-bg-secondary)] shadow-lg">
+                  <div className="w-24 h-32 rounded-xl overflow-hidden border-[3px] border-[var(--color-orange-primary)]/40 bg-gradient-to-br from-[var(--color-bg-primary)] to-[var(--color-bg-secondary)] shadow-lg">
                     <img src={profilePortrait} alt={name} className="w-full h-full object-cover object-[50%_20%]" draggable={false} />
                   </div>
                   <span className="absolute -top-1 -left-1 h-3 w-3 border-t-2 border-l-2 border-[var(--color-gold)] rounded-tl" />
@@ -225,14 +227,14 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
                 </div>
               </div>
 
-              <div className="px-4 pb-4 space-y-3">
+              <div className="px-3 pb-3 space-y-2">
                 <div className="text-center">
-                  <h3 className="font-display-wide text-base font-bold text-[var(--color-navy-primary)] uppercase leading-tight tracking-wide">{name}</h3>
-                  <div className="mt-1.5 mx-auto h-[2px] w-16 bg-gradient-to-r from-transparent via-[var(--color-orange-primary)] to-transparent" />
+                  <h3 className="font-display-wide text-sm font-bold text-[var(--color-navy-primary)] uppercase leading-tight tracking-wide">{name}</h3>
+                  <div className="mt-1 mx-auto h-[2px] w-14 bg-gradient-to-r from-transparent via-[var(--color-orange-primary)] to-transparent" />
                 </div>
                 <div className="text-center space-y-0.5">
-                  <p className="font-mono-tech text-[9px] text-[var(--color-text-muted)] uppercase tracking-wider">Position</p>
-                  <p className="text-xs font-semibold text-[var(--color-navy-primary)] leading-tight px-2">{role}</p>
+                  <p className="font-mono-tech text-[8px] text-[var(--color-text-muted)] uppercase tracking-wider">Position</p>
+                  <p className="text-[11px] font-semibold text-[var(--color-navy-primary)] leading-tight px-2">{role}</p>
                 </div>
                 <div className="flex flex-wrap gap-1 justify-center">
                   {skills.slice(0, 3).map((skill, i) => (
@@ -270,8 +272,8 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
                 <span className="font-mono-tech text-[10px] text-white font-bold tracking-widest uppercase">Connect With Me</span>
               </div>
 
-              <div className="relative px-5 pt-6 pb-4 flex flex-col items-center space-y-3">
-                <div className="w-32 h-32 rounded-xl bg-white/95 border-[3px] border-[var(--color-gold)]/50 shadow-lg p-3 flex items-center justify-center">
+              <div className="relative px-4 pt-5 pb-3 flex flex-col items-center space-y-2">
+                <div className="w-28 h-28 rounded-xl bg-white/95 border-[3px] border-[var(--color-gold)]/50 shadow-lg p-2 flex items-center justify-center">
                   <div className="w-full h-full bg-[var(--color-navy-primary)]/10 rounded-lg border-2 border-dashed border-[var(--color-navy-primary)]/30 flex items-center justify-center">
                     <div className="text-center">
                       <div className="text-2xl mb-1">📱</div>
