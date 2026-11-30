@@ -542,18 +542,18 @@ export const ProfileAboutSection: React.FC = () => {
                       onFocus={() => setHoveredPillar(pillar.id)}
                       onBlur={() => setHoveredPillar(null)}
                       aria-pressed={isLocked}
-                      className={`group flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] ${
+                      className={`group flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)] ${
                         isActive
-                          ? 'border-[#EA580C] bg-[#EA580C]/22 text-white shadow-[0_0_22px_-6px_rgba(234,88,12,0.55)]'
-                          : 'border-white/12 bg-white/[0.04] text-slate-200 hover:border-amber-400/45 hover:bg-white/[0.08] hover:text-white'
+                          ? 'border-[var(--color-orange-primary)] bg-[var(--color-orange-primary)]/22 text-[var(--color-navy-primary)] shadow-[0_0_22px_-6px_rgba(244,90,10,0.55)]'
+                          : 'border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-primary)] hover:border-[var(--color-gold)]/45 hover:bg-[var(--color-bg-card)] hover:text-[var(--color-navy-primary)]'
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
                         <span
                           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                             isActive
-                              ? 'border-[#EA580C] bg-[#EA580C] text-white'
-                              : 'border-white/10 bg-slate-900/75 text-[#F59E0B]'
+                              ? 'border-[var(--color-orange-primary)] bg-[var(--color-orange-primary)] text-white'
+                              : 'border-[var(--color-border)] bg-[var(--color-navy-primary)]/75 text-[var(--color-gold)]'
                           }`}
                         >
                           {renderPillarIcon(pillar.icon)}
@@ -574,10 +574,10 @@ export const ProfileAboutSection: React.FC = () => {
                         aria-hidden="true"
                         className={`h-2 w-2 shrink-0 rounded-full transition-all duration-200 ${
                           isLocked
-                            ? 'scale-110 bg-[#EA580C] shadow-[0_0_10px_rgba(234,88,12,0.85)]'
+                            ? 'scale-110 bg-[var(--color-orange-primary)] shadow-[0_0_10px_rgba(244,90,10,0.85)]'
                             : isActive
-                              ? 'bg-[#EA580C]'
-                              : 'bg-white/20 group-hover:bg-amber-400/60'
+                              ? 'bg-[var(--color-orange-primary)]'
+                              : 'bg-[var(--color-border)] group-hover:bg-[var(--color-gold)]/60'
                         }`}
                       />
                     </button>
@@ -598,26 +598,26 @@ export const ProfileAboutSection: React.FC = () => {
               ref={photoCardRef}
               className={`profile-glass-card relative w-full max-w-[460px] overflow-hidden rounded-2xl border transition-[background-color,border-color,box-shadow] duration-500 will-change-transform lg:max-w-none ${
                 isFullBio
-                  ? 'border-[#EA580C]/35 bg-white shadow-[0_24px_64px_-16px_rgba(2,6,23,0.75)]'
-                  : 'border-[#0F172A]/12 bg-white shadow-[0_24px_60px_-20px_rgba(15,23,42,0.22)]'
+                  ? 'border-[var(--color-orange-primary)]/35 bg-[var(--color-bg-card)] shadow-[0_24px_64px_-16px_rgba(2,6,23,0.75)]'
+                  : 'border-[var(--color-border)] bg-[var(--color-bg-card)] shadow-[0_24px_60px_-20px_rgba(15,23,42,0.22)]'
               }`}
             >
               {/* Architectural corner crosshairs / brackets */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 left-3 z-20 h-4 w-4 border-t-2 border-l-2 border-[#EA580C]"
+                className="pointer-events-none absolute top-3 left-3 z-20 h-4 w-4 border-t-2 border-l-2 border-[var(--color-orange-primary)]"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 right-3 z-20 h-4 w-4 border-t-2 border-r-2 border-[#EA580C]"
+                className="pointer-events-none absolute top-3 right-3 z-20 h-4 w-4 border-t-2 border-r-2 border-[var(--color-orange-primary)]"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-3 left-3 z-20 h-4 w-4 border-b-2 border-l-2 border-[#0F172A]/70"
+                className="pointer-events-none absolute bottom-3 left-3 z-20 h-4 w-4 border-b-2 border-l-2 border-[var(--color-navy-primary)]/70"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 bottom-3 z-20 h-4 w-4 border-r-2 border-b-2 border-[#0F172A]/70"
+                className="pointer-events-none absolute right-3 bottom-3 z-20 h-4 w-4 border-r-2 border-b-2 border-[var(--color-navy-primary)]/70"
               />
 
               {/* Portrait Canvas — aspect-[11/10] crops only empty side margins so all 3 faces & torsos fit heroically */}
