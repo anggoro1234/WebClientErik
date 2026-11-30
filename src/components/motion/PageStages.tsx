@@ -21,9 +21,9 @@ import certSpeaking from '../../assets/cert-public-speaking.jpeg';
  */
 
 const GRID_DARK =
-  'linear-gradient(to right, rgba(245,158,11,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,158,11,0.5) 1px, transparent 1px)';
+  'linear-gradient(to right, rgba(244,90,10,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,90,10,0.12) 1px, transparent 1px)';
 const GRID_LIGHT =
-  'linear-gradient(to right, rgba(245,158,11,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,158,11,0.4) 1px, transparent 1px)';
+  'linear-gradient(to right, rgba(220,217,209,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(220,217,209,0.5) 1px, transparent 1px)';
 
 interface TitleStageProps {
   navId: string;
@@ -258,9 +258,7 @@ const TitleStage: React.FC<TitleStageProps> = ({
     <section
       ref={rootRef}
       aria-label={title}
-      className={`relative h-[100svh] w-full overflow-hidden ${
-        isDark ? 'bg-[#0F172A]' : 'bg-white'
-      } ${className}`}
+      className={`relative h-[100svh] w-full overflow-hidden bg-[var(--color-bg-primary)] ${className}`}
     >
       <div
         aria-hidden="true"
@@ -274,9 +272,7 @@ const TitleStage: React.FC<TitleStageProps> = ({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background: isDark
-            ? 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(234,88,12,0.18), transparent 70%)'
-            : 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(245,158,11,0.12), transparent 70%)',
+          background: 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(244,90,10,0.06), transparent 70%)',
         }}
       />
 
@@ -284,23 +280,19 @@ const TitleStage: React.FC<TitleStageProps> = ({
         <div ref={blockRef} className="text-center will-change-transform" style={{ perspective: '2000px', perspectiveOrigin: 'center center' }}>
           <h2
             aria-label={title}
-            className={`font-display-wide text-[clamp(3.2rem,13vw,11.5rem)] leading-[1.02] uppercase ${
-              isDark ? 'text-white' : 'text-[#0F172A]'
-            }`}
+            className="font-display-wide text-[clamp(3.2rem,13vw,11.5rem)] leading-[1.02] uppercase text-[var(--color-navy-primary)]"
             style={{ transformStyle: 'preserve-3d' }}
           >
             <WordSpans text={title} />
           </h2>
           <div
             ref={lineRef}
-            className="mx-auto mt-6 h-[3px] w-44 origin-center rounded-full bg-gradient-to-r from-[#EA580C] via-[#F59E0B] to-amber-300"
+            className="mx-auto mt-6 h-[3px] w-44 origin-center rounded-full bg-gradient-to-r from-[var(--color-orange-primary)] via-[var(--color-gold)] to-[var(--color-gold)]"
           />
           <div ref={subWrapRef}>
             <p
               ref={subRef}
-              className={`font-mono-tech mt-5 text-xs tracking-[0.32em] uppercase ${
-                isDark ? 'text-amber-400' : 'text-amber-600'
-              }`}
+              className="font-mono-tech mt-5 text-xs tracking-[0.32em] uppercase text-[var(--color-orange-primary)]"
             >
               {subtitle}
             </p>
@@ -311,10 +303,10 @@ const TitleStage: React.FC<TitleStageProps> = ({
       <div
         ref={hintRef}
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-[10px] tracking-[0.3em] text-slate-400 uppercase"
+        className="absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-[10px] tracking-[0.3em] text-[var(--color-text-muted)] uppercase"
       >
         <span>Scroll</span>
-        <span className="stage-hint-line block h-8 w-px bg-gradient-to-b from-amber-400 to-transparent" />
+        <span className="stage-hint-line block h-8 w-px bg-gradient-to-b from-[var(--color-gold)] to-transparent" />
       </div>
 
       {exit === 'zoom' && (
@@ -363,7 +355,7 @@ export const CertificatesZoomStage: React.FC = () => (
     exit="zoom"
     pin={1.15}
     focus={0.1}
-    floodColor="#ffffff"
+    floodColor="var(--color-bg-primary)"
   />
 );
 
@@ -502,14 +494,14 @@ export const ContactScatterStage: React.FC = () => {
     <section
       ref={rootRef}
       aria-label="Get In Touch"
-      className="relative h-[100svh] w-full overflow-hidden bg-white"
+      className="relative h-[100svh] w-full overflow-hidden bg-[var(--color-bg-primary)]"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 55% 45% at 50% 50%, rgba(245,158,11,0.10), transparent 70%)',
+            'radial-gradient(ellipse 55% 45% at 50% 50%, rgba(244,90,10,0.08), transparent 70%)',
         }}
       />
       <div
@@ -517,7 +509,7 @@ export const ContactScatterStage: React.FC = () => {
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(234,88,12,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(234,88,12,0.05) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(220,217,209,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(220,217,209,0.4) 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }}
       />
@@ -559,13 +551,13 @@ export const ContactScatterStage: React.FC = () => {
         <div ref={titleRef} className="text-center will-change-transform">
           <h2
             aria-label="Get In Touch"
-            className="font-display-wide text-[clamp(3rem,12vw,10rem)] leading-[1.02] text-[#0F172A] uppercase"
+            className="font-display-wide text-[clamp(3rem,12vw,10rem)] leading-[1.02] text-[var(--color-navy-primary)] uppercase"
           >
             <WordSpans text="Get In Touch" />
           </h2>
           <div
             ref={lineRef}
-            className="mx-auto mt-6 h-[3px] w-44 origin-center rounded-full bg-gradient-to-r from-[#EA580C] via-[#F59E0B] to-amber-300"
+            className="mx-auto mt-6 h-[3px] w-44 origin-center rounded-full bg-gradient-to-r from-[var(--color-orange-primary)] via-[var(--color-gold)] to-[var(--color-gold)]"
           />
         </div>
       </div>

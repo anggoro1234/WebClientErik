@@ -400,15 +400,15 @@ export const ProfileAboutSection: React.FC = () => {
     <section
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className={`profile-about-section relative w-full overflow-hidden border-t transition-colors duration-500 border-slate-800 bg-[#0F172A] text-slate-100`}
+      className={`profile-about-section relative w-full overflow-hidden border-t transition-colors duration-500 border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-navy-primary)]`}
     >
       {/* Subtle architectural drafting grid background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
-          opacity: 0.12,
-          backgroundImage: 'linear-gradient(to right, rgba(245, 158, 11, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(245, 158, 11, 0.14) 1px, transparent 1px)',
+          opacity: 0.08,
+          backgroundImage: 'linear-gradient(to right, rgba(220, 217, 209, 0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(220, 217, 209, 0.5) 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }}
       />
@@ -416,14 +416,14 @@ export const ProfileAboutSection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
         {/* Top Utility Strip: Eyebrow + Reading Focus Mode Toggle */}
         <div
-          className={`mb-10 flex flex-wrap items-center justify-between gap-4 border-b pb-4 transition-colors duration-300 border-white/12`}
+          className={`mb-10 flex flex-wrap items-center justify-between gap-4 border-b pb-4 transition-colors duration-300 border-[var(--color-border)]`}
         >
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="inline-block h-2 w-2 rounded-full bg-[#EA580C] shadow-[0_0_10px_rgba(234,88,12,0.75)]"
+              className="inline-block h-2 w-2 rounded-full bg-[var(--color-orange-primary)] shadow-[0_0_10px_rgba(244,90,10,0.75)]"
             />
-            <span className="font-mono-tech text-xs font-medium tracking-[0.22em] text-[#EA580C] uppercase">
+            <span className="font-mono-tech text-xs font-medium tracking-[0.22em] text-[var(--color-orange-primary)] uppercase">
               Profile &amp; About
             </span>
           </div>
@@ -434,18 +434,18 @@ export const ProfileAboutSection: React.FC = () => {
             aria-label="Reading contrast mode"
             className={`inline-flex items-center rounded-full border p-0.5 transition-colors duration-300 ${
               isFullBio
-                ? 'border-white/15 bg-slate-950/70'
-                : 'border-[#0F172A]/12 bg-white/85 shadow-xs'
+                ? 'border-[var(--color-navy-primary)]/15 bg-[var(--color-navy-primary)]/5'
+                : 'border-[var(--color-border)] bg-[var(--color-bg-card)] shadow-xs'
             }`}
           >
             <button
               type="button"
               onClick={() => setReadingMode('spotlight')}
               aria-pressed={!isFullBio}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)] ${
                 !isFullBio
-                  ? 'bg-[#EA580C] text-white shadow-[0_4px_14px_rgba(234,88,12,0.35)]'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[var(--color-orange-primary)] text-white shadow-[0_4px_14px_rgba(244,90,10,0.35)]'
+                  : 'text-[var(--color-text-muted)] hover:text-[var(--color-navy-primary)]'
               }`}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -455,10 +455,10 @@ export const ProfileAboutSection: React.FC = () => {
               type="button"
               onClick={() => setReadingMode('fullbio')}
               aria-pressed={isFullBio}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)] ${
                 isFullBio
-                  ? 'bg-[#EA580C] text-white shadow-[0_4px_14px_rgba(234,88,12,0.45)]'
-                  : 'text-slate-600 hover:text-[#0F172A]'
+                  ? 'bg-[var(--color-orange-primary)] text-white shadow-[0_4px_14px_rgba(244,90,10,0.45)]'
+                  : 'text-[var(--color-text-muted)] hover:text-[var(--color-navy-primary)]'
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -476,17 +476,17 @@ export const ProfileAboutSection: React.FC = () => {
           >
             <h2
               id="about-heading"
-              className={`profile-name-reveal font-display-wide text-[clamp(1.9rem,3vw,2.85rem)] leading-[1.06] font-bold uppercase text-white ${isVisible ? 'is-revealed' : ''}`}
+              className={`profile-name-reveal font-display-wide text-[clamp(1.9rem,3vw,2.85rem)] leading-[1.06] font-bold uppercase text-[var(--color-navy-primary)] ${isVisible ? 'is-revealed' : ''}`}
             >
               TUBAGUS FARRY NUR RAMADHANA
             </h2>
 
             {/* Safety-accent animated underline */}
             <div
-              className={`mt-4 h-[3px] w-full max-w-[200px] overflow-hidden rounded-full bg-white/12`}
+              className={`mt-4 h-[3px] w-full max-w-[200px] overflow-hidden rounded-full bg-[var(--color-border)]`}
             >
               <div
-                className={`profile-underline-reveal h-full w-full origin-left bg-gradient-to-r from-[#EA580C] via-[#F59E0B] to-amber-300 ${
+                className={`profile-underline-reveal h-full w-full origin-left bg-gradient-to-r from-[var(--color-orange-primary)] via-[var(--color-gold)] to-[var(--color-gold)] ${
                   isVisible ? 'is-revealed' : ''
                 }`}
               />
@@ -494,10 +494,10 @@ export const ProfileAboutSection: React.FC = () => {
 
             {/* Role Badge Summary */}
             <p
-              className={`profile-stagger-item mt-4 inline-flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-xl border px-3.5 py-2.5 text-xs font-medium leading-relaxed transition-colors duration-300 border-amber-500/30 bg-amber-500/12 text-amber-200 ${isVisible ? 'is-revealed' : ''}`}
+              className={`profile-stagger-item mt-4 inline-flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-xl border px-3.5 py-2.5 text-xs font-medium leading-relaxed transition-colors duration-300 border-[var(--color-gold)]/30 bg-[var(--color-gold)]/12 text-[var(--color-gold)] ${isVisible ? 'is-revealed' : ''}`}
               style={{ '--stagger-delay': '120ms' } as React.CSSProperties}
             >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[var(--color-orange-primary)]" aria-hidden="true" />
               <span>
                 Ilmu Komunikasi &bull; Operasional &amp; Logistik &bull; Ahli K3 Umum Kemnaker RI 2026
               </span>
@@ -509,14 +509,14 @@ export const ProfileAboutSection: React.FC = () => {
               style={{ '--stagger-delay': '210ms' } as React.CSSProperties}
             >
               <div className="mb-2.5 flex items-center justify-between gap-2">
-                <span className="font-mono-tech text-[10px] font-medium tracking-[0.18em] uppercase text-slate-300/80">
+                <span className="font-mono-tech text-[10px] font-medium tracking-[0.18em] uppercase text-[var(--color-text-muted)]">
                   Sorot Bidang &amp; Kompetensi
                 </span>
                 {selectedPillar && (
                   <button
                     type="button"
                     onClick={handleResetFocus}
-                    className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] border-white/15 bg-white/5 text-amber-300 hover:border-[#EA580C]/60 hover:bg-[#EA580C]/20 hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)] border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-gold)] hover:border-[var(--color-orange-primary)]/60 hover:bg-[var(--color-orange-primary)]/20 hover:text-[var(--color-navy-primary)]"
                   >
                     <RotateCcw className="h-3 w-3" aria-hidden="true" />
                     <span>Reset Focus</span>
