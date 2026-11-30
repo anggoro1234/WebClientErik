@@ -134,9 +134,9 @@ export const PortfolioSections: React.FC = () => {
   };
 
   return (
-    <div className="relative bg-white text-slate-900">
+    <div className="relative bg-[var(--color-bg-primary)] text-[var(--color-navy-primary)]">
       {/* ABOUT: judul muncul per kata, lalu profil langsung menyambung di bawahnya */}
-      <div id="about" className="bg-[#0F172A]">
+      <div id="about" className="bg-[var(--color-bg-primary)]">
         <AboutTitleStage />
         <ProfileAboutSection />
       </div>
@@ -151,13 +151,13 @@ export const PortfolioSections: React.FC = () => {
         className="mx-auto max-w-6xl px-6 pt-8 pb-20 sm:px-10 sm:pt-12 sm:pb-24"
       >
         <div className="max-w-xl">
-          <Eyebrow className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
+          <Eyebrow className="text-xs font-medium tracking-[0.22em] text-[var(--color-gold)] uppercase">
             Core Competencies
           </Eyebrow>
           <WordHeading
             id="experience-heading"
             text="Professional Skills & Expertise"
-            className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
+            className="mt-3 text-3xl font-semibold tracking-tight text-[var(--color-navy-primary)] sm:text-4xl"
             style={{ textWrap: 'balance' }}
           />
         </div>
@@ -174,9 +174,9 @@ export const PortfolioSections: React.FC = () => {
               className="group relative space-y-3 pt-6"
             >
               {/* garis amber yang "digambar" saat kartu muncul & memanjang saat hover */}
-              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-slate-200">
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[var(--color-border)]">
                 <motion.div
-                  className="h-full origin-left bg-gradient-to-r from-[#EA580C] to-amber-400"
+                  className="h-full origin-left bg-gradient-to-r from-[var(--color-orange-primary)] to-[var(--color-gold)]"
                   variants={{
                     hidden: { scaleX: 0 },
                     show: { scaleX: 0.3, transition: { duration: 1.1, ease: EASE, delay: 0.3 } },
@@ -184,14 +184,14 @@ export const PortfolioSections: React.FC = () => {
                   }}
                 />
               </div>
-              <p className="font-mono-tech text-sm font-medium text-amber-300 transition-transform duration-500 group-hover:translate-x-1">
+              <p className="font-mono-tech text-sm font-medium text-[var(--color-gold)] transition-transform duration-500 group-hover:translate-x-1">
                 {item.index}
               </p>
-              <h3 className="text-lg font-semibold text-slate-900">{item.title}</h3>
-              <p className="text-sm leading-relaxed text-slate-700">
+              <h3 className="text-lg font-semibold text-[var(--color-navy-primary)]">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-[var(--color-text-primary)]">
                 {item.description}
               </p>
-              <p className="pt-2 text-xs text-slate-500">{item.focus}</p>
+              <p className="pt-2 text-xs text-[var(--color-text-muted)]">{item.focus}</p>
             </motion.div>
           ))}
         </Stagger>
@@ -209,13 +209,13 @@ export const PortfolioSections: React.FC = () => {
         className="mx-auto max-w-6xl px-6 pt-12 pb-24 sm:px-10 sm:pt-16 sm:pb-28"
       >
         <div className="max-w-xl">
-          <Eyebrow className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
+          <Eyebrow className="text-xs font-medium tracking-[0.22em] text-[var(--color-gold)] uppercase">
             Professional Certifications
           </Eyebrow>
           <WordHeading
             id="certificates-heading"
             text="My Certificates"
-            className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
+            className="mt-3 text-3xl font-semibold tracking-tight text-[var(--color-navy-primary)] sm:text-4xl"
             style={{ textWrap: 'balance' }}
           />
         </div>
@@ -245,7 +245,7 @@ export const PortfolioSections: React.FC = () => {
               onClick={() => setSelectedCategory('All')}
               whileHover={{ x: -4 }}
               whileTap={{ scale: 0.96 }}
-              className="mt-8 inline-flex items-center gap-2 text-sm text-slate-600 hover:text-amber-600 transition-colors"
+              className="mt-8 inline-flex items-center gap-2 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-orange-primary)] transition-colors"
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -274,7 +274,7 @@ export const PortfolioSections: React.FC = () => {
                 },
               }}
               whileHover="hover"
-              className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-300 hover:border-amber-500/60"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] transition-colors duration-300 hover:border-[var(--color-orange-primary)]/60"
             >
               {/* Certificate Image, PDF, or Placeholder */}
               {project.image ? (
@@ -329,7 +329,7 @@ export const PortfolioSections: React.FC = () => {
                   }}
                 />
 
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)]">
                   <span>{project.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>{project.client}</span>
@@ -337,22 +337,22 @@ export const PortfolioSections: React.FC = () => {
                   <span className="font-mono-tech">{project.year}</span>
                 </div>
 
-                <h3 className="mt-3 text-xl font-semibold tracking-tight text-slate-900">
+                <h3 className="mt-3 text-xl font-semibold tracking-tight text-[var(--color-navy-primary)]">
                   {project.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-primary)]">
                   {project.summary}
                 </p>
               </div>
 
-              <div className="mt-auto px-7 pb-7 sm:px-8 sm:pb-8 flex items-center justify-between gap-4 border-t border-slate-200 pt-5">
-                <p className="text-xs text-slate-500">{project.outcome}</p>
+              <div className="mt-auto px-7 pb-7 sm:px-8 sm:pb-8 flex items-center justify-between gap-4 border-t border-[var(--color-border)] pt-5">
+                <p className="text-xs text-[var(--color-text-muted)]">{project.outcome}</p>
                 <button
                   type="button"
                   onClick={() => setActiveProject(project)}
                   aria-label={`View details for ${project.title}`}
-                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-amber-600 transition-colors hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-[var(--color-orange-primary)] transition-colors hover:text-[var(--color-navy-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)]"
                 >
                   <span>View Details</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -395,17 +395,17 @@ export const PortfolioSections: React.FC = () => {
           {/* Left Column - Contact Info Card */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <Eyebrow className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
+              <Eyebrow className="text-xs font-medium tracking-[0.22em] text-[var(--color-gold)] uppercase">
                 Get In Touch
               </Eyebrow>
               <WordHeading
                 id="contact-heading"
                 text="Let's Connect"
-                className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
+                className="mt-3 text-3xl font-semibold tracking-tight text-[var(--color-navy-primary)] sm:text-4xl"
                 style={{ textWrap: 'balance' }}
               />
               <Reveal delay={0.2} distance={22}>
-                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                <p className="mt-4 text-base leading-relaxed text-[var(--color-text-primary)]">
                   Interested in collaboration or have questions about my services? 
                   Reach out and I'll get back to you as soon as possible.
                 </p>
