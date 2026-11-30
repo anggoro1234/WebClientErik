@@ -42,13 +42,27 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
   const springBadgeX = useSpring(badgeX, springConfig);
   const springBadgeY = useSpring(badgeY, springConfig);
 
-  // Calculate lanyard length (distance from anchor to badge)
-  const lanyardLength = useTransform(
+  // Calculate lanyard path - curved like real ID card lanyard
+  const lanyardPath = useTransform(
     [springBadgeX, springBadgeY],
     ([x, y]) => {
-      const dx = x - anchorX;
-      const dy = y - anchorY;
-      return Math.sqrt(dx * dx + dy * dy);
+      // Start from anchor clip
+      const startX = anchorX;
+      const startY = anchorY;
+      
+      // Badge hole position (top center of badge)
+      const endX = x;
+      const endY = y;
+      
+      // Create natural hanging curve using quadratic bezier
+      // Control point creates the "U" shape sag in the middle
+      const midX = (startX + endX) / 2;
+      const distance = Math.sqrt((endX - startX) ** 2 + (endY - startY) ** 2);
+      const sag = Math.min(distance * 0.15, 30); // Rope sags naturally
+      const midY = (startY + endY) / 2 + sag;
+      
+      // SVG path: M (move to start), Q (quadratic curve to end)
+      return `M ${startX} ${startY} Q ${midX} ${midY}, ${endX} ${endY}`;
     }
   );
 
@@ -108,7 +122,7 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
         </div>
       </motion.div>
 
-      {/* Elastic Lanyard/Rope - Realistic solid rope style */}
+      {/* Elastic Lanyard/Rope - Realistic curved rope like ID card lanyard */}
       <motion.svg
         className="absolute inset-0 w-full h-full pointer-events-none z-25"
         style={{ overflow: 'visible' }}
@@ -123,10 +137,10 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
           
           {/* Shadow filter for depth */}
           <filter id="ropeShadow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" />
-            <feOffset dx="1" dy="1" result="offsetblur" />
+            <feGaussianBlur in="SourceAlpha" stdDeviation="2" />
+            <feOffset dx="1.5" dy="2" result="offsetblur" />
             <feComponentTransfer>
-              <feFuncA type="linear" slope="0.3" />
+              <feFuncA type="linear" slope="0.35" />
             </feComponentTransfer>
             <feMerge>
               <feMergeNode />
@@ -135,35 +149,45 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
           </filter>
         </defs>
 
-        {/* Main rope line - thick and solid */}
-        <motion.line
-          x1={anchorX}
-          y1={anchorY}
-          x2={springBadgeX}
-          y2={springBadgeY}
+        {/* Main rope - curved path with natural sag */}
+        <motion.path
+          d={lanyardPath}
           stroke="url(#ropeGradient)"
-          strokeWidth="4"
+          strokeWidth="5"
           strokeLinecap="round"
+          fill="none"
           filter="url(#ropeShadow)"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
-          transition={{ duration: 0.5, delay: 1.2 }}
+          transition={{ duration: 0.6, delay: 1.2 }}
         />
         
-        {/* Highlight line for 3D effect */}
-        <motion.line
-          x1={anchorX}
-          y1={anchorY}
-          x2={springBadgeX}
-          y2={springBadgeY}
+        {/* Highlight line for 3D cylindrical effect */}
+        <motion.path
+          d={lanyardPath}
           stroke="#8B95A5"
-          strokeWidth="1.5"
+          strokeWidth="2"
           strokeLinecap="round"
-          opacity="0.6"
+          fill="none"
+          opacity="0.5"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
-          transition={{ duration: 0.5, delay: 1.25 }}
-          style={{ transform: 'translateX(-0.5px)' }}
+          transition={{ duration: 0.6, delay: 1.25 }}
+          style={{ transform: 'translateX(-1px)' }}
+        />
+        
+        {/* Inner shadow line for depth */}
+        <motion.path
+          d={lanyardPath}
+          stroke="#4A5260"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.4"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.6, delay: 1.3 }}
+          style={{ transform: 'translateX(1px)' }}
         />
       </motion.svg>
 
