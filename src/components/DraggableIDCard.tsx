@@ -108,38 +108,62 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
         </div>
       </motion.div>
 
-      {/* Elastic Lanyard/Chain - Stretches between anchor and badge */}
+      {/* Elastic Lanyard/Rope - Realistic solid rope style */}
       <motion.svg
         className="absolute inset-0 w-full h-full pointer-events-none z-25"
         style={{ overflow: 'visible' }}
       >
-        {/* Chain/Rope Line */}
+        <defs>
+          {/* Gradient for 3D rope effect */}
+          <linearGradient id="ropeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#5A6472" stopOpacity="1" />
+            <stop offset="50%" stopColor="#737B88" stopOpacity="1" />
+            <stop offset="100%" stopColor="#5A6472" stopOpacity="1" />
+          </linearGradient>
+          
+          {/* Shadow filter for depth */}
+          <filter id="ropeShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" />
+            <feOffset dx="1" dy="1" result="offsetblur" />
+            <feComponentTransfer>
+              <feFuncA type="linear" slope="0.3" />
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* Main rope line - thick and solid */}
         <motion.line
           x1={anchorX}
           y1={anchorY}
           x2={springBadgeX}
           y2={springBadgeY}
-          stroke="#737B88"
-          strokeWidth="2.5"
+          stroke="url(#ropeGradient)"
+          strokeWidth="4"
           strokeLinecap="round"
+          filter="url(#ropeShadow)"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: 0.5, delay: 1.2 }}
         />
         
-        {/* Chain links decoration */}
+        {/* Highlight line for 3D effect */}
         <motion.line
           x1={anchorX}
           y1={anchorY}
           x2={springBadgeX}
           y2={springBadgeY}
-          stroke="#94A3B8"
+          stroke="#8B95A5"
           strokeWidth="1.5"
-          strokeDasharray="6 8"
           strokeLinecap="round"
+          opacity="0.6"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
-          transition={{ duration: 0.5, delay: 1.3 }}
+          transition={{ duration: 0.5, delay: 1.25 }}
+          style={{ transform: 'translateX(-0.5px)' }}
         />
       </motion.svg>
 
