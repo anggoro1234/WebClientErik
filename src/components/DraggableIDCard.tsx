@@ -1,22 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'motion/react';
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import profilePortrait from '../assets/profile-portrait.webp';
 
 interface DraggableIDCardProps {
   name: string;
   role: string;
-  university: string;
+  skills: string[];
 }
 
 /**
- * Draggable ID Card Component for Hero Section
- * Professional ID badge with photo that can be dragged
- * Inspired by modern portfolio interactions
+ * Draggable ID Badge Component for Hero Section
+ * Vertical employee badge/press pass style with lanyard/chain
+ * Inspired by professional ID cards with hanging mechanism
  */
 export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
   name,
   role,
-  university,
+  skills,
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -26,19 +26,23 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  // Spring physics for natural movement
-  const springConfig = { damping: 25, stiffness: 200 };
+  // Spring physics for natural swinging movement
+  const springConfig = { damping: 15, stiffness: 100, mass: 1.2 };
   const springX = useSpring(x, springConfig);
   const springY = useSpring(y, springConfig);
 
-  // Initial position
+  // Rotation based on horizontal movement (swinging effect like hanging badge)
+  const rotation = useTransform(springX, (latest) => {
+    return Math.max(-12, Math.min(12, (latest - 60) * 0.08));
+  });
+
+  // Initial position (top-left area, hanging down)
   useEffect(() => {
     setMounted(true);
-    // Position ID card at left side initially
     if (typeof window !== 'undefined') {
       const isMobile = window.innerWidth < 768;
       x.set(isMobile ? 20 : 40);
-      y.set(isMobile ? 60 : 100);
+      y.set(isMobile ? 60 : 80);
     }
   }, [x, y]);
 
@@ -53,7 +57,7 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
       <motion.div
         drag
         dragMomentum={false}
-        dragElastic={0.1}
+        dragElastic={0.15}
         dragConstraints={constraintsRef}
         onDragStart={() => setIsDragging(true)}
         onDragEnd={() => setIsDragging(false)}
@@ -63,148 +67,187 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
           touchAction: 'none',
         }}
         className="absolute pointer-events-auto cursor-grab active:cursor-grabbing"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
       >
-        {/* ID Card */}
-        <motion.div
-          initial={{ opacity: 0, y: -20, rotate: -3 }}
-          animate={{ 
-            opacity: 1, 
-            y: 0, 
-            rotate: isDragging ? -1 : 2,
-          }}
-          transition={{ 
-            duration: 0.8, 
-            delay: 1.2,
-            type: 'spring',
-            stiffness: 180,
-            damping: 18,
-          }}
-          className={`relative w-[280px] select-none transition-shadow duration-200 ${
-            isDragging 
-              ? 'shadow-[0_24px_48px_-12px_rgba(16,24,43,0.5)]' 
-              : 'shadow-[0_12px_32px_-8px_rgba(16,24,43,0.3)]'
-          }`}
-        >
-          {/* Corner Accent - Top Left */}
-          <span
-            aria-hidden="true"
-            className="absolute -top-1.5 -left-1.5 h-4 w-4 border-t-[3px] border-l-[3px] border-[var(--color-orange-primary)] z-10 rounded-tl-sm"
-          />
-          
-          {/* Main Card */}
-          <div className="relative bg-[var(--color-bg-card)] border-2 border-[var(--color-orange-primary)] rounded-xl overflow-hidden backdrop-blur-md">
-            {/* Header Bar */}
-            <div className="bg-gradient-to-r from-[var(--color-orange-primary)] to-[var(--color-gold)] px-4 py-2 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-white animate-pulse" />
-                <span className="font-mono-tech text-[9px] text-white font-bold tracking-widest uppercase">
-                  Professional ID
-                </span>
-              </div>
-              {/* Drag Indicators */}
-              <div className="flex gap-0.5">
-                <span className="w-0.5 h-3 rounded-full bg-white/60" />
-                <span className="w-0.5 h-3 rounded-full bg-white/60" />
-                <span className="w-0.5 h-3 rounded-full bg-white/60" />
+        {/* Lanyard/Chain Container */}
+        <div className="relative flex flex-col items-center">
+          {/* Chain Attachment Point - Metal Clip */}
+          <motion.div
+            initial={{ scale: 0, rotate: -90 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ duration: 0.6, delay: 1.0, type: 'spring', stiffness: 200 }}
+            className="relative z-30 mb-1"
+          >
+            <div className="relative w-6 h-7 flex items-center justify-center">
+              {/* Metal Clip */}
+              <div className="w-5 h-6 rounded-t-lg border-2 border-[var(--color-text-muted)] bg-gradient-to-b from-gray-300 to-gray-400 shadow-sm relative">
+                <div className="absolute inset-x-0 top-1 h-[2px] bg-gray-500/40" />
+                <div className="absolute inset-x-0 bottom-1 h-[2px] bg-white/60" />
+                {/* Clip hole */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full border-2 border-gray-500 bg-gray-200" />
               </div>
             </div>
+          </motion.div>
 
-            {/* Card Content */}
-            <div className="p-4 flex gap-3">
-              {/* Photo */}
-              <div className="relative shrink-0">
-                <div className="w-20 h-24 rounded-lg overflow-hidden border-2 border-[var(--color-orange-primary)]/30 bg-gradient-to-br from-[var(--color-bg-primary)] to-[var(--color-bg-secondary)]">
-                  <img
-                    src={profilePortrait}
-                    alt={name}
-                    className="w-full h-full object-cover object-[50%_20%]"
-                    draggable={false}
-                  />
-                </div>
-                {/* Photo corner accent */}
-                <span className="absolute -bottom-1 -right-1 h-2 w-2 border-b-2 border-r-2 border-[var(--color-gold)]" />
+          {/* Lanyard Chain/Rope */}
+          <motion.div
+            initial={{ scaleY: 0, originY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ duration: 0.5, delay: 1.2 }}
+            className="relative w-[3px] h-12 flex flex-col items-center justify-between py-0.5"
+            style={{
+              background: 'repeating-linear-gradient(0deg, #737B88 0px, #737B88 2px, transparent 2px, transparent 4px)',
+            }}
+          >
+            {/* Chain links effect */}
+            {[...Array(6)].map((_, i) => (
+              <div
+                key={i}
+                className="w-1 h-1 rounded-full bg-[var(--color-text-muted)]"
+                style={{ opacity: 0.6 }}
+              />
+            ))}
+          </motion.div>
+
+          {/* ID Badge Card - VERTICAL FORMAT */}
+          <motion.div
+            initial={{ opacity: 0, y: -30, rotate: -8 }}
+            animate={{ 
+              opacity: 1, 
+              y: 0,
+            }}
+            transition={{ 
+              duration: 0.8, 
+              delay: 1.4,
+              type: 'spring',
+              stiffness: 120,
+              damping: 15,
+            }}
+            style={{
+              rotate: rotation,
+              transformOrigin: 'top center',
+            }}
+            whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}
+            className={`relative w-[180px] select-none transition-shadow duration-300 ${
+              isDragging 
+                ? 'shadow-[0_28px_56px_-12px_rgba(16,24,43,0.6)]' 
+                : 'shadow-[0_16px_40px_-8px_rgba(16,24,43,0.35)]'
+            }`}
+          >
+            {/* Corner Accent - Top Left */}
+            <span
+              aria-hidden="true"
+              className="absolute -top-1.5 -left-1.5 h-5 w-5 border-t-[3px] border-l-[3px] border-[var(--color-orange-primary)] z-10 rounded-tl-md"
+            />
+            
+            {/* Main Badge Card */}
+            <div className="relative bg-[var(--color-bg-card)] border-[3px] border-[var(--color-orange-primary)] rounded-2xl overflow-hidden backdrop-blur-md">
+              {/* Header Bar with Hole */}
+              <div className="relative bg-gradient-to-r from-[var(--color-orange-primary)] to-[var(--color-gold)] px-3 py-2.5 flex items-center justify-center">
+                {/* Badge Hole */}
+                <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-[3px] border-[var(--color-bg-card)] bg-[var(--color-navy-primary)]/20 shadow-inner" />
+                
+                <span className="font-mono-tech text-[10px] text-white font-bold tracking-widest uppercase">
+                  Employee ID
+                </span>
               </div>
 
-              {/* Info */}
-              <div className="flex-1 flex flex-col justify-between py-1">
+              {/* Photo Section - Large */}
+              <div className="relative px-5 pt-6 pb-3 flex justify-center">
+                <div className="relative">
+                  <div className="w-28 h-36 rounded-xl overflow-hidden border-[3px] border-[var(--color-orange-primary)]/40 bg-gradient-to-br from-[var(--color-bg-primary)] to-[var(--color-bg-secondary)] shadow-lg">
+                    <img
+                      src={profilePortrait}
+                      alt={name}
+                      className="w-full h-full object-cover object-[50%_20%]"
+                      draggable={false}
+                    />
+                  </div>
+                  {/* Photo corner accents */}
+                  <span className="absolute -top-1 -left-1 h-3 w-3 border-t-2 border-l-2 border-[var(--color-gold)] rounded-tl" />
+                  <span className="absolute -bottom-1 -right-1 h-3 w-3 border-b-2 border-r-2 border-[var(--color-gold)] rounded-br" />
+                </div>
+              </div>
+
+              {/* Info Section - Below Photo */}
+              <div className="px-4 pb-4 space-y-3">
                 {/* Name */}
-                <div>
-                  <h3 className="font-display-wide text-sm font-bold text-[var(--color-navy-primary)] uppercase leading-tight tracking-wide">
+                <div className="text-center">
+                  <h3 className="font-display-wide text-base font-bold text-[var(--color-navy-primary)] uppercase leading-tight tracking-wide">
                     {name}
                   </h3>
-                  <div className="mt-1 h-[1px] w-12 bg-gradient-to-r from-[var(--color-orange-primary)] to-transparent" />
+                  <div className="mt-1.5 mx-auto h-[2px] w-16 bg-gradient-to-r from-transparent via-[var(--color-orange-primary)] to-transparent" />
                 </div>
 
                 {/* Role */}
-                <div className="space-y-1">
+                <div className="text-center space-y-0.5">
                   <p className="font-mono-tech text-[9px] text-[var(--color-text-muted)] uppercase tracking-wider">
-                    Role
+                    Position
                   </p>
-                  <p className="text-[10px] font-semibold text-[var(--color-navy-primary)] leading-tight">
+                  <p className="text-xs font-semibold text-[var(--color-navy-primary)] leading-tight px-2">
                     {role}
                   </p>
                 </div>
 
-                {/* University */}
-                <div className="space-y-0.5">
-                  <p className="font-mono-tech text-[9px] text-[var(--color-text-muted)] uppercase tracking-wider">
-                    Education
-                  </p>
-                  <p className="text-[9px] text-[var(--color-text-primary)] leading-tight">
-                    {university}
-                  </p>
+                {/* Skills Tags */}
+                <div className="flex flex-wrap gap-1 justify-center">
+                  {skills.slice(0, 3).map((skill, i) => (
+                    <span
+                      key={i}
+                      className="px-2 py-0.5 bg-[var(--color-bg-secondary)] border border-[var(--color-orange-primary)]/30 rounded-full text-[8px] font-mono-tech text-[var(--color-navy-primary)] uppercase tracking-wide"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Footer Bar */}
+              <div className="bg-[var(--color-navy-primary)] px-4 py-2 flex flex-col items-center gap-1">
+                <span className="font-mono-tech text-[9px] text-white/80 uppercase tracking-widest">
+                  ID: TFN-2026
+                </span>
+                <div className="h-2 w-24 bg-white/10 rounded-full overflow-hidden">
+                  <motion.div 
+                    className="h-full bg-gradient-to-r from-[var(--color-orange-primary)] to-[var(--color-gold)]"
+                    initial={{ width: '0%' }}
+                    animate={{ width: '100%' }}
+                    transition={{ duration: 1.8, delay: 2.2 }}
+                  />
                 </div>
               </div>
             </div>
 
-            {/* Footer Bar */}
-            <div className="bg-[var(--color-navy-primary)] px-4 py-1.5 flex items-center justify-between">
-              <span className="font-mono-tech text-[8px] text-white/70 uppercase tracking-widest">
-                ID: TFN-2026
-              </span>
-              <div className="h-3 w-16 bg-white/10 rounded-full overflow-hidden">
-                <motion.div 
-                  className="h-full bg-gradient-to-r from-[var(--color-orange-primary)] to-[var(--color-gold)]"
-                  initial={{ width: '0%' }}
-                  animate={{ width: '100%' }}
-                  transition={{ duration: 1.5, delay: 1.8 }}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Corner Accent - Bottom Right */}
-          <span
-            aria-hidden="true"
-            className="absolute -bottom-1.5 -right-1.5 h-4 w-4 border-b-[3px] border-r-[3px] border-[var(--color-gold)] z-10 rounded-br-sm"
-          />
-
-          {/* Glow Effect when dragging */}
-          {isDragging && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 rounded-xl bg-[var(--color-orange-primary)]/15 blur-2xl -z-10"
+            {/* Corner Accent - Bottom Right */}
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-1.5 -right-1.5 h-5 w-5 border-b-[3px] border-r-[3px] border-[var(--color-gold)] z-10 rounded-br-md"
             />
-          )}
-        </motion.div>
+
+            {/* Glow Effect when dragging */}
+            {isDragging && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 rounded-2xl bg-[var(--color-orange-primary)]/20 blur-3xl -z-10 scale-110"
+              />
+            )}
+          </motion.div>
+        </div>
 
         {/* Instruction Hint */}
         <motion.div
-          initial={{ opacity: 1, x: -10 }}
+          initial={{ opacity: 1, x: -15 }}
           animate={{ opacity: 0, x: 0 }}
-          transition={{ delay: 4, duration: 1 }}
-          className="absolute -right-20 top-1/2 -translate-y-1/2 pointer-events-none hidden sm:block"
+          transition={{ delay: 4.5, duration: 1.2 }}
+          className="absolute left-full top-1/2 ml-4 pointer-events-none hidden sm:block"
         >
-          <div className="relative">
-            <span className="text-[10px] font-mono-tech text-[var(--color-text-muted)] bg-[var(--color-bg-card)]/95 px-3 py-1.5 rounded-lg border border-[var(--color-border)] whitespace-nowrap shadow-sm">
-              Drag ID 🎯
+          <div className="relative flex items-center gap-2">
+            <span className="text-[var(--color-text-muted)] text-sm">
+              →
             </span>
-            <span className="absolute right-full top-1/2 -translate-y-1/2 mr-2 text-[var(--color-text-muted)]">
-              ←
+            <span className="text-[10px] font-mono-tech text-[var(--color-text-muted)] bg-[var(--color-bg-card)]/95 px-3 py-1.5 rounded-lg border border-[var(--color-border)] whitespace-nowrap shadow-sm">
+              Drag Badge 🎯
             </span>
           </div>
         </motion.div>
