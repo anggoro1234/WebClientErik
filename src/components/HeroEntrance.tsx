@@ -6,7 +6,7 @@ import React, {
   useRef,
 } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { DraggableIDCard } from './DraggableIDCard';
+import { Lanyard3D } from './Lanyard3D';
 
 interface HeroEntranceProps {
   onEnterPortfolio: () => void;
@@ -1774,12 +1774,11 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
 
   return (
     <div id="home">
-      {/* Draggable ID Card - Floats above hero */}
-      <DraggableIDCard
+      {/* 3D Lanyard - Floats above hero */}
+      <Lanyard3D
         name="Tubagus Farry Nur Ramadhana"
         role="K3 • Media Production • Operations"
         skills={['K3', 'Media', 'Ops']}
-        university="Universitas Pasundan"
       />
       
       <section
