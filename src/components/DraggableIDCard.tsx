@@ -29,9 +29,13 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
   const anchorX = 60;
   const anchorY = 40;
 
+  // Rest position (where badge hangs naturally)
+  const restX = anchorX;
+  const restY = anchorY + 100;
+
   // Badge drag position (relative to viewport)
-  const badgeX = useMotionValue(anchorX);
-  const badgeY = useMotionValue(anchorY + 100); // Initial hang position
+  const badgeX = useMotionValue(restX);
+  const badgeY = useMotionValue(restY);
 
   // Spring physics for elastic rope effect
   const springConfig = { damping: 20, stiffness: 150, mass: 0.8 };
@@ -62,6 +66,15 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
   const badgeRotation = useTransform(lanyardAngle, (angle) => {
     return Math.max(-15, Math.min(15, angle * 0.5));
   });
+
+  // Handle drag end - snap back to rest position
+  const handleDragEnd = () => {
+    setIsDragging(false);
+    
+    // Animate back to rest position with spring
+    badgeX.set(restX);
+    badgeY.set(restY);
+  };
 
   // Initial position
   useEffect(() => {
@@ -133,7 +146,7 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
       {/* Draggable Badge - Only the badge moves */}
       <motion.div
         drag
-        dragMomentum={true}
+        dragMomentum={false}
         dragElastic={0.2}
         dragConstraints={{
           left: 0,
@@ -142,7 +155,7 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
           bottom: typeof window !== 'undefined' ? window.innerHeight - 100 : 800,
         }}
         onDragStart={() => setIsDragging(true)}
-        onDragEnd={() => setIsDragging(false)}
+        onDragEnd={handleDragEnd}
         style={{
           x: badgeX,
           y: badgeY,
@@ -153,7 +166,8 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
         initial={{ opacity: 0, y: anchorY }}
         animate={{ 
           opacity: 1,
-          y: anchorY + 100,
+          x: restX,
+          y: restY,
         }}
         transition={{ 
           duration: 1.2, 
