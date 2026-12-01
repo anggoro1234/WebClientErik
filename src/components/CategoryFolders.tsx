@@ -85,7 +85,7 @@ const PIN_ROT = [-4, -1.5, 1.2, 3.5];
 const FOLDER_CERT: Variants = {
   rest: ({ idx, total }: CertCustom) => ({
     x: `${CARD_X[idx] * 0.4}%`,
-    y: `${idx * 2.5}%`,
+    y: `${idx * 1.8}%`,
     rotate: CARD_ROT[idx] * 0.4,
     scale: 1,
     boxShadow: '0 4px 10px -4px rgba(0, 0, 0, 0.30)',
@@ -93,7 +93,7 @@ const FOLDER_CERT: Variants = {
   }),
   open: ({ idx }: CertCustom) => ({
     x: `${CARD_X[idx]}%`,
-    y: `${-25 + idx * 4}%`,
+    y: `${-22 + idx * 3.5}%`,
     rotate: CARD_ROT[idx],
     scale: 1,
     boxShadow: '0 12px 26px -10px rgba(0, 0, 0, 0.5)',
@@ -271,7 +271,7 @@ const FolderCard: React.FC<FolderCardProps> = ({ id, name, front, count, preview
               <div
                 key={`${preview.id}-${idx}`}
                 className="absolute"
-                style={{ width: '80%', left: '10%', top: '38%', zIndex: 2 + idx }}
+                style={{ width: '75%', left: '12.5%', top: '42%', zIndex: 2 + idx }}
               >
                 <motion.div
                   className="overflow-hidden bg-white will-change-transform"
