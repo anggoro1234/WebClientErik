@@ -23,7 +23,6 @@ import { CategoryFolders } from './CategoryFolders';
 import { ExperienceSection } from './ExperienceSection';
 import profilePortrait from '../assets/profile-portrait.webp';
 import {
-  CAPABILITIES,
   PORTFOLIO_PROJECTS,
   PortfolioProject,
   ProjectCategory,
@@ -146,59 +145,7 @@ export const PortfolioSections: React.FC = () => {
       <div id="experience">
       <ExperienceZoomStage />
 
-      {/* Experience Section - Professional Skills & Expertise */}
-      <section
-        aria-labelledby="experience-heading"
-        className="mx-auto max-w-6xl px-6 pt-8 pb-20 sm:px-10 sm:pt-12 sm:pb-24"
-      >
-        <div className="max-w-xl">
-          <Eyebrow className="text-xs font-medium tracking-[0.22em] text-[var(--color-gold)] uppercase">
-            Core Competencies
-          </Eyebrow>
-          <WordHeading
-            id="experience-heading"
-            text="Professional Skills & Expertise"
-            className="mt-3 text-3xl font-semibold tracking-tight text-[var(--color-navy-primary)] sm:text-4xl"
-            style={{ textWrap: 'balance' }}
-          />
-        </div>
-
-        <Stagger className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3" stagger={0.16} delayChildren={0.15}>
-          {CAPABILITIES.map((item) => (
-            <motion.div
-              key={item.index}
-              variants={{
-                ...staggerItem,
-                hover: { y: -6, transition: { type: 'spring', stiffness: 300, damping: 22 } },
-              }}
-              whileHover="hover"
-              className="group relative space-y-3 pt-6"
-            >
-              {/* garis amber yang "digambar" saat kartu muncul & memanjang saat hover */}
-              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[var(--color-border)]">
-                <motion.div
-                  className="h-full origin-left bg-gradient-to-r from-[var(--color-orange-primary)] to-[var(--color-gold)]"
-                  variants={{
-                    hidden: { scaleX: 0 },
-                    show: { scaleX: 0.3, transition: { duration: 1.1, ease: EASE, delay: 0.3 } },
-                    hover: { scaleX: 1, transition: { duration: 0.6, ease: EASE } },
-                  }}
-                />
-              </div>
-              <p className="font-mono-tech text-sm font-medium text-[var(--color-gold)] transition-transform duration-500 group-hover:translate-x-1">
-                {item.index}
-              </p>
-              <h3 className="text-lg font-semibold text-[var(--color-navy-primary)]">{item.title}</h3>
-              <p className="text-sm leading-relaxed text-[var(--color-text-primary)]">
-                {item.description}
-              </p>
-              <p className="pt-2 text-xs text-[var(--color-text-muted)]">{item.focus}</p>
-            </motion.div>
-          ))}
-        </Stagger>
-      </section>
-
-      {/* Work History - Client Experience Gallery */}
+      {/* Professional Journey - Work History */}
       <ExperienceSection />
 
       </div>
