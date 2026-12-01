@@ -20,6 +20,7 @@ import {
 } from './motion/PageStages';
 import { PDFViewer } from './PDFViewer';
 import { CategoryFolders } from './CategoryFolders';
+import { ExperienceSection } from './ExperienceSection';
 import profilePortrait from '../assets/profile-portrait.webp';
 import {
   CAPABILITIES,
@@ -145,7 +146,7 @@ export const PortfolioSections: React.FC = () => {
       <div id="experience">
       <ExperienceZoomStage />
 
-      {/* Experience Section - Professional Skills & Expertise (akan diisi dengan Work History) */}
+      {/* Experience Section - Professional Skills & Expertise */}
       <section
         aria-labelledby="experience-heading"
         className="mx-auto max-w-6xl px-6 pt-8 pb-20 sm:px-10 sm:pt-12 sm:pb-24"
@@ -196,6 +197,9 @@ export const PortfolioSections: React.FC = () => {
           ))}
         </Stagger>
       </section>
+
+      {/* Work History - Client Experience Gallery */}
+      <ExperienceSection />
 
       </div>
 
