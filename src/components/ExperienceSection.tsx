@@ -20,7 +20,7 @@ export const ExperienceSection: React.FC = () => {
     : experiencesData.filter(exp => exp.category === selectedCategory);
 
   return (
-    <section id="experience" className="min-h-screen py-20 px-6 bg-gradient-to-b from-gray-50 to-white">
+    <section id="experience" className="min-h-screen py-20 px-6 bg-[var(--color-bg-primary)]">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
@@ -29,13 +29,13 @@ export const ExperienceSection: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="text-orange-500 font-semibold text-sm uppercase tracking-wider">
+          <span className="text-xs font-medium tracking-[0.22em] text-[var(--color-gold)] uppercase">
             Professional Journey
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 text-[var(--color-navy-primary)]">
             Pengalaman Profesional
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-[var(--color-text-primary)] max-w-2xl mx-auto">
             Perjalanan karir yang beragam di berbagai industri, dari transportasi hingga media production, 
             dengan fokus pada K3, operasional, dan pengembangan bisnis.
           </p>
@@ -55,8 +55,8 @@ export const ExperienceSection: React.FC = () => {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-6 py-2 rounded-full font-medium transition-all ${
                 selectedCategory === cat.id
-                  ? 'bg-orange-500 text-white shadow-lg'
-                  : 'bg-white text-gray-700 hover:bg-gray-100 shadow'
+                  ? 'bg-[var(--color-orange-primary)] text-white shadow-lg'
+                  : 'bg-[var(--color-bg-card)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)] shadow border border-[var(--color-border)]'
               }`}
             >
               {cat.label}
@@ -78,7 +78,7 @@ export const ExperienceSection: React.FC = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ delay: index * 0.1 }}
-                className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer"
+                className="group bg-[var(--color-bg-card)] rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer border border-[var(--color-border)]"
                 onClick={() => setSelectedExp(exp)}
               >
                 {/* Image */}
@@ -90,7 +90,7 @@ export const ExperienceSection: React.FC = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
-                    <span className="text-orange-400 text-sm font-semibold">
+                    <span className="text-[var(--color-gold)] text-sm font-semibold">
                       {exp.period}
                     </span>
                     <h3 className="text-white font-bold text-xl mt-1">
@@ -101,11 +101,11 @@ export const ExperienceSection: React.FC = () => {
 
                 {/* Content */}
                 <div className="p-6">
-                  <p className="text-gray-600 font-medium mb-3">{exp.role}</p>
-                  <p className="text-gray-700 text-sm line-clamp-3 mb-4">
+                  <p className="text-[var(--color-text-primary)] font-medium mb-3">{exp.role}</p>
+                  <p className="text-[var(--color-text-primary)] text-sm line-clamp-3 mb-4">
                     {exp.description}
                   </p>
-                  <button className="text-orange-500 font-semibold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                  <button className="text-[var(--color-orange-primary)] font-semibold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
                     Lihat Detail
                     <span>→</span>
                   </button>
@@ -129,7 +129,7 @@ export const ExperienceSection: React.FC = () => {
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
-                className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+                className="bg-[var(--color-bg-card)] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[var(--color-border)]"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Header Image Gallery */}
@@ -155,30 +155,30 @@ export const ExperienceSection: React.FC = () => {
 
                 {/* Content */}
                 <div className="p-8">
-                  <span className="text-orange-500 font-semibold text-sm">
+                  <span className="text-[var(--color-orange-primary)] font-semibold text-sm">
                     {selectedExp.period}
                   </span>
-                  <h2 className="text-3xl font-bold mt-2 mb-3">
+                  <h2 className="text-3xl font-bold mt-2 mb-3 text-[var(--color-navy-primary)]">
                     {selectedExp.company}
                   </h2>
-                  <p className="text-xl text-gray-600 font-medium mb-6">
+                  <p className="text-xl text-[var(--color-text-primary)] font-medium mb-6">
                     {selectedExp.role}
                   </p>
 
                   <div className="prose max-w-none mb-8">
-                    <p className="text-gray-700 leading-relaxed">
+                    <p className="text-[var(--color-text-primary)] leading-relaxed">
                       {selectedExp.description}
                     </p>
                   </div>
 
                   {/* Highlights */}
                   <div>
-                    <h3 className="font-bold text-lg mb-4">Tanggung Jawab Utama:</h3>
+                    <h3 className="font-bold text-lg mb-4 text-[var(--color-navy-primary)]">Tanggung Jawab Utama:</h3>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {selectedExp.highlights.map((highlight, idx) => (
                         <li key={idx} className="flex items-start gap-3">
-                          <span className="text-orange-500 text-xl">✓</span>
-                          <span className="text-gray-700">{highlight}</span>
+                          <span className="text-[var(--color-orange-primary)] text-xl">✓</span>
+                          <span className="text-[var(--color-text-primary)]">{highlight}</span>
                         </li>
                       ))}
                     </ul>
