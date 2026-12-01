@@ -83,8 +83,8 @@ export default function App() {
         transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
         className={`fixed inset-x-0 top-0 z-30 transition-[background-color,border-color] duration-300 ${headerClass}`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 sm:px-10">
-          <div className="flex items-center gap-2.5 shrink-0">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-8 px-6 py-4 sm:px-10">
+          <div className="absolute left-6 sm:left-10 flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={handleReplayHero}
@@ -136,17 +136,6 @@ export default function App() {
               );
             })}
           </nav>
-
-          <motion.button
-            type="button"
-            onClick={() => scrollToElement(document.getElementById('contact-content'), -72)}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-            className="rounded-lg border border-[var(--color-orange-border)] bg-[var(--color-orange-soft)] px-4 py-2 text-xs font-medium whitespace-nowrap text-[var(--color-orange-primary)] transition-colors hover:border-[var(--color-orange-primary)] hover:bg-[var(--color-orange-primary)]/20 hover:text-[var(--color-orange-secondary)] shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)]"
-          >
-            Contact Me
-          </motion.button>
         </div>
       </motion.header>
 
