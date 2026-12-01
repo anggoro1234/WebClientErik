@@ -351,3 +351,28 @@ html.lenis body {
     animation: none;
   }
 }
+
+/* ---------- 3D ID card lanyard ---------- */
+.lanyard3d-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: 100svh;
+  min-height: 580px;
+  pointer-events: none;
+}
+.lanyard3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@media (max-width: 767px) {
+  .lanyard3d-wrap {
+    left: 0;
+    right: 0;
+    height: 56svh;
+    min-height: 0;
+  }
+}
