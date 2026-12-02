@@ -45,7 +45,7 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
   // Calculate lanyard path - curved like real ID card lanyard
   const lanyardPath = useTransform(
     [springBadgeX, springBadgeY],
-    ([x, y]) => {
+    ([x, y]: [number, number]) => {
       // Start from anchor clip
       const startX = anchorX;
       const startY = anchorY;
@@ -69,7 +69,7 @@ export const DraggableIDCard: React.FC<DraggableIDCardProps> = ({
   // Calculate lanyard angle (for rotation)
   const lanyardAngle = useTransform(
     [springBadgeX, springBadgeY],
-    ([x, y]) => {
+    ([x, y]: [number, number]) => {
       const dx = x - anchorX;
       const dy = y - anchorY;
       return Math.atan2(dx, dy) * (180 / Math.PI); // Convert to degrees
