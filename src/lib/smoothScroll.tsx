@@ -14,6 +14,15 @@ let lenis: Lenis | null = null;
 
 export const getLenis = () => lenis;
 
+/**
+ * Nilai `scrub` untuk semua animasi yang ditautkan ke scroll.
+ * Di desktop Lenis sudah menghaluskan scroll, jadi scrub dibuat `true` (langsung mengikuti)
+ * supaya tidak ada dua lapis kelambatan yang menumpuk. Di layar sentuh (scroll bawaan browser,
+ * tanpa Lenis) diberi sedikit peredam supaya gerakan tidak patah-patah.
+ */
+export const scrubFor = (): boolean | number =>
+  typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches ? 0.5 : true;
+
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,11 +94,12 @@ export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children
     let tick: ((time: number) => void) | null = null;
 
     if (!reduce) {
+      // lerp = scroll "mengejar" posisi tujuan sedikit demi sedikit tiap frame (inersia halus).
+      // Cara ini lebih lembut dibanding duration + easing eksponensial yang terasa seperti "tersentak".
       lenis = new Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.085,
         smoothWheel: true,
-        wheelMultiplier: 0.9,
+        wheelMultiplier: 1,
         touchMultiplier: 1.4,
         anchors: false,
       });

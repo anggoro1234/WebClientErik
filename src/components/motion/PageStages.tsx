@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import { gsap, ScrollTrigger, prefersReducedMotion, registerNavTarget } from '../../lib/smoothScroll';
-import { WordSpans } from './gsapText';
+import { gsap, ScrollTrigger, prefersReducedMotion, registerNavTarget, scrubFor } from '../../lib/smoothScroll';
+import { LetterSpans, MarkerWords } from './gsapText';
 import profilePortrait from '../../assets/profile-portrait.webp';
 import certFilm from '../../assets/cert-film.jpeg';
 import certTelevision from '../../assets/cert-television.jpeg';
@@ -30,7 +30,10 @@ interface TitleStageProps {
   title: string;
   subtitle: string;
   theme: 'dark' | 'light';
-  exit: 'lift' | 'zoom';
+  /** cara judul MASUK: drift (naik pelan & muncul), mask (huruf naik dari balik garis), fly (huruf terbang bergantian) */
+  enter: 'drift' | 'mask' | 'fly';
+  /** cara judul KELUAR: zoom-tilt (membesar sambil miring sampai membanjiri layar), zoom, mask-up, spread (huruf menyebar), lift */
+  exit: 'zoom-tilt' | 'zoom' | 'mask-up' | 'spread' | 'lift';
   /** panjang pin, dalam kelipatan tinggi layar */
   pin?: number;
   /** posisi (0..1 dari pin) tempat menu navbar mendarat */
@@ -45,6 +48,7 @@ const TitleStage: React.FC<TitleStageProps> = ({
   title,
   subtitle,
   theme,
+  enter,
   exit,
   pin = 0.85,
   focus = 0.12,
@@ -53,6 +57,7 @@ const TitleStage: React.FC<TitleStageProps> = ({
 }) => {
   const rootRef = useRef<HTMLElement | null>(null);
   const blockRef = useRef<HTMLDivElement | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
   const lineRef = useRef<HTMLDivElement | null>(null);
   const subRef = useRef<HTMLParagraphElement | null>(null);
   const subWrapRef = useRef<HTMLDivElement | null>(null);
@@ -62,7 +67,8 @@ const TitleStage: React.FC<TitleStageProps> = ({
   useLayoutEffect(() => {
     const root = rootRef.current;
     const block = blockRef.current;
-    if (!root || !block) return;
+    const inner = innerRef.current;
+    if (!root || !block || !inner) return;
 
     if (prefersReducedMotion()) {
       root.style.height = 'auto';
@@ -73,47 +79,27 @@ const TitleStage: React.FC<TitleStageProps> = ({
     let unregister: (() => void) | undefined;
 
     const ctx = gsap.context(() => {
-      const words = block.querySelectorAll('[data-word]');
+      const chars = block.querySelectorAll('[data-char]');
+      const charsOut = block.querySelectorAll('[data-char-out]');
       const line = lineRef.current;
       const sub = subRef.current;
       const subWrap = subWrapRef.current;
       const hint = hintRef.current;
       const flood = floodRef.current;
 
-      gsap.set(words, { 
-        // Variasi animasi berdasarkan section untuk menghindari monoton
-        ...(navId === 'about' ? {
-          // ABOUT: Rotasi 3D Dramatis
-          yPercent: (i) => -200 + (i * 80),
-          xPercent: (i) => (i % 2 === 0 ? -250 : 250),
-          opacity: 0,
-          rotationX: (i) => (i % 2 === 0 ? 90 : -90),
-          rotationY: (i) => (i % 2 === 0 ? -120 : 120),
-          rotationZ: (i) => (i % 2 === 0 ? -45 : 45),
-          scale: 0.3,
-        } : navId === 'experience' ? {
-          // EXPERIENCE: Zoom In dengan Blur
-          scale: 3,
-          opacity: 0,
-          filter: 'blur(20px)',
-          rotationZ: (i) => (i % 2 === 0 ? -15 : 15),
-        } : navId === 'certificates' ? {
-          // CERTIFICATES: Shatter dari berbagai arah
-          yPercent: (i) => (i % 3 === 0 ? -300 : i % 3 === 1 ? 300 : -150),
-          xPercent: (i) => (i % 3 === 0 ? -300 : i % 3 === 1 ? 300 : 0),
-          opacity: 0,
-          rotationZ: (i) => (i - 5) * 45,
-          scale: 0.2,
-        } : {
-          // DEFAULT: Original animation
-          yPercent: 118,
-          opacity: 0,
-        }),
-        transformOrigin: '50% 50%'
-      });
       gsap.set(line, { scaleX: 0 });
       gsap.set(sub, { opacity: 0, y: 14 });
+      gsap.set(inner, { transformOrigin: '50% 55%' });
       if (flood) gsap.set(flood, { opacity: 0 });
+
+      /*
+       * Prinsip kehalusan (supaya tidak "kaku" saat di-scroll):
+       *  - Animasi yang ditautkan ke scroll memakai ease lembut (sine/power1/power2). Ease tajam seperti
+       *    expo/back/elastic membuat gerakan habis dalam beberapa piksel scroll lalu diam.
+       *  - Hanya transform dan opacity. Tidak ada filter: blur() pada huruf raksasa (mahal digambar ulang).
+       *  - Tidak ada will-change: transform pada teks yang membesar, supaya huruf tetap tajam.
+       *  - Animasi MASUK dan KELUAR memakai lapisan elemen berbeda, jadi tidak pernah berebut properti.
+       */
 
       /* 1) MASUK: berjalan selagi halaman masih naik ke layar (belum di-pin) */
       const tlIn = gsap.timeline({
@@ -121,81 +107,40 @@ const TitleStage: React.FC<TitleStageProps> = ({
         scrollTrigger: {
           trigger: root,
           start: 'top 82%',
-          end: 'top -5%', // Lebih panjang untuk animasi lebih lambat
-          scrub: navId === 'about' ? 0.8 : navId === 'experience' ? 0.6 : 0.7, // Variasi kecepatan
+          end: 'top -5%',
+          scrub: scrubFor(),
         },
       });
-      
-      // Animasi berbeda untuk setiap section
-      if (navId === 'about') {
-        // ABOUT: 3D Rotation Dramatis
+
+      if (enter === 'drift') {
+        // Judul tiba pelan dari bawah sambil muncul (judul utuh sejak awal, seperti di referensi).
+        gsap.set(block, { opacity: 0, y: 70, scale: 0.97 });
         tlIn
-          .to(words, { 
-            yPercent: 0, 
-            xPercent: 0,
-            opacity: 1, 
-            rotationX: 0,
-            rotationY: 0,
-            rotationZ: 0,
-            scale: 1,
-            ease: 'expo.out',
-            duration: 3,
-            stagger: {
-              each: 0.4,
-              ease: 'power2.inOut'
-            }
-          }, 0)
-          .to(line, { scaleX: 1, ease: 'elastic.out(1, 0.6)', duration: 1.5 }, 2.2)
-          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1.2 }, 2.5);
-      } else if (navId === 'experience') {
-        // EXPERIENCE: Zoom In dengan Blur Fade
+          .to(block, { opacity: 1, y: 0, scale: 1, ease: 'power2.out', duration: 1.6 }, 0)
+          .to(line, { scaleX: 1, ease: 'power2.out', duration: 1.1 }, 1.3)
+          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1 }, 1.5);
+      } else if (enter === 'mask') {
+        // Huruf naik dari balik garis yang memotongnya (masked reveal).
+        gsap.set(chars, { yPercent: 118 });
         tlIn
-          .to(words, { 
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)',
-            rotationZ: 0,
-            ease: 'power3.out',
-            duration: 2.5,
-            stagger: {
-              each: 0.3,
-              from: 'center', // Mulai dari tengah
-              ease: 'power1.inOut'
-            }
-          }, 0)
-          .to(line, { scaleX: 1, ease: 'back.out(2)', duration: 1.3 }, 1.8)
-          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1 }, 2.2);
-      } else if (navId === 'certificates') {
-        // CERTIFICATES: Shatter & Assemble
-        tlIn
-          .to(words, { 
-            yPercent: 0,
-            xPercent: 0,
-            opacity: 1,
-            rotationZ: 0,
-            scale: 1,
-            ease: 'back.out(1.5)',
-            duration: 2.8,
-            stagger: {
-              each: 0.35,
-              from: 'random', // Random order untuk efek shatter
-              ease: 'power2.out'
-            }
-          }, 0)
-          .to(line, { scaleX: 1, ease: 'power4.out', duration: 1.4 }, 2)
-          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1.1 }, 2.3);
+          .to(chars, { yPercent: 0, ease: 'power3.out', duration: 1.6, stagger: { each: 0.08 } }, 0)
+          .to(line, { scaleX: 1, ease: 'power2.out', duration: 1.1 }, 1.7)
+          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1 }, 1.9);
       } else {
-        // DEFAULT: Original simple animation
+        // Huruf datang dari kiri dan kanan bergantian sambil muncul.
+        gsap.set(chars, {
+          opacity: 0,
+          xPercent: (i: number) => (i % 2 === 0 ? -110 : 110),
+          yPercent: (i: number) => (i % 2 === 0 ? -14 : 14),
+        });
         tlIn
-          .to(words, { 
-            yPercent: 0, 
-            opacity: 1, 
-            ease: 'power3.out', 
-            duration: 1.2, 
-            stagger: 0.45 
-          }, 0)
-          .to(line, { scaleX: 1, ease: 'power2.out', duration: 1 }, 1.5)
-          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1 }, 1.8);
+          .to(
+            chars,
+            { opacity: 1, xPercent: 0, yPercent: 0, ease: 'power2.out', duration: 1.8, stagger: { each: 0.08, from: 'center' } },
+            0,
+          )
+          .to(line, { scaleX: 1, ease: 'power2.out', duration: 1.2 }, 1.9)
+          .to(sub, { opacity: 1, y: 0, ease: 'power2.out', duration: 1 }, 2.1);
       }
 
       /* 2) TAHAN + KELUAR: halaman menempel sebentar lalu judul pergi */
@@ -207,7 +152,7 @@ const TitleStage: React.FC<TitleStageProps> = ({
           end: () => `+=${Math.round(window.innerHeight * pin)}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.35,
+          scrub: scrubFor(),
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -215,29 +160,44 @@ const TitleStage: React.FC<TitleStageProps> = ({
 
       if (hint) tlOut.to(hint, { opacity: 0, duration: 0.15 }, 0.02);
 
-      if (exit === 'lift') {
+      if (exit === 'zoom-tilt') {
+        // Konsep referensi: judul naik pelan, lalu membesar dengan percepatan sambil miring
+        // sampai hurufnya memenuhi layar dan berganti jadi halaman berikutnya.
         tlOut
-          .to(
-            block,
-            {
-              y: () => -window.innerHeight * 0.2,
-              scale: 0.92,
-              opacity: 0,
-              ease: 'power2.in',
-              duration: 0.55,
-            },
-            0.45,
-          );
-      } else {
+          .to(inner, { y: () => -window.innerHeight * 0.05, duration: 0.4 }, 0)
+          .to(inner, { scale: 40, ease: 'power3.in', duration: 0.6 }, 0.4)
+          .to(inner, { rotation: -4, ease: 'power1.inOut', duration: 0.6 }, 0.4)
+          .to(subWrap, { opacity: 0, duration: 0.18 }, 0.4)
+          .to(flood, { opacity: 1, ease: 'power1.in', duration: 0.3 }, 0.7)
+          .to(inner, { opacity: 0, duration: 0.1 }, 0.92);
+      } else if (exit === 'zoom') {
         tlOut
-          .to(
-            block,
-            { scale: 16, ease: 'power3.in', duration: 0.62, transformOrigin: '50% 52%' },
-            0.38,
-          )
+          .to(inner, { scale: 16, ease: 'power3.in', duration: 0.62 }, 0.38)
           .to(subWrap, { opacity: 0, duration: 0.2 }, 0.38)
           .to(flood, { opacity: 1, ease: 'power2.in', duration: 0.34 }, 0.66)
-          .to(block, { opacity: 0, duration: 0.12 }, 0.88);
+          .to(inner, { opacity: 0, duration: 0.12 }, 0.88);
+      } else if (exit === 'mask-up') {
+        // Huruf naik keluar lewat garis pemotong, bergiliran.
+        tlOut
+          .to(charsOut, { yPercent: -118, ease: 'power2.in', duration: 0.6, stagger: { each: 0.05 } }, 0.4)
+          .to([line, subWrap], { opacity: 0, duration: 0.3 }, 0.4);
+      } else if (exit === 'spread') {
+        // Huruf menyebar ke kiri dan kanan dari tengah sambil memudar.
+        tlOut
+          .to(
+            charsOut,
+            {
+              xPercent: (i: number, _t: Element, all: Element[]) => (i - (all.length - 1) / 2) * 70,
+              opacity: 0,
+              ease: 'power2.in',
+              duration: 0.6,
+              stagger: { each: 0.03, from: 'center' },
+            },
+            0.4,
+          )
+          .to([line, subWrap], { opacity: 0, duration: 0.3 }, 0.4);
+      } else {
+        tlOut.to(inner, { y: () => -window.innerHeight * 0.2, scale: 0.92, opacity: 0, ease: 'power2.in', duration: 0.55 }, 0.45);
       }
 
       const st = tlOut.scrollTrigger;
@@ -277,13 +237,13 @@ const TitleStage: React.FC<TitleStageProps> = ({
       />
 
       <div className="absolute inset-0 flex items-center justify-center px-6">
-        <div ref={blockRef} className="text-center will-change-transform" style={{ perspective: '2000px', perspectiveOrigin: 'center center' }}>
+        <div ref={blockRef} className="text-center">
+          <div ref={innerRef}>
           <h2
             aria-label={title}
             className="font-display-wide text-[clamp(3.2rem,13vw,11.5rem)] leading-[1.02] uppercase text-[var(--color-navy-primary)]"
-            style={{ transformStyle: 'preserve-3d' }}
           >
-            <WordSpans text={title} />
+            <LetterSpans text={title} mask={enter === 'mask'} />
           </h2>
           <div
             ref={lineRef}
@@ -297,6 +257,7 @@ const TitleStage: React.FC<TitleStageProps> = ({
               {subtitle}
             </p>
           </div>
+          </div>
         </div>
       </div>
 
@@ -309,7 +270,7 @@ const TitleStage: React.FC<TitleStageProps> = ({
         <span className="stage-hint-line block h-8 w-px bg-gradient-to-b from-[var(--color-gold)] to-transparent" />
       </div>
 
-      {exit === 'zoom' && (
+      {(exit === 'zoom' || exit === 'zoom-tilt') && (
         <div
           ref={floodRef}
           aria-hidden="true"
@@ -330,8 +291,11 @@ export const AboutTitleStage: React.FC = () => (
     title="About Me"
     subtitle="Profile & Background"
     theme="dark"
-    exit="lift"
-    pin={0.8}
+    enter="drift"
+    exit="zoom-tilt"
+    pin={1.2}
+    focus={0.05}
+    floodColor="var(--color-bg-primary)"
   />
 );
 
@@ -341,7 +305,8 @@ export const ExperienceZoomStage: React.FC = () => (
     title="Experience"
     subtitle="Professional Journey"
     theme="light"
-    exit="lift"
+    enter="mask"
+    exit="mask-up"
     pin={0.8}
   />
 );
@@ -352,10 +317,10 @@ export const CertificatesZoomStage: React.FC = () => (
     title="Certificates"
     subtitle="Professional Certifications"
     theme="dark"
-    exit="zoom"
-    pin={1.15}
+    enter="fly"
+    exit="spread"
+    pin={0.9}
     focus={0.1}
-    floodColor="var(--color-bg-primary)"
   />
 );
 
@@ -410,10 +375,12 @@ export const ContactScatterStage: React.FC = () => {
       const cards = cardRefs.current.filter((c): c is HTMLDivElement => c !== null);
       const flies = flyRefs.current.filter((c): c is HTMLDivElement => c !== null);
       const words = title.querySelectorAll('[data-word]');
+      const bars = title.querySelectorAll('[data-bar]');
       const vw = (n: number) => () => (n * window.innerWidth) / 100;
       const vh = (n: number) => () => (n * window.innerHeight) / 100;
 
-      gsap.set(words, { yPercent: 118, opacity: 0 });
+      gsap.set(words, { opacity: 0 });
+      gsap.set(bars, { scaleX: 0, transformOrigin: 'left center' });
       gsap.set(lineRef.current, { scaleX: 0 });
       // Lapisan "fly" memegang posisi MASUK, lapisan "card" memegang gerak KELUAR (offset relatif).
       // Dua timeline tidak pernah menyentuh properti yang sama, jadi aman walau pengguna loncat via navbar.
@@ -429,7 +396,7 @@ export const ContactScatterStage: React.FC = () => {
           trigger: root,
           start: 'top 85%',
           end: 'top 5%',
-          scrub: 0.4,
+          scrub: scrubFor(),
           invalidateOnRefresh: true,
         },
       });
@@ -447,7 +414,7 @@ export const ContactScatterStage: React.FC = () => {
           end: () => `+=${Math.round(window.innerHeight * 1.45)}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.4,
+          scrub: scrubFor(),
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -463,20 +430,21 @@ export const ContactScatterStage: React.FC = () => {
           )
           .to(card, { opacity: 0, duration: 0.8 }, 3.8);
       });
+      // MASUK (judul): balok warna menyapu tiap kata dari kiri, teks muncul di baliknya, balok keluar ke kanan
+      bars.forEach((bar, i) => {
+        const t = 3.4 + i * 0.55;
+        tlOut
+          .fromTo(bar, { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, ease: 'power3.inOut', duration: 0.45 }, t)
+          .set(words[i], { opacity: 1 }, t + 0.45)
+          .set(bar, { transformOrigin: 'right center' }, t + 0.45)
+          .to(bar, { scaleX: 0, ease: 'power3.inOut', duration: 0.45 }, t + 0.45);
+      });
+      tlOut.to(lineRef.current, { scaleX: 1, ease: 'power2.out', duration: 1 }, 5.6);
+
+      // KELUAR (judul): kata naik keluar lewat garis pemotong satu per satu, lalu garis bawah memudar
       tlOut
-        .to(words, { yPercent: 0, opacity: 1, ease: 'power3.out', duration: 1.4, stagger: 0.5 }, 3.4)
-        .to(lineRef.current, { scaleX: 1, ease: 'power2.out', duration: 1 }, 5.4)
-        .to(
-          title,
-          {
-            y: () => -window.innerHeight * 0.3,
-            scale: 0.6,
-            opacity: 0,
-            ease: 'power2.in',
-            duration: 1.5,
-          },
-          8.5,
-        );
+        .to(words, { yPercent: -120, ease: 'power3.in', duration: 0.9, stagger: 0.3 }, 8.5)
+        .to(lineRef.current, { opacity: 0, duration: 0.6 }, 8.7);
 
       const st = tlOut.scrollTrigger;
       if (st) {
@@ -553,7 +521,7 @@ export const ContactScatterStage: React.FC = () => {
             aria-label="Get In Touch"
             className="font-display-wide text-[clamp(3rem,12vw,10rem)] leading-[1.02] text-[var(--color-navy-primary)] uppercase"
           >
-            <WordSpans text="Get In Touch" />
+            <MarkerWords text="Get In Touch" />
           </h2>
           <div
             ref={lineRef}
