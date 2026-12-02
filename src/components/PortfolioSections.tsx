@@ -469,7 +469,7 @@ export const PortfolioSections: React.FC = () => {
           <Stagger className="lg:col-span-1" stagger={0.1} delayChildren={0.5}>
             <StaggerItem>
               <motion.a
-                href="https://www.instagram.com/tubagusfarry/"
+                href="https://www.instagram.com/erick.oaoe"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ y: -8, scale: 1.02 }}
@@ -489,7 +489,7 @@ export const PortfolioSections: React.FC = () => {
                   
                   <div className="mt-auto">
                     <h3 className="text-2xl font-bold text-white mb-2">Instagram</h3>
-                    <p className="text-white/90 text-sm font-medium mb-1">@tubagusfarry</p>
+                    <p className="text-white/90 text-sm font-medium mb-1">@erick.oaoe</p>
                     <p className="text-white/70 text-sm">Follow untuk updates</p>
                   </div>
 
