@@ -381,7 +381,7 @@ export const PortfolioSections: React.FC = () => {
                 rel="noopener noreferrer"
                 whileHover={{ y: -8, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative block h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-green-500 to-green-600 p-8 shadow-xl hover:shadow-2xl transition-all duration-500"
+                className="group relative block h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--color-navy-primary)] to-[var(--color-navy-secondary)] p-8 shadow-xl hover:shadow-2xl transition-all duration-500"
               >
                 {/* Animated Background Pattern */}
                 <div className="absolute inset-0 opacity-10">
@@ -436,7 +436,7 @@ export const PortfolioSections: React.FC = () => {
                 rel="noopener noreferrer"
                 whileHover={{ y: -8, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative block h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-blue-700 p-8 shadow-xl hover:shadow-2xl transition-all duration-500"
+                className="group relative block h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--color-orange-primary)] to-[var(--color-orange-secondary)] p-8 shadow-xl hover:shadow-2xl transition-all duration-500"
               >
                 <div className="absolute inset-0 opacity-10">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full -translate-y-16 translate-x-16" />
@@ -474,7 +474,7 @@ export const PortfolioSections: React.FC = () => {
                 rel="noopener noreferrer"
                 whileHover={{ y: -8, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative block h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500 p-8 shadow-xl hover:shadow-2xl transition-all duration-500"
+                className="group relative block h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--color-gold)] to-[var(--color-gold-dark)] p-8 shadow-xl hover:shadow-2xl transition-all duration-500"
               >
                 <div className="absolute inset-0 opacity-10">
                   <div className="absolute bottom-0 left-0 w-40 h-40 bg-white rounded-full translate-y-20 -translate-x-20" />
@@ -506,10 +506,8 @@ export const PortfolioSections: React.FC = () => {
           {/* Email */}
           <Stagger className="md:col-span-1" stagger={0.1} delayChildren={0.6}>
             <StaggerItem>
-              <motion.a
-                href="mailto:tubagusfarry@example.com"
+              <motion.div
                 whileHover={{ y: -8, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
                 className="group relative block h-full min-h-[200px] overflow-hidden rounded-3xl bg-[var(--color-bg-card)] border-2 border-[var(--color-border)] hover:border-[var(--color-orange-primary)] p-6 shadow-lg hover:shadow-xl transition-all duration-500"
               >
                 <div className="relative z-10 flex flex-col h-full">
@@ -524,7 +522,7 @@ export const PortfolioSections: React.FC = () => {
                     <p className="text-[var(--color-text-primary)] text-sm font-medium">tubagusfarry@example.com</p>
                   </div>
                 </div>
-              </motion.a>
+              </motion.div>
             </StaggerItem>
           </Stagger>
 
@@ -533,11 +531,11 @@ export const PortfolioSections: React.FC = () => {
             <StaggerItem>
               <motion.div
                 whileHover={{ y: -8, scale: 1.02 }}
-                className="group relative block h-full min-h-[200px] overflow-hidden rounded-3xl bg-[var(--color-bg-card)] border-2 border-[var(--color-border)] hover:border-purple-500 p-6 shadow-lg hover:shadow-xl transition-all duration-500"
+                className="group relative block h-full min-h-[200px] overflow-hidden rounded-3xl bg-[var(--color-bg-card)] border-2 border-[var(--color-border)] hover:border-[var(--color-gold)] p-6 shadow-lg hover:shadow-xl transition-all duration-500"
               >
                 <div className="relative z-10 flex flex-col h-full">
-                  <div className="p-3 bg-gradient-to-br from-purple-500/10 to-indigo-500/10 rounded-xl w-fit mb-4">
-                    <svg className="h-8 w-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="p-3 bg-gradient-to-br from-[var(--color-gold)]/10 to-[var(--color-gold-dark)]/10 rounded-xl w-fit mb-4">
+                    <svg className="h-8 w-8 text-[var(--color-gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
@@ -586,9 +584,9 @@ export const PortfolioSections: React.FC = () => {
                     </StaggerItem>
                     <div className="flex flex-wrap gap-3 pt-2">
                       {[
-                        { label: 'K3 Certified', color: 'from-green-500/20 to-green-600/20 border-green-400/30' },
-                        { label: 'Media Production', color: 'from-orange-500/20 to-red-600/20 border-orange-400/30' },
-                        { label: 'Visual Arts', color: 'from-purple-500/20 to-pink-600/20 border-purple-400/30' }
+                        { label: 'K3 Certified', color: 'from-[var(--color-navy-primary)]/20 to-[var(--color-navy-secondary)]/20 border-[var(--color-navy-primary)]/30' },
+                        { label: 'Media Production', color: 'from-[var(--color-orange-primary)]/20 to-[var(--color-orange-secondary)]/20 border-[var(--color-orange-primary)]/30' },
+                        { label: 'Visual Arts', color: 'from-[var(--color-gold)]/20 to-[var(--color-gold-dark)]/20 border-[var(--color-gold)]/30' }
                       ].map((tag) => (
                         <StaggerItem key={tag.label}>
                           <span className={`inline-flex items-center rounded-full bg-gradient-to-r ${tag.color} backdrop-blur-md px-4 py-2 text-sm font-semibold text-white border`}>
