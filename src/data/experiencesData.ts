@@ -99,9 +99,9 @@ export const experiencesData: Experience[] = [
       'Dokumentasi perjalanan'
     ],
     images: [
+      '/src/assets/experiences/PT. ROSALIA INDAH TRANSPORT/Screenshot 2026-11-05 105752.jpg',
       '/src/assets/experiences/PT. ROSALIA INDAH TRANSPORT/1790518183652-01a0e332-f0dd-7d59-87cb-533770b01b31.webp',
-      '/src/assets/experiences/PT. ROSALIA INDAH TRANSPORT/IMG_20251021_152446_591.jpg',
-      '/src/assets/experiences/PT. ROSALIA INDAH TRANSPORT/Screenshot 2026-11-05 105752.jpg'
+      '/src/assets/experiences/PT. ROSALIA INDAH TRANSPORT/IMG_20251021_152446_591.jpg'
     ],
     category: 'transport'
   },

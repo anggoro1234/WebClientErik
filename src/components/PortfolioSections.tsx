@@ -543,7 +543,7 @@ export const PortfolioSections: React.FC = () => {
                   
                   <div className="mt-auto">
                     <h3 className="text-lg font-bold text-[var(--color-navy-primary)] mb-1">Lokasi</h3>
-                    <p className="text-[var(--color-text-primary)] text-sm font-medium">Bandung, Indonesia</p>
+                    <p className="text-[var(--color-text-primary)] text-sm font-medium">Bekasi, Jawa Barat, Indonesia</p>
                   </div>
                 </div>
               </motion.div>
