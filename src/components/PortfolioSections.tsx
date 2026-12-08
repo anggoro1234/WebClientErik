@@ -506,8 +506,10 @@ export const PortfolioSections: React.FC = () => {
           {/* Email */}
           <Stagger className="md:col-span-1" stagger={0.1} delayChildren={0.6}>
             <StaggerItem>
-              <motion.div
+              <motion.a
+                href="mailto:ericktham073@gmail.com"
                 whileHover={{ y: -8, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 className="group relative block h-full min-h-[200px] overflow-hidden rounded-3xl bg-[var(--color-bg-card)] border-2 border-[var(--color-border)] hover:border-[var(--color-orange-primary)] p-6 shadow-lg hover:shadow-xl transition-all duration-500"
               >
                 <div className="relative z-10 flex flex-col h-full">
@@ -519,10 +521,16 @@ export const PortfolioSections: React.FC = () => {
                   
                   <div className="mt-auto">
                     <h3 className="text-lg font-bold text-[var(--color-navy-primary)] mb-1">Email</h3>
-                    <p className="text-[var(--color-text-primary)] text-sm font-medium">tubagusfarry@example.com</p>
+                    <p className="text-[var(--color-text-primary)] text-sm font-medium">ericktham073@gmail.com</p>
+                  </div>
+
+                  <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <svg className="w-6 h-6 text-[var(--color-orange-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
                   </div>
                 </div>
-              </motion.div>
+              </motion.a>
             </StaggerItem>
           </Stagger>
 
