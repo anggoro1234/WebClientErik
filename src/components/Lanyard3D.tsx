@@ -11,7 +11,6 @@ import {
   useSphericalJoint,
   type RapierRigidBody,
 } from '@react-three/rapier';
-import profilePortrait from '../assets/profile-portrait.webp';
 
 /* ------------------------------------------------------------------ */
 /* Ukuran dunia 3D                                                      */
@@ -523,7 +522,7 @@ function Band({ info, bandLabel }: BandProps) {
     const imgReady = new Promise<HTMLImageElement | null>((resolve) => {
       img.onload = () => resolve(img);
       img.onerror = () => resolve(null);
-      img.src = profilePortrait;
+      img.src = '/fotoErick/fotoidcard.jpeg';
     });
     render(null); // gambar awal supaya kartu tidak kosong
     Promise.all([fontsReady, imgReady]).then(([, loaded]) => render(loaded));
