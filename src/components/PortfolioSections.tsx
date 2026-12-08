@@ -315,7 +315,6 @@ export const PortfolioSections: React.FC = () => {
 
       <section
         id="contact-content"
-        ref={contactRef}
         aria-labelledby="contact-heading"
         className="relative mx-auto max-w-7xl overflow-hidden px-6 pt-20 pb-32 sm:px-10 sm:pt-28 sm:pb-40"
       >
