@@ -21,7 +21,6 @@ import {
 import { PDFViewer } from './PDFViewer';
 import { CategoryFolders } from './CategoryFolders';
 import { ExperienceSection } from './ExperienceSection';
-import profilePortrait from '../assets/profile-portrait.webp';
 import {
   PORTFOLIO_PROJECTS,
   PortfolioProject,
@@ -43,14 +42,6 @@ export const PortfolioSections: React.FC = () => {
   const [message, setMessage] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
-
-  // Parallax halus untuk foto di bagian kontak
-  const contactRef = React.useRef<HTMLElement | null>(null);
-  const { scrollYProgress: contactProgress } = useScroll({
-    target: contactRef,
-    offset: ['start end', 'end start'],
-  });
-  const portraitY = useTransform(contactProgress, [0, 1], ['-7%', '7%']);
 
   // Filter and limit projects by category
   const visibleProjects = React.useMemo(() => {
@@ -373,7 +364,7 @@ export const PortfolioSections: React.FC = () => {
         {/* Contact Grid - Modern Bento Box Style */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-16">
           {/* WhatsApp - Large Featured Card */}
-          <Stagger className="md:col-span-2 lg:col-span-1" stagger={0.1} delayChildren={0.3}>
+          <Stagger className="lg:col-span-1" stagger={0.1} delayChildren={0.3}>
             <StaggerItem>
               <motion.a
                 href="https://wa.me/6287822242207"
@@ -504,28 +495,33 @@ export const PortfolioSections: React.FC = () => {
           </Stagger>
 
           {/* Email */}
-          <Stagger className="md:col-span-1" stagger={0.1} delayChildren={0.6}>
+          <Stagger className="lg:col-span-1" stagger={0.1} delayChildren={0.6}>
             <StaggerItem>
               <motion.a
                 href="mailto:ericktham073@gmail.com"
                 whileHover={{ y: -8, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative block h-full min-h-[200px] overflow-hidden rounded-3xl bg-[var(--color-bg-card)] border-2 border-[var(--color-border)] hover:border-[var(--color-orange-primary)] p-6 shadow-lg hover:shadow-xl transition-all duration-500"
+                className="group relative block h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--color-orange-primary)] via-[var(--color-orange-secondary)] to-[var(--color-gold)] p-8 shadow-xl hover:shadow-2xl transition-all duration-500"
               >
+                <div className="absolute inset-0 opacity-10">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full -translate-y-16 translate-x-16" />
+                </div>
+
                 <div className="relative z-10 flex flex-col h-full">
-                  <div className="p-3 bg-gradient-to-br from-[var(--color-orange-primary)]/10 to-[var(--color-gold)]/10 rounded-xl w-fit mb-4">
-                    <svg className="h-8 w-8 text-[var(--color-orange-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="p-4 bg-white/20 backdrop-blur-sm rounded-2xl w-fit mb-6">
+                    <svg className="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                   </div>
                   
                   <div className="mt-auto">
-                    <h3 className="text-lg font-bold text-[var(--color-navy-primary)] mb-1">Email</h3>
-                    <p className="text-[var(--color-text-primary)] text-sm font-medium">ericktham073@gmail.com</p>
+                    <h3 className="text-2xl font-bold text-white mb-2">Email</h3>
+                    <p className="text-white/90 text-sm font-medium mb-1">ericktham073@gmail.com</p>
+                    <p className="text-white/70 text-sm">Kirim email langsung</p>
                   </div>
 
                   <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <svg className="w-6 h-6 text-[var(--color-orange-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                   </div>
@@ -535,80 +531,34 @@ export const PortfolioSections: React.FC = () => {
           </Stagger>
 
           {/* Location */}
-          <Stagger className="md:col-span-1" stagger={0.1} delayChildren={0.7}>
+          <Stagger className="lg:col-span-1" stagger={0.1} delayChildren={0.7}>
             <StaggerItem>
               <motion.div
                 whileHover={{ y: -8, scale: 1.02 }}
-                className="group relative block h-full min-h-[200px] overflow-hidden rounded-3xl bg-[var(--color-bg-card)] border-2 border-[var(--color-border)] hover:border-[var(--color-gold)] p-6 shadow-lg hover:shadow-xl transition-all duration-500"
+                className="group relative block h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--color-gold)] to-[var(--color-gold-dark)] p-8 shadow-xl hover:shadow-2xl transition-all duration-500"
               >
+                <div className="absolute inset-0 opacity-10">
+                  <div className="absolute bottom-0 left-0 w-40 h-40 bg-white rounded-full translate-y-20 -translate-x-20" />
+                </div>
+
                 <div className="relative z-10 flex flex-col h-full">
-                  <div className="p-3 bg-gradient-to-br from-[var(--color-gold)]/10 to-[var(--color-gold-dark)]/10 rounded-xl w-fit mb-4">
-                    <svg className="h-8 w-8 text-[var(--color-gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="p-4 bg-white/20 backdrop-blur-sm rounded-2xl w-fit mb-6">
+                    <svg className="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                   </div>
                   
                   <div className="mt-auto">
-                    <h3 className="text-lg font-bold text-[var(--color-navy-primary)] mb-1">Lokasi</h3>
-                    <p className="text-[var(--color-text-primary)] text-sm font-medium">Bekasi, Jawa Barat, Indonesia</p>
+                    <h3 className="text-2xl font-bold text-white mb-2">Lokasi</h3>
+                    <p className="text-white/90 text-sm font-medium mb-1">Bekasi, Jawa Barat</p>
+                    <p className="text-white/70 text-sm">Indonesia</p>
                   </div>
                 </div>
               </motion.div>
             </StaggerItem>
           </Stagger>
         </div>
-
-        {/* Profile Image Section - Full Width with Modern Design */}
-        <Reveal delay={0.8} distance={40}>
-          <div className="relative max-w-5xl mx-auto">
-            <div className="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-bg-card)] shadow-2xl">
-              <div className="relative h-[400px] md:h-[500px] overflow-hidden bg-gradient-to-br from-[var(--color-bg-primary)] to-[var(--color-bg-secondary)]">
-                <motion.img
-                  src={profilePortrait}
-                  alt="Tubagus Farry Nur Ramadhana - Safety Professional"
-                  className="h-full w-full object-cover object-center"
-                  style={{ y: portraitY, scale: 1.1 }}
-                  initial={{ filter: 'blur(12px)', opacity: 0 }}
-                  whileInView={{ filter: 'blur(0px)', opacity: 1 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 1.2, ease: EASE }}
-                />
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-navy-primary)]/80 via-[var(--color-navy-primary)]/40 to-transparent" />
-                
-                {/* Info Overlay */}
-                <div className="absolute inset-x-0 bottom-0 p-8 md:p-12">
-                  <Stagger className="space-y-4" stagger={0.15} delayChildren={1} amount={0.3}>
-                    <StaggerItem>
-                      <h3 className="text-3xl md:text-4xl font-bold text-white drop-shadow-lg">
-                        Tubagus Farry Nur Ramadhana
-                      </h3>
-                    </StaggerItem>
-                    <StaggerItem>
-                      <p className="text-lg md:text-xl text-white/95 drop-shadow">
-                        Safety & Media Production Professional
-                      </p>
-                    </StaggerItem>
-                    <div className="flex flex-wrap gap-3 pt-2">
-                      {[
-                        { label: 'K3 Certified', color: 'from-[var(--color-navy-primary)]/20 to-[var(--color-navy-secondary)]/20 border-[var(--color-navy-primary)]/30' },
-                        { label: 'Media Production', color: 'from-[var(--color-orange-primary)]/20 to-[var(--color-orange-secondary)]/20 border-[var(--color-orange-primary)]/30' },
-                        { label: 'Visual Arts', color: 'from-[var(--color-gold)]/20 to-[var(--color-gold-dark)]/20 border-[var(--color-gold)]/30' }
-                      ].map((tag) => (
-                        <StaggerItem key={tag.label}>
-                          <span className={`inline-flex items-center rounded-full bg-gradient-to-r ${tag.color} backdrop-blur-md px-4 py-2 text-sm font-semibold text-white border`}>
-                            {tag.label}
-                          </span>
-                        </StaggerItem>
-                      ))}
-                    </div>
-                  </Stagger>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
       </section>
 
       </div>
