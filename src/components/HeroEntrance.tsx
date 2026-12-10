@@ -1802,7 +1802,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
         />
 
         {/* Hero Typography & CTA */}
-        <div className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-center px-4 pt-16 pb-8 sm:px-6">
+        <div className="hero-copy-mobile-offset relative z-10 flex w-full max-w-5xl flex-col items-center justify-center px-4 pt-16 pb-8 sm:px-6">
           <h1
             aria-label="Welcome to my portfolio"
             className="font-display-wide flex flex-col items-center uppercase text-center leading-[1.06] select-none"

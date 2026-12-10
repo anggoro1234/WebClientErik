@@ -382,4 +382,8 @@ html.lenis body {
     height: 56svh;
     min-height: 0;
   }
+
+  .hero-copy-mobile-offset {
+    transform: translateY(clamp(4.5rem, 9svh, 8rem));
+  }
 }
