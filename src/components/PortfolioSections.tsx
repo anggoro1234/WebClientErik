@@ -205,13 +205,13 @@ export const PortfolioSections: React.FC = () => {
                   opacity: 1,
                   y: 0,
                   scale: 1,
-                  boxShadow: '0 1px 2px rgba(15, 23, 42, 0.06)',
+                  boxShadow: '0 1px 2px rgba(73, 68, 63, 0.06)',
                   transition: { duration: 0.8, ease: EASE },
                 },
                 hover: {
                   y: -8,
                   scale: 1,
-                  boxShadow: '0 24px 44px -18px rgba(15, 23, 42, 0.28)',
+                  boxShadow: '0 24px 44px -18px rgba(73, 68, 63, 0.20)',
                   transition: SOFT_SPRING,
                 },
               }}

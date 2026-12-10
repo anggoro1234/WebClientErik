@@ -33,9 +33,9 @@ const BACK_PATH =
 const FRONT_PATH =
   'M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z';
 
-// Warna panel belakang (seragam navy) dan bayangan netral
-const BACK_TONE = ['#3A465C', '#141C2E'];
-const SHADOW = 'rgba(15, 23, 42, 0.30)';
+// Warna panel belakang (seragam warm brown/navy) dan bayangan netral
+const BACK_TONE = ['#49443F', '#263247'];
+const SHADOW = 'rgba(73, 68, 63, 0.25)';
 
 // Panel depan sedikit tembus pandang supaya sertifikat di dalam samar terlihat (seperti kaca di referensi).
 // Naikkan ke 1 kalau ingin warna solid lagi.
@@ -88,7 +88,7 @@ const FOLDER_CERT: Variants = {
     y: `${idx * 1.2}%`,
     rotate: CARD_ROT[idx] * 0.4,
     scale: 1,
-    boxShadow: '0 4px 10px -4px rgba(0, 0, 0, 0.30)',
+    boxShadow: '0 4px 10px -4px rgba(73, 68, 63, 0.22)',
     transition: { type: 'spring', stiffness: 240, damping: 26, delay: (total - 1 - idx) * 0.03 },
   }),
   open: ({ idx }: CertCustom) => ({
@@ -96,7 +96,7 @@ const FOLDER_CERT: Variants = {
     y: `${-18 + idx * 3}%`,
     rotate: CARD_ROT[idx],
     scale: 1,
-    boxShadow: '0 12px 26px -10px rgba(0, 0, 0, 0.5)',
+    boxShadow: '0 12px 26px -10px rgba(73, 68, 63, 0.35)',
     transition: { type: 'spring', stiffness: 230, damping: 21, mass: 0.85, delay: idx * 0.035 },
   }),
   pinned: ({ idx }: CertCustom) => ({
@@ -104,7 +104,7 @@ const FOLDER_CERT: Variants = {
     y: `${PIN_Y[idx]}%`,
     rotate: PIN_ROT[idx],
     scale: 0.9,
-    boxShadow: '0 16px 32px -12px rgba(0, 0, 0, 0.55)',
+    boxShadow: '0 16px 32px -12px rgba(73, 68, 63, 0.40)',
     transition: { type: 'spring', stiffness: 200, damping: 20, mass: 0.9, delay: idx * 0.045 },
   }),
 };
@@ -341,7 +341,7 @@ const FolderCard: React.FC<FolderCardProps> = ({ id, name, front, count, preview
               {/* Angka + label (kiri bawah) */}
               <div
                 className="absolute text-left text-white"
-                style={{ left: '8%', bottom: '8.5%', textShadow: '0 1px 3px rgba(0,0,0,0.28)' }}
+                style={{ left: '8%', bottom: '8.5%', textShadow: '0 1px 3px rgba(23,32,51,0.35)' }}
               >
                 <div className="font-bold leading-none" style={{ fontSize: '10.5cqw' }}>
                   {count}
@@ -414,7 +414,7 @@ const FolderCard: React.FC<FolderCardProps> = ({ id, name, front, count, preview
                 width: '46cqw',
                 padding: '1.6cqw',
                 borderRadius: '3.6cqw',
-                background: 'rgba(16, 20, 30, 0.86)',
+                background: 'rgba(23, 32, 51, 0.88)',
                 transformOrigin: 'bottom right',
               }}
             >
@@ -470,13 +470,13 @@ const FolderCard: React.FC<FolderCardProps> = ({ id, name, front, count, preview
 /* -------------------------------------------------------------------------- */
 export const CategoryFolders: React.FC<CategoryFoldersProps> = ({ onCategorySelect }) => {
   // Palet elegan & tenang: emas (amber), terakota, navy, mocha, dan sage.
-  // front = gradasi panel depan (terang di atas -> gelap di bawah supaya teks putih tetap terbaca)
+  // front = gradasi panel depan (warm tones harmonized with cream background)
   const categories = [
-    { id: 'media-production', name: 'Media Production', front: ['#E4B357', '#96651A'] },
-    { id: 'visual-arts', name: 'Visual Arts', front: ['#D98E6C', '#8E4A2E'] },
-    { id: 'digital-marketing', name: 'Digital Marketing', front: ['#55688C', '#1D2B49'] },
-    { id: 'communication', name: 'Communication', front: ['#B59B80', '#6B5139'] },
-    { id: 'safety-health', name: 'Safety & Health', front: ['#7FA896', '#2F5D50'] },
+    { id: 'media-production', name: 'Media Production', front: ['#D4A054', '#A17838'] },
+    { id: 'visual-arts', name: 'Visual Arts', front: ['#D98E6C', '#A96B4A'] },
+    { id: 'digital-marketing', name: 'Digital Marketing', front: ['#7B8FA8', '#4A5F7A'] },
+    { id: 'communication', name: 'Communication', front: ['#B59B80', '#8A7260'] },
+    { id: 'safety-health', name: 'Safety & Health', front: ['#8DB5A0', '#5A8470'] },
   ];
 
   const getCertificateCount = (categoryName: string) => {

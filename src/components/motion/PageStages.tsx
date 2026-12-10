@@ -21,9 +21,9 @@ import certSpeaking from '../../assets/cert-public-speaking.jpeg';
  */
 
 const GRID_DARK =
-  'linear-gradient(to right, rgba(244,90,10,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,90,10,0.12) 1px, transparent 1px)';
+  'linear-gradient(to right, rgba(201,107,32,0.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(201,107,32,0.10) 1px, transparent 1px)';
 const GRID_LIGHT =
-  'linear-gradient(to right, rgba(220,217,209,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(220,217,209,0.5) 1px, transparent 1px)';
+  'linear-gradient(to right, rgba(217,204,186,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(217,204,186,0.4) 1px, transparent 1px)';
 
 interface TitleStageProps {
   navId: string;
@@ -232,7 +232,7 @@ const TitleStage: React.FC<TitleStageProps> = ({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background: 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(244,90,10,0.06), transparent 70%)',
+          background: 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,107,32,0.05), transparent 70%)',
         }}
       />
 
@@ -469,7 +469,7 @@ export const ContactScatterStage: React.FC = () => {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 55% 45% at 50% 50%, rgba(244,90,10,0.08), transparent 70%)',
+            'radial-gradient(ellipse 55% 45% at 50% 50%, rgba(201,107,32,0.07), transparent 70%)',
         }}
       />
       <div
@@ -477,7 +477,7 @@ export const ContactScatterStage: React.FC = () => {
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(220,217,209,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(220,217,209,0.4) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(217,204,186,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(217,204,186,0.35) 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }}
       />
@@ -500,7 +500,7 @@ export const ContactScatterStage: React.FC = () => {
                 cardRefs.current[i] = el;
               }}
               style={{ width: 'clamp(110px, 17vw, 230px)' }}
-              className="rounded-sm bg-white p-1.5 pb-6 shadow-[0_22px_50px_-14px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/5 will-change-transform sm:p-2 sm:pb-8"
+              className="rounded-sm bg-white p-1.5 pb-6 shadow-[0_22px_50px_-14px_rgba(73,68,63,0.28)] ring-1 ring-slate-900/5 will-change-transform sm:p-2 sm:pb-8"
             >
               <img
                 src={cfg.src}
