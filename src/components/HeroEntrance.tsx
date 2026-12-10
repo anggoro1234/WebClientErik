@@ -157,9 +157,9 @@ const GRID_STEP = 36;
 const MAX_PARTICLES = 240;
 
 const COLORS = {
-  navy: '#0F172A',
-  orange: '#EA580C',
-  slate: '#94A3B8',
+  navy: '#172033',
+  orange: '#C96B20',
+  slate: '#81766A',
 };
 
 function clamp(v: number, min: number, max: number): number {
@@ -1216,7 +1216,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
       ctx.lineWidth = 1;
 
       // Minor grid lines (warm amber-orange tint matching cream aesthetic)
-      ctx.strokeStyle = 'rgba(234, 88, 12, 0.068)';
+      ctx.strokeStyle = 'rgba(201, 107, 32, 0.055)';
       ctx.beginPath();
       for (let x = 0; x <= width; x += GRID_STEP) {
         if (x % majorStep === 0) continue;
@@ -1233,7 +1233,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
       ctx.stroke();
 
       // Major structural grid lines
-      ctx.strokeStyle = 'rgba(15, 23, 42, 0.062)';
+      ctx.strokeStyle = 'rgba(23, 32, 51, 0.050)';
       ctx.beginPath();
       for (let x = 0; x <= width; x += majorStep) {
         const px = x + 0.5;
@@ -1264,9 +1264,9 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
           pointer.y,
           glowR,
         );
-        radial.addColorStop(0, 'rgba(234, 88, 12, 0.09)');
-        radial.addColorStop(0.55, 'rgba(234, 88, 12, 0.03)');
-        radial.addColorStop(1, 'rgba(234, 88, 12, 0)');
+        radial.addColorStop(0, 'rgba(201, 107, 32, 0.08)');
+        radial.addColorStop(0.55, 'rgba(201, 107, 32, 0.025)');
+        radial.addColorStop(1, 'rgba(201, 107, 32, 0)');
         ctx.fillStyle = radial;
         ctx.fillRect(minX - GRID_STEP, minY - GRID_STEP, maxX - minX + GRID_STEP * 2, maxY - minY + GRID_STEP * 2);
 
@@ -1330,7 +1330,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
         const snapX = Math.round(pointer.x / GRID_STEP) * GRID_STEP + 0.5;
         const snapY = Math.round(pointer.y / GRID_STEP) * GRID_STEP + 0.5;
         ctx.save();
-        ctx.strokeStyle = 'rgba(234, 88, 12, 0.38)';
+        ctx.strokeStyle = 'rgba(201, 107, 32, 0.32)';
         ctx.lineWidth = 1;
         ctx.setLineDash([3, 3]);
         ctx.beginPath();
@@ -1566,7 +1566,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
         ctx.translate(b.x + b.w * 0.5, b.y + b.h * 0.5);
         ctx.scale(pop, pop);
         ctx.globalAlpha = fadeOut * 0.85;
-        ctx.fillStyle = 'rgba(234, 88, 12, 0.16)';
+        ctx.fillStyle = 'rgba(201, 107, 32, 0.14)';
         ctx.strokeStyle = COLORS.orange;
         ctx.lineWidth = 1.5;
         ctx.fillRect(-b.w * 0.5, -b.h * 0.5, b.w, b.h);
@@ -1575,7 +1575,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
         ctx.beginPath();
         ctx.moveTo(-b.w * 0.5, b.h * 0.5);
         ctx.lineTo(b.w * 0.5, -b.h * 0.5);
-        ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
+        ctx.strokeStyle = 'rgba(23, 32, 51, 0.22)';
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.restore();
@@ -1721,7 +1721,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
         ctx.lineTo(13, 62);
         ctx.lineTo(-13, 62);
         ctx.closePath();
-        ctx.fillStyle = '#475569';
+        ctx.fillStyle = '#5F5852';
         ctx.fill();
         ctx.strokeStyle = COLORS.navy;
         ctx.lineWidth = 1.6;
@@ -1899,7 +1899,7 @@ export const HeroEntrance: React.FC<HeroEntranceProps> = ({
               onPointerLeave={() => {
                 pointerRef.current.overCta = false;
               }}
-              className="group inline-flex items-center gap-2 rounded-lg border border-[var(--color-orange-primary)] bg-[var(--color-orange-primary)] px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C2410C] hover:bg-[#C2410C] hover:shadow-[0_10px_24px_-6px_rgba(244,90,10,0.5)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)]"
+              className="group inline-flex items-center gap-2 rounded-lg border border-[var(--color-orange-primary)] bg-[var(--color-orange-primary)] px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-orange-secondary)] hover:bg-[var(--color-orange-secondary)] hover:shadow-[var(--shadow-warm)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)]"
             >
               <span>View Projects</span>
               <ChevronDown

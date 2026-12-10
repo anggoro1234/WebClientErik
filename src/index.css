@@ -10,52 +10,59 @@
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
     /* ========================================
-       PREMIUM WARM GRAY COLOR SYSTEM
-       GLOBAL DESIGN TOKENS
+       WARM CREAM COLOR SYSTEM
+       GLOBAL DESIGN TOKENS - HARMONIOUS & ELEGANT
        ======================================== */
     
-    /* PRIMARY BACKGROUNDS */
-    --color-bg-primary: #F0EFEB;        /* Main page background - Warm Gray */
-    --color-bg-secondary: #EAE8E2;      /* Alternate sections - Warmer Gray */
-    --color-bg-card: #FAF9F6;           /* Card background - Soft Off-White */
-    --color-bg-white: #FFFFFF;          /* Pure White for high contrast */
+    /* PRIMARY BACKGROUNDS - WARM CREAM PALETTE */
+    --color-bg-primary: #EFE6D8;        /* Main page background - Warm Cream Base */
+    --color-bg-secondary: #F5EFE5;      /* Alternate sections - Lighter Cream */
+    --color-bg-card: #FAF7F1;           /* Card background - Soft Ivory */
+    --color-bg-subtle: #E8DDCC;         /* Subtle section contrast */
+    --color-bg-white: #FFFFFF;          /* Pure White for high contrast elements */
     
-    /* NAVY COLORS */
-    --color-navy-primary: #10182B;      /* Deep Navy - Primary headings */
-    --color-navy-secondary: #253047;    /* Secondary Navy - Subheadings */
-    --color-navy-footer: #10182B;       /* Footer background */
+    /* NAVY COLORS - ENHANCED CONTRAST FOR CREAM BACKGROUND */
+    --color-navy-primary: #172033;      /* Deep Navy - Primary headings (enhanced) */
+    --color-navy-secondary: #263247;    /* Secondary Navy - Subheadings */
+    --color-navy-footer: #172033;       /* Footer background */
     
-    /* TEXT COLORS */
-    --color-text-primary: #182033;      /* Primary body text */
-    --color-text-secondary: #515B6D;    /* Secondary text */
-    --color-text-muted: #737B88;        /* Muted text, labels */
+    /* TEXT COLORS - OPTIMIZED FOR WARM CREAM */
+    --color-text-primary: #49443F;      /* Primary body text - Warm Dark Brown */
+    --color-text-secondary: #5F5852;    /* Secondary text - Medium Brown */
+    --color-text-muted: #81766A;        /* Muted text, labels - Light Brown */
+    --color-text-heading: #172033;      /* Primary headings - Deep Navy */
+    --color-text-heading-alt: #263247;  /* Secondary headings - Navy */
     --color-text-white: #FFFFFF;        /* White text for dark backgrounds */
     --color-text-footer: #C5CAD3;       /* Footer secondary text */
     
-    /* ORANGE ACCENT */
-    --color-orange-primary: #F45A0A;    /* Burnt Orange - Primary accent */
-    --color-orange-secondary: #E94E08;  /* Darker orange - Hover states */
-    --color-orange-soft: rgba(244, 90, 10, 0.1);   /* Soft orange background */
-    --color-orange-border: rgba(244, 90, 10, 0.3); /* Orange border */
+    /* ORANGE ACCENT - HARMONIZED WITH CREAM */
+    --color-orange-primary: #C96B20;    /* Warm Orange - Primary accent (toned for cream) */
+    --color-orange-secondary: #A95317;  /* Darker orange - Hover states */
+    --color-orange-soft: rgba(201, 107, 32, 0.08);   /* Soft orange background */
+    --color-orange-border: rgba(201, 107, 32, 0.25); /* Orange border */
+    --color-orange-glow: rgba(201, 107, 32, 0.15);   /* Orange glow effect */
     
-    /* GOLD ACCENT */
-    --color-gold: #FFC52E;              /* Warm Gold - Decorative accent */
-    --color-gold-soft: rgba(255, 197, 46, 0.2);    /* Soft gold */
+    /* GOLD ACCENT - WARM CREAM HARMONY */
+    --color-gold: #D4A054;              /* Soft Gold - Decorative accent (harmonized) */
+    --color-gold-dark: #B8894A;         /* Darker gold variant */
+    --color-gold-soft: rgba(212, 160, 84, 0.12);    /* Soft gold background */
     
-    /* BORDERS */
-    --color-border: #DCD9D1;            /* Primary border */
-    --color-border-soft: #E6E3DC;       /* Soft border */
-    --color-border-light: rgba(220, 217, 209, 0.3); /* Very light border */
+    /* BORDERS - CREAM-TONED BORDERS */
+    --color-border: #D9CCBA;            /* Primary border - Warm Beige */
+    --color-border-soft: #E4DFD5;       /* Soft border - Light Beige */
+    --color-border-light: rgba(217, 204, 186, 0.35); /* Very light border */
+    --color-border-medium: #C9BBA9;     /* Medium border for emphasis */
     
-    /* SHADOWS */
-    --shadow-sm: 0 1px 2px 0 rgba(24, 32, 51, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(24, 32, 51, 0.08), 0 2px 4px -1px rgba(24, 32, 51, 0.04);
-    --shadow-lg: 0 10px 15px -3px rgba(24, 32, 51, 0.08), 0 4px 6px -2px rgba(24, 32, 51, 0.04);
-    --shadow-xl: 0 20px 25px -5px rgba(24, 32, 51, 0.08), 0 10px 10px -5px rgba(24, 32, 51, 0.03);
+    /* SHADOWS - WARM NATURAL SHADOWS */
+    --shadow-sm: 0 1px 2px 0 rgba(73, 68, 63, 0.06);
+    --shadow-md: 0 4px 6px -1px rgba(73, 68, 63, 0.08), 0 2px 4px -1px rgba(73, 68, 63, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(73, 68, 63, 0.09), 0 4px 6px -2px rgba(73, 68, 63, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(73, 68, 63, 0.10), 0 10px 10px -5px rgba(73, 68, 63, 0.04);
+    --shadow-warm: 0 8px 16px -4px rgba(201, 107, 32, 0.08); /* Warm orange shadow */
     
-    /* GRID PATTERNS */
-    --grid-orange: rgba(244, 90, 10, 0.08);
-    --grid-gray: rgba(115, 123, 136, 0.04);
+    /* GRID PATTERNS - CREAM HARMONY */
+    --grid-orange: rgba(201, 107, 32, 0.06);
+    --grid-beige: rgba(129, 118, 106, 0.04);
   }
 
   html,
@@ -92,43 +99,43 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Contractor amber display lines - UPDATED TO WARM GRAY SYSTEM */
+/* Contractor amber display lines - UPDATED TO WARM CREAM SYSTEM */
 .hero-line-white {
   color: var(--color-navy-primary);
   text-shadow:
-    0 0 18px rgba(244, 90, 10, 0.24),
-    0 0 42px rgba(244, 90, 10, 0.12);
-  -webkit-text-stroke: 0.018em rgba(16, 24, 43, 0.85);
+    0 0 18px rgba(201, 107, 32, 0.20),
+    0 0 42px rgba(201, 107, 32, 0.10);
+  -webkit-text-stroke: 0.018em rgba(23, 32, 51, 0.85);
 }
 
 .hero-line-portfolio {
   background-image: linear-gradient(
     90deg,
     var(--color-orange-primary) 0%,
-    #F97316 35%,
+    #D4813B 35%,
     var(--color-gold) 70%,
-    #FFDB4D 100%
+    #E0B56A 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 16px rgba(244, 90, 10, 0.32));
+  filter: drop-shadow(0 0 16px rgba(201, 107, 32, 0.28));
   -webkit-text-stroke: 0.018em transparent;
 }
 
 .hero-depth-white {
-  color: rgba(244, 90, 10, 0.18);
-  -webkit-text-stroke: 1px rgba(244, 90, 10, 0.28);
+  color: rgba(201, 107, 32, 0.15);
+  -webkit-text-stroke: 1px rgba(201, 107, 32, 0.25);
 }
 
 .hero-depth-portfolio {
-  color: rgba(255, 197, 46, 0.18);
-  -webkit-text-stroke: 1px rgba(244, 90, 10, 0.24);
+  color: rgba(212, 160, 84, 0.15);
+  -webkit-text-stroke: 1px rgba(201, 107, 32, 0.22);
 }
 
 .hero-eyebrow-glow {
   color: var(--color-orange-primary);
-  text-shadow: 0 0 14px rgba(244, 90, 10, 0.38);
+  text-shadow: 0 0 14px rgba(201, 107, 32, 0.32);
 }
 
 /* Contractor utility accents - UPDATED */
@@ -148,14 +155,14 @@
   background-color: var(--color-orange-soft);
 }
 
-/* Architectural hero typography & wireframe helpers - UPDATED */
+/* Architectural hero typography & wireframe helpers - UPDATED TO WARM CREAM */
 .arch-hero-bg {
   background-color: var(--color-bg-primary);
   background-image: radial-gradient(
     circle at 50% 42%,
     var(--color-bg-primary) 0%,
-    rgba(244, 90, 10, 0.035) 78%,
-    rgba(16, 24, 43, 0.025) 100%
+    rgba(201, 107, 32, 0.028) 78%,
+    rgba(23, 32, 51, 0.020) 100%
   );
 }
 
@@ -184,11 +191,11 @@
 }
 
 .arch-wireframe-navy {
-  -webkit-text-stroke: 1.5px rgba(16, 24, 43, 0.65);
+  -webkit-text-stroke: 1.5px rgba(23, 32, 51, 0.65);
 }
 
 .arch-wireframe-orange {
-  -webkit-text-stroke: 1.5px rgba(244, 90, 10, 0.85);
+  -webkit-text-stroke: 1.5px rgba(201, 107, 32, 0.80);
 }
 
 /* Interactive Profile / About staggered entrance choreography */

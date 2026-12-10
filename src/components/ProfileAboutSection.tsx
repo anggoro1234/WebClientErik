@@ -370,7 +370,7 @@ export const ProfileAboutSection: React.FC = () => {
       if (sheenEl) {
         if (target.active) {
           sheenEl.style.opacity = '1';
-          sheenEl.style.background = `radial-gradient(360px circle at ${target.pxPct.toFixed(1)}% ${target.pyPct.toFixed(1)}%, rgba(234, 88, 12, 0.14), rgba(245, 158, 11, 0.04) 42%, transparent 72%)`;
+          sheenEl.style.background = `radial-gradient(360px circle at ${target.pxPct.toFixed(1)}% ${target.pyPct.toFixed(1)}%, rgba(201, 107, 32, 0.12), rgba(212, 160, 84, 0.04) 42%, transparent 72%)`;
         } else {
           sheenEl.style.opacity = '0';
         }
@@ -408,7 +408,7 @@ export const ProfileAboutSection: React.FC = () => {
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
           opacity: 0.08,
-          backgroundImage: 'linear-gradient(to right, rgba(220, 217, 209, 0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(220, 217, 209, 0.5) 1px, transparent 1px)',
+          backgroundImage: 'linear-gradient(to right, rgba(217, 204, 186, 0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(217, 204, 186, 0.4) 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }}
       />
@@ -421,7 +421,7 @@ export const ProfileAboutSection: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="inline-block h-2 w-2 rounded-full bg-[var(--color-orange-primary)] shadow-[0_0_10px_rgba(244,90,10,0.75)]"
+              className="inline-block h-2 w-2 rounded-full bg-[var(--color-orange-primary)] shadow-[0_0_10px_var(--color-orange-glow)]"
             />
             <span className="font-mono-tech text-xs font-medium tracking-[0.22em] text-[var(--color-orange-primary)] uppercase">
               Profile &amp; About
@@ -444,7 +444,7 @@ export const ProfileAboutSection: React.FC = () => {
               aria-pressed={!isFullBio}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)] ${
                 !isFullBio
-                  ? 'bg-[var(--color-orange-primary)] text-white shadow-[0_4px_14px_rgba(244,90,10,0.35)]'
+                  ? 'bg-[var(--color-orange-primary)] text-white shadow-[var(--shadow-warm)]'
                   : 'text-[var(--color-text-muted)] hover:text-[var(--color-navy-primary)]'
               }`}
             >
@@ -457,7 +457,7 @@ export const ProfileAboutSection: React.FC = () => {
               aria-pressed={isFullBio}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)] ${
                 isFullBio
-                  ? 'bg-[var(--color-orange-primary)] text-white shadow-[0_4px_14px_rgba(244,90,10,0.45)]'
+                  ? 'bg-[var(--color-orange-primary)] text-white shadow-[var(--shadow-warm)]'
                   : 'text-[var(--color-text-muted)] hover:text-[var(--color-navy-primary)]'
               }`}
             >
@@ -544,7 +544,7 @@ export const ProfileAboutSection: React.FC = () => {
                       aria-pressed={isLocked}
                       className={`group flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange-primary)] ${
                         isActive
-                          ? 'border-[var(--color-orange-primary)] bg-[var(--color-orange-primary)]/12 text-[var(--color-navy-primary)] shadow-[0_0_22px_-6px_rgba(244,90,10,0.55)]'
+                          ? 'border-[var(--color-orange-primary)] bg-[var(--color-orange-primary)]/12 text-[var(--color-navy-primary)] shadow-[0_0_22px_-6px_var(--color-orange-glow)]'
                           : 'border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-primary)] hover:border-[var(--color-gold)]/45 hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-navy-primary)]'
                       }`}
                     >
@@ -576,7 +576,7 @@ export const ProfileAboutSection: React.FC = () => {
                         aria-hidden="true"
                         className={`h-2 w-2 shrink-0 rounded-full transition-all duration-200 ${
                           isLocked
-                            ? 'scale-110 bg-[var(--color-orange-primary)] shadow-[0_0_10px_rgba(244,90,10,0.85)]'
+                            ? 'scale-110 bg-[var(--color-orange-primary)] shadow-[0_0_10px_var(--color-orange-glow)]'
                             : isActive
                               ? 'bg-[var(--color-orange-primary)]'
                               : 'bg-[var(--color-border)] group-hover:bg-[var(--color-gold)]/60'
@@ -600,8 +600,8 @@ export const ProfileAboutSection: React.FC = () => {
               ref={photoCardRef}
               className={`profile-glass-card relative w-full max-w-[460px] overflow-hidden rounded-2xl border transition-[background-color,border-color,box-shadow] duration-500 will-change-transform lg:max-w-none ${
                 isFullBio
-                  ? 'border-[var(--color-orange-primary)]/35 bg-[var(--color-bg-card)] shadow-[0_24px_64px_-16px_rgba(2,6,23,0.75)]'
-                  : 'border-[var(--color-border)] bg-[var(--color-bg-card)] shadow-[0_24px_60px_-20px_rgba(15,23,42,0.22)]'
+                  ? 'border-[var(--color-orange-primary)]/35 bg-[var(--color-bg-card)] shadow-[0_24px_64px_-16px_rgba(23,32,51,0.18)]'
+                  : 'border-[var(--color-border)] bg-[var(--color-bg-card)] shadow-[0_24px_60px_-20px_rgba(23,32,51,0.12)]'
               }`}
             >
               {/* Architectural corner crosshairs / brackets */}
@@ -655,8 +655,8 @@ export const ProfileAboutSection: React.FC = () => {
                   className="pointer-events-none absolute inset-0 transition-all duration-500"
                   style={{
                     background: activePillarConfig
-                      ? `radial-gradient(ellipse 36% 62% at ${spotlightX}% ${spotlightY}%, rgba(255, 255, 255, 0) 0%, rgba(15, 23, 42, 0.22) 64%, rgba(15, 23, 42, 0.52) 100%)`
-                      : 'linear-gradient(180deg, rgba(15, 23, 42, 0) 76%, rgba(15, 23, 42, 0.14) 100%)',
+                      ? `radial-gradient(ellipse 36% 62% at ${spotlightX}% ${spotlightY}%, rgba(255, 255, 255, 0) 0%, rgba(23, 32, 51, 0.16) 64%, rgba(23, 32, 51, 0.38) 100%)`
+                      : 'linear-gradient(180deg, rgba(23, 32, 51, 0) 76%, rgba(23, 32, 51, 0.10) 100%)',
                   }}
                 />
 
@@ -678,8 +678,8 @@ export const ProfileAboutSection: React.FC = () => {
                       : 'translate3d(0, 8px, 0)',
                   }}
                 >
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#EA580C]/40 bg-[#0F172A]/88 px-3.5 py-1 text-[11px] font-medium text-white shadow-md backdrop-blur-md">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-orange-primary)]/30 bg-[var(--color-navy-primary)]/90 px-3.5 py-1 text-[11px] font-medium text-white shadow-md backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true" />
                     <span className="font-mono-tech tracking-[0.12em] uppercase">
                       {activePillarConfig ? activePillarConfig.subjectCue : ''}
                     </span>
@@ -694,14 +694,14 @@ export const ProfileAboutSection: React.FC = () => {
             ref={rightColRef}
             className={`relative rounded-2xl border p-6 transition-[background-color,border-color,box-shadow] duration-500 will-change-transform sm:p-7 ${
               isFullBio
-                ? 'border-[var(--color-orange-primary)]/35 bg-[var(--color-navy-primary)]/95 shadow-[0_24px_60px_-20px_rgba(2,6,23,0.75)] backdrop-blur-xl'
-                : 'border-[var(--color-border)] bg-[var(--color-bg-card)]/85 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.16)] backdrop-blur-md'
+                ? 'border-[var(--color-orange-primary)]/35 bg-[var(--color-navy-primary)]/95 shadow-[0_24px_60px_-20px_rgba(23,32,51,0.20)] backdrop-blur-xl'
+                : 'border-[var(--color-border)] bg-[var(--color-bg-card)]/85 shadow-[0_20px_50px_-24px_rgba(23,32,51,0.10)] backdrop-blur-md'
             }`}
           >
             {/* Accent bar on top edge of description card */}
             <div
               aria-hidden="true"
-              className="mb-5 h-[2px] w-16 rounded-full bg-gradient-to-r from-[#EA580C] to-[#F59E0B]"
+              className="mb-5 h-[2px] w-16 rounded-full bg-gradient-to-r from-[var(--color-orange-primary)] to-[var(--color-gold)]"
             />
 
             <div className="space-y-4">
@@ -734,8 +734,8 @@ export const ProfileAboutSection: React.FC = () => {
                         className={`profile-bio-phrase -mx-0.5 cursor-pointer rounded-[4px] px-0.5 box-decoration-clone transition-[background-color,color,box-shadow,border-color] duration-250 ${
                           isMatch
                             ? isFullBio
-                              ? 'bg-[#EA580C]/30 text-white shadow-[inset_0_-2px_0_#F59E0B,0_0_16px_rgba(234,88,12,0.45)]'
-                              : 'bg-[#EA580C]/16 text-[#0F172A] shadow-[inset_0_-2px_0_#EA580C]'
+                              ? 'bg-[var(--color-orange-primary)]/25 text-white shadow-[inset_0_-2px_0_var(--color-gold),0_0_16px_var(--color-orange-glow)]'
+                              : 'bg-[var(--color-orange-soft)] text-[var(--color-navy-primary)] shadow-[inset_0_-2px_0_var(--color-orange-primary)]'
                             : activePillar
                               ? isFullBio
                                 ? 'text-white/65 hover:text-[var(--color-gold)]'
