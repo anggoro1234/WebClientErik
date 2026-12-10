@@ -8,10 +8,16 @@ import {
   Sparkles,
   Truck,
 } from 'lucide-react';
-import profilePortrait from '../assets/profile-portrait.webp';
+import { experiencesData } from '../data/experiencesData';
 
-type PillarId = 'retail' | 'rosalia' | 'k3';
+type PillarId =
+  | 'haryanto-motor'
+  | 'mutu-mutiara'
+  | 'rosalia-indah'
+  | 'rosalia-express'
+  | 'amanah-mulia';
 type ReadingMode = 'spotlight' | 'fullbio';
+type PillarIcon = 'safety' | 'audit' | 'transport' | 'partnership' | 'marketing';
 
 interface PillarConfig {
   id: PillarId;
@@ -24,7 +30,7 @@ interface PillarConfig {
   /** Gentle directional shift on center photo when pillar is active (px) */
   shiftX: number;
   shiftY: number;
-  icon: 'retail' | 'rosalia' | 'k3';
+  icon: PillarIcon;
 }
 
 interface BioSegment {
@@ -32,106 +38,110 @@ interface BioSegment {
   pillar?: PillarId;
 }
 
-const PILLARS: PillarConfig[] = [
+type PillarPresentation = Pick<PillarConfig, 'id' | 'focalX' | 'focalY' | 'shiftX' | 'shiftY' | 'icon' | 'subjectCue'>;
+
+const PILLAR_PRESENTATIONS: PillarPresentation[] = [
   {
-    id: 'retail',
-    label: 'Amanmart & Retail',
-    shortTag: 'Operasional Retail',
-    subjectCue: 'Operasional & Lapangan',
-    focalX: 24,
-    focalY: 36,
+    id: 'haryanto-motor',
+    subjectCue: 'Keamanan & Operasional',
+    focalX: 16,
+    focalY: 45,
     shiftX: 8,
     shiftY: -2,
-    icon: 'retail',
+    icon: 'safety',
   },
   {
-    id: 'rosalia',
-    label: 'Rosalia Indah & Rosalia Express',
-    shortTag: 'Logistik & Komersial',
-    subjectCue: 'Komunikasi & Distribusi',
+    id: 'mutu-mutiara',
+    subjectCue: 'Audit & Keselamatan Kerja',
+    focalX: 33,
+    focalY: 43,
+    shiftX: 4,
+    shiftY: -2,
+    icon: 'audit',
+  },
+  {
+    id: 'amanah-mulia',
+    subjectCue: 'Pemasaran & Stakeholder',
     focalX: 50,
-    focalY: 32,
+    focalY: 36,
     shiftX: 0,
     shiftY: -3,
-    icon: 'rosalia',
+    icon: 'marketing',
   },
   {
-    id: 'k3',
-    label: 'Ahli K3 Umum (SMK3, HIRADC, JSA)',
-    shortTag: 'Sertifikasi Kemnaker RI 2026',
-    subjectCue: 'Keselamatan & Risiko Kerja',
-    focalX: 76,
-    focalY: 36,
+    id: 'rosalia-indah',
+    subjectCue: 'Operasional & Armada',
+    focalX: 67,
+    focalY: 43,
+    shiftX: -4,
+    shiftY: -2,
+    icon: 'transport',
+  },
+  {
+    id: 'rosalia-express',
+    subjectCue: 'Pengembangan Kemitraan',
+    focalX: 84,
+    focalY: 43,
     shiftX: -8,
     shiftY: -2,
-    icon: 'k3',
+    icon: 'partnership',
   },
 ];
 
-/**
- * Exact verbatim Indonesian biography split into highlightable domain spans
- * without altering a single character, word, or punctuation mark.
- */
+const PILLARS: PillarConfig[] = PILLAR_PRESENTATIONS.map((presentation) => {
+  const experience = experiencesData.find(({ id }) => id === presentation.id);
+  if (!experience) {
+    throw new Error(`Missing experience data for profile focus "${presentation.id}".`);
+  }
+  return {
+    ...presentation,
+    label: experience.company,
+    shortTag: experience.role,
+  };
+});
+
 const BIO_PARAGRAPHS: BioSegment[][] = [
   [
-    { text: 'lulusan ' },
-    { text: 'S1 Ilmu Komunikasi Universitas Pasundan', pillar: 'rosalia' },
-    { text: ' dengan pengalaman lintas bidang yang mencakup ' },
-    { text: 'operasional retail di Amanmart', pillar: 'retail' },
+    { text: 'Lulusan S1 Ilmu Komunikasi Universitas Pasundan dengan pengalaman profesional di ' },
+    { text: 'PT. Haryanto Motor Indonesia', pillar: 'haryanto-motor' },
     { text: ', ' },
-    { text: 'transportasi dan logistik di Rosalia Indah', pillar: 'rosalia' },
+    { text: 'PT. Mutu Mutiara Sertifikasi', pillar: 'mutu-mutiara' },
+    { text: ', ' },
+    { text: 'PT. Rosalia Indah Transport', pillar: 'rosalia-indah' },
+    { text: ', ' },
+    { text: 'PT. Rosalia Express', pillar: 'rosalia-express' },
     { text: ', serta ' },
-    {
-      text: 'sales marketing dan pengembangan jaringan distribusi di Rosalia Express',
-      pillar: 'rosalia',
-    },
+    { text: 'PT. Amanah Mulia Niaga', pillar: 'amanah-mulia' },
     { text: '.' },
   ],
   [
-    { text: 'Memiliki kemampuan dalam ' },
-    { text: 'koordinasi operasional', pillar: 'rosalia' },
+    { text: 'Bidang yang ditekuni meliputi ' },
+    { text: 'keamanan dan dukungan operasional', pillar: 'haryanto-motor' },
     { text: ', ' },
-    { text: 'pelayanan pelanggan', pillar: 'retail' },
+    { text: 'inspeksi K3 dan audit keselamatan kerja', pillar: 'mutu-mutiara' },
     { text: ', ' },
-    { text: 'komunikasi bisnis', pillar: 'rosalia' },
-    { text: ', ' },
-    { text: 'administrasi', pillar: 'retail' },
-    { text: ', serta ' },
-    { text: 'pengelolaan aktivitas lapangan', pillar: 'retail' },
-    { text: '. Diperkuat dengan kompetensi ' },
-    {
-      text: 'Ahli K3 Umum (AK3U) Sertifikasi Kemnaker RI 2026',
-      pillar: 'k3',
-    },
-    { text: ', meliputi pemahaman ' },
-    { text: 'SMK3', pillar: 'k3' },
+    { text: 'operasional serta koordinasi armada', pillar: 'rosalia-indah' },
     { text: ', ' },
     {
-      text: 'identifikasi bahaya dan penilaian risiko (HIRADC)',
-      pillar: 'k3',
+      text: 'pengembangan bisnis dan kemitraan',
+      pillar: 'rosalia-express',
     },
     { text: ', ' },
-    { text: 'Job Safety Analysis (JSA)', pillar: 'k3' },
-    { text: ', ' },
-    { text: 'inspeksi K3', pillar: 'k3' },
-    { text: ', serta ' },
-    { text: 'pengendalian risiko kerja', pillar: 'k3' },
-    { text: '.' },
+    { text: 'pemasaran dan koordinasi stakeholder', pillar: 'amanah-mulia' },
+    { text: '. Kompetensi K3 diperkuat dengan sertifikasi Ahli K3 Umum Kemnaker RI 2026.' },
   ],
   [
-    { text: 'Melalui perpaduan ' },
-    { text: 'pengalaman operasional', pillar: 'retail' },
+    { text: 'Perpaduan pengalaman di bidang ' },
+    { text: 'operasional dan keamanan', pillar: 'haryanto-motor' },
     { text: ', ' },
-    { text: 'komersial, komunikasi', pillar: 'rosalia' },
-    { text: ', dan ' },
-    { text: 'kompetensi K3', pillar: 'k3' },
-    { text: ', saya terus mengembangkan profesionalisme untuk mendukung ' },
-    { text: 'efektivitas proses bisnis', pillar: 'rosalia' },
+    { text: 'keselamatan kerja', pillar: 'mutu-mutiara' },
     { text: ', ' },
-    { text: 'kualitas pelayanan', pillar: 'retail' },
-    { text: ', serta terciptanya ' },
-    { text: 'lingkungan kerja yang aman dan produktif', pillar: 'k3' },
-    { text: '.' },
+    { text: 'transportasi', pillar: 'rosalia-indah' },
+    { text: ', ' },
+    { text: 'pengembangan kemitraan', pillar: 'rosalia-express' },
+    { text: ', serta ' },
+    { text: 'pemasaran', pillar: 'amanah-mulia' },
+    { text: ' menjadi bekal untuk terus mendukung proses bisnis yang efektif dan lingkungan kerja yang aman.' },
   ],
 ];
 
@@ -146,14 +156,18 @@ function clamp(v: number, min: number, max: number): number {
   return v < min ? min : v > max ? max : v;
 }
 
-function renderPillarIcon(kind: PillarConfig['icon']) {
+function renderPillarIcon(kind: PillarIcon) {
   switch (kind) {
-    case 'retail':
-      return <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
-    case 'rosalia':
-      return <Truck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
-    case 'k3':
+    case 'safety':
       return <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+    case 'audit':
+      return <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+    case 'transport':
+      return <Truck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+    case 'partnership':
+      return <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+    case 'marketing':
+      return <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
   }
 }
 
@@ -622,20 +636,20 @@ export const ProfileAboutSection: React.FC = () => {
                 className="pointer-events-none absolute right-3 bottom-3 z-20 h-4 w-4 border-r-2 border-b-2 border-[var(--color-navy-primary)]/70"
               />
 
-              {/* Portrait Canvas — aspect-[11/10] crops only empty side margins so all 3 faces & torsos fit heroically */}
-              <div className="relative aspect-[11/10] w-full overflow-hidden bg-white sm:aspect-[11/10] lg:aspect-[10/10.6]">
+              {/* Reframe the group portrait to reduce the white fade at its lower edge. */}
+              <div className="relative aspect-square w-full overflow-hidden bg-white">
                 <div
                   ref={photoImgWrapRef}
                   className="profile-bg-parallax h-full w-full will-change-transform"
                 >
                   {!imageFailed ? (
                     <img
-                      src={profilePortrait}
-                      alt="Tubagus Farry Nur Ramadhana dalam tiga peran profesional: operasional, komunikasi bisnis, dan Ahli K3 Umum"
+                      src="/fotoErick/GoldandWhiteLuxuryBackgroundInstagramPost.png"
+                      alt="Tubagus Farry Nur Ramadhana bersama rekan kerja dalam berbagai peran profesional"
                       loading="lazy"
                       decoding="async"
                       onError={() => setImageFailed(true)}
-                      className="h-full w-full object-cover object-[50%_14%] select-none"
+                      className="h-full w-full object-cover object-[50%_35%] select-none"
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[var(--color-navy-primary)] via-slate-800 to-[var(--color-navy-primary)] p-6 text-center text-white">
@@ -655,7 +669,7 @@ export const ProfileAboutSection: React.FC = () => {
                   className="pointer-events-none absolute inset-0 transition-all duration-500"
                   style={{
                     background: activePillarConfig
-                      ? `radial-gradient(ellipse 36% 62% at ${spotlightX}% ${spotlightY}%, rgba(255, 255, 255, 0) 0%, rgba(23, 32, 51, 0.16) 64%, rgba(23, 32, 51, 0.38) 100%)`
+                      ? `radial-gradient(ellipse 30% 52% at ${spotlightX}% ${spotlightY}%, rgba(255, 255, 255, 0) 0%, rgba(23, 32, 51, 0.16) 64%, rgba(23, 32, 51, 0.38) 100%)`
                       : 'linear-gradient(180deg, rgba(23, 32, 51, 0) 76%, rgba(23, 32, 51, 0.10) 100%)',
                   }}
                 />
